@@ -501,7 +501,6 @@ def render() -> None:
                     unsafe_allow_html=True,
                 )
 
-        st.markdown('<div class="build-section-title build-options-title">基本設定</div>', unsafe_allow_html=True)
         nature_col, ability_col, item_col = st.columns(3, gap="medium")
         with nature_col:
             saved_nature = saved.get("nature", "指定なし")
