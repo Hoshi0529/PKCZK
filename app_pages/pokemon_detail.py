@@ -22,6 +22,7 @@ from ui.item_picker import image_selectbox
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 from ui.pokemon_types import (
+    MAX_TOTAL_STAT_POINTS,
     STAT_NAMES,
     PokemonBuild,
     PokemonBuildMap,
@@ -29,6 +30,7 @@ from ui.pokemon_types import (
     PokemonSpecies,
     StatName,
     StatPointValues,
+    stat_point_slider_max,
 )
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -346,9 +348,22 @@ def _key(pokemon_name: str, field: str) -> str:
     return f"pokemon_build_{slug}_{field}"
 
 
-def _adjust_stat_point(key: str, amount: int) -> None:
+def _adjust_stat_point(key: str, amount: int, max_value: int = 32) -> None:
     current = int(st.session_state.get(key, 0))
-    st.session_state[key] = min(32, max(0, current + amount))
+    st.session_state[key] = min(max_value, max(0, current + amount))
+
+
+def _clamp_stat_point_slider(
+    key: str, pokemon_name: str, stat_name: StatName
+) -> None:
+    current = int(st.session_state.get(key, 0))
+    other_points = sum(
+        int(st.session_state.get(_key(pokemon_name, f"stat_points_{other_stat}"), 0))
+        for other_stat in STAT_NAMES
+        if other_stat != stat_name
+    )
+    max_value = stat_point_slider_max(0, other_points)
+    st.session_state[key] = min(current, max_value)
 
 
 @st.fragment
@@ -391,6 +406,13 @@ def _render_stat_points_editor(
     actual_stats = _calculate_champions_stats(base_stats, stat_points, nature)
 
     for stat_name, base_value in zip(STAT_NAMES, base_stats):
+        other_stat_points = sum(
+            stat_points[other_stat]
+            for other_stat in STAT_NAMES
+            if other_stat != stat_name
+        )
+        slider_max = stat_point_slider_max(stat_points[stat_name], other_stat_points)
+        slider_disabled = slider_max == 0
         nature_marker = ""
         if nature_modifier and stat_name == nature_modifier[0]:
             nature_marker = '<span class="nature-mark nature-up">↑</span>'
@@ -426,14 +448,17 @@ def _render_stat_points_editor(
                     step=1,
                     key=slider_key,
                     label_visibility="collapsed",
+                    disabled=slider_disabled,
+                    on_change=_clamp_stat_point_slider,
+                    args=(slider_key, pokemon_name, stat_name),
                 )
             with plus_col:
                 st.button(
                     "+",
                     key=_key(pokemon_name, f"stat_points_plus_{stat_name}"),
                     on_click=_adjust_stat_point,
-                    args=(slider_key, 1),
-                    disabled=stat_points[stat_name] >= 32,
+                    args=(slider_key, 1, slider_max),
+                    disabled=stat_points[stat_name] >= slider_max,
                     use_container_width=True,
                 )
         with base_col:
@@ -445,17 +470,17 @@ def _render_stat_points_editor(
             )
 
     total_stat_points = sum(stat_points.values())
-    progress_percent = min(100, round(total_stat_points / 66 * 100))
+    progress_percent = min(100, round(total_stat_points / MAX_TOTAL_STAT_POINTS * 100))
     st.markdown(
         '<div class="stat-points-total">'
-        f'<div><span>ポイント合計</span><b>{total_stat_points} <small>/ 66</small></b></div>'
+        f'<div><span>ポイント合計</span><b>{total_stat_points} <small>/ {MAX_TOTAL_STAT_POINTS}</small></b></div>'
         f'<div class="stat-points-meter"><span style="width:{progress_percent}%"></span></div>'
         '</div>',
         unsafe_allow_html=True,
     )
     st.caption("各能力は最大32ポイント")
-    if total_stat_points > 66:
-        st.error("能力ポイントの合計は66以下にしてください。")
+    if total_stat_points > MAX_TOTAL_STAT_POINTS:
+        st.error(f"能力ポイントの合計は{MAX_TOTAL_STAT_POINTS}以下にしてください。")
     return stat_points, total_stat_points
 
 
@@ -660,8 +685,10 @@ def render() -> None:
                 if is_mega and not mega_stone:
                     # 対応する石がデータにない場合、別アイテムでビルドを保存させない。
                     st.error(unavailable_mega_stone)
-                elif total_stat_points > 66:
-                    st.error("能力ポイントの合計を66以下にしてください。")
+                elif total_stat_points > MAX_TOTAL_STAT_POINTS:
+                    st.error(
+                        f"能力ポイントの合計を{MAX_TOTAL_STAT_POINTS}以下にしてください。"
+                    )
                 else:
                     build: PokemonBuild = {
                         "nature": nature,

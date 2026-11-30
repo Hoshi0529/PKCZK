@@ -18,6 +18,14 @@ STAT_NAMES: tuple[StatName, ...] = ("HP", "こうげき", "ぼうぎょ", "と�
 EffortValues: TypeAlias = StatPointValues
 
 
+MAX_TOTAL_STAT_POINTS = 66
+
+
+def stat_point_slider_max(current_points: int, other_points: int) -> int:
+    allowed_points = min(32, max(0, MAX_TOTAL_STAT_POINTS - other_points))
+    return max(current_points, allowed_points)
+
+
 class PokemonProfile(TypedDict):
     number: str
     type: str
