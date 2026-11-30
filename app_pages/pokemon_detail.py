@@ -358,12 +358,22 @@ def _render_stat_points_editor(
     nature: str,
     saved_stats: StatPointValues,
 ) -> tuple[StatPointValues, int]:
+    nature_modifier = NATURE_MODIFIERS.get(nature)
+    nature_display = escape(nature)
+    if nature_modifier:
+        nature_display += (
+            f' <span class="nature-up">↑ {escape(nature_modifier[0])} ×1.1</span>'
+            f' <span class="nature-down">↓ {escape(nature_modifier[1])} ×0.9</span>'
+        )
+    elif nature != "指定なし":
+        nature_display += ' <span class="nature-neutral">補正なし</span>'
+
     st.markdown(
         '<div class="build-section-title">能力ポイント '
-        '<span class="count-pill">Stat Points (SP)</span></div>',
+        f'<span class="count-pill">{nature_display}</span></div>',
         unsafe_allow_html=True,
     )
-    st.caption("実数値はLv.50基準・個体値は最高相当で固定して計算します。")
+
     column_widths = [0.17, 0.43, 0.17, 0.23]
     stat_header_cols = st.columns(column_widths, vertical_alignment="center")
     for column, title in zip(stat_header_cols, ("能力", "SP", "種族値", "実数値")):
@@ -379,7 +389,6 @@ def _render_stat_points_editor(
         for stat_name in STAT_NAMES
     }
     actual_stats = _calculate_champions_stats(base_stats, stat_points, nature)
-    nature_modifier = NATURE_MODIFIERS.get(nature)
 
     for stat_name, base_value in zip(STAT_NAMES, base_stats):
         nature_marker = ""
