@@ -1,7 +1,6 @@
 """Bind conversation access to the authenticated Streamlit session."""
 
 from collections.abc import Iterable
-from copy import deepcopy
 
 import streamlit as st
 
@@ -37,26 +36,14 @@ def open_conversation(conversation_id: str, *, opening_for: str | None = None) -
     st.switch_page("app_pages/chat.py", query_params=params)
 
 
-def create_pokemon_conversation(store: ConversationStore, pokemon_names: Iterable[str]) -> dict:
-    names = "、".join(name for name in pokemon_names if name)
-    conversation = store.create(f"{names}の相談")
+def create_pokemon_conversation(
+    store: ConversationStore, pokemon_names: Iterable[str], *,
+    builds: PokemonBuildMap | None = None,
+) -> dict:
+    names = [name for name in pokemon_names if name]
+    conversation = store.create(
+        f"{'、'.join(names)}の相談",
+        pokemon_context={"names": names, "builds": builds or {}},
+    )
     st.session_state.pop(f"conversation_history:{store.user_id}", None)
     return conversation
-
-
-def remember_selected_pokemon(conversation_id: str, first: str, second: str) -> None:
-    selected = st.session_state.setdefault("conversation_pokemon", {})
-    selected[conversation_id] = [name for name in (first, second) if name]
-
-
-def remember_conversation_builds(
-    user_id: str, conversation_id: str, builds: PokemonBuildMap
-) -> None:
-    conversations = st.session_state.setdefault("conversation_pokemon_builds", {})
-    conversations[(user_id, conversation_id)] = deepcopy(builds)
-
-
-def conversation_builds(user_id: str, conversation_id: str | None) -> PokemonBuildMap:
-    return st.session_state.get("conversation_pokemon_builds", {}).get(
-        (user_id, conversation_id), {}
-    )

@@ -190,7 +190,8 @@ def _request_completion(
     options = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
     with _groq_client(max_retries=max_retries) as client:
         with client.chat.completions.create(
-            model=MODEL, messages=messages, max_completion_tokens=max_completion_tokens, stream=True, **options,
+            model=MODEL, messages=messages, max_completion_tokens=max_completion_tokens,temperature=0.3,
+            stream=True, **options,
         ) as stream:
             for chunk in stream:
                 usage = chunk.usage or (chunk.x_groq.usage if chunk.x_groq else None) or usage
