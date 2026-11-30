@@ -68,9 +68,13 @@ _CSS = """
   opacity: 0.55;
 }
 .item-picker-value {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .item-picker-arrow {
   width: 0.5rem;
@@ -141,7 +145,32 @@ _CSS = """
   color: var(--green, #237b61);
   font-weight: 600;
 }
+.item-picker-option-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.item-picker-option-name {
+  overflow-wrap: anywhere;
+}
+.item-picker-value > .item-picker-option-name {
+  overflow: hidden;
+  flex: 0 1 auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-picker-modifier {
+  font-size: 0.875em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.item-picker-modifier-up { color: #b86666; }
+.item-picker-modifier-down { color: #6689ad; }
+.item-picker-modifier-neutral { color: #87948c; }
 .item-picker-option img,
+.item-picker-value img,
 .item-picker-icon-placeholder {
   box-sizing: border-box;
   width: 28px;
@@ -162,7 +191,7 @@ _CSS = """
 
 _JS = r"""
 export default function(component) {
-  const { data, parentElement, setTriggerValue } = component;
+  const { data, parentElement, setStateValue } = component;
   const root = parentElement.querySelector('.item-picker');
   if (!root) return;
 
@@ -174,12 +203,17 @@ export default function(component) {
   const optionsNode = root.querySelector('[data-options]');
   const wasOpen = !menu.hidden;
   const oldQuery = search.value;
-  const selected = typeof data.value === 'string' ? data.value : '';
+  let selected = typeof data.value === 'string' ? data.value : '';
 
   label.textContent = data.label || '';
-  value.textContent = selected;
+  const selectedOption = (Array.isArray(data.options) ? data.options : [])
+    .find((option) => option.label === selected);
+  renderOptionContent(value, selectedOption || { label: selected }, true);
   trigger.disabled = Boolean(data.disabled);
-  trigger.setAttribute('aria-label', `${data.label || ''}: ${selected}`);
+  trigger.setAttribute(
+    'aria-label',
+    `${data.label || ''}: ${selected}${modifierDescription(selectedOption)}`
+  );
   trigger.setAttribute('aria-expanded', String(wasOpen && !data.disabled));
   menu.hidden = !wasOpen || Boolean(data.disabled);
   search.setAttribute('aria-label', `${data.label || '候補'}を検索`);
@@ -223,13 +257,14 @@ export default function(component) {
         image.decoding = 'async';
         image.onerror = () => image.replaceWith(makePlaceholder());
         row.appendChild(image);
-      } else {
+      } else if (data.reserveImageSpace !== false) {
         row.appendChild(makePlaceholder());
       }
 
-      const name = document.createElement('span');
-      name.textContent = String(option.label);
-      row.appendChild(name);
+      const content = document.createElement('span');
+      content.className = 'item-picker-option-content';
+      renderOptionContent(content, option);
+      row.appendChild(content);
       row.addEventListener('mouseenter', () => {
         activeIndex = index;
         updateActiveRow();
@@ -238,7 +273,15 @@ export default function(component) {
         menu.hidden = true;
         trigger.setAttribute('aria-expanded', 'false');
         trigger.focus();
-        if (option.label !== selected) setTriggerValue('select', option.label);
+        if (option.label !== selected) {
+          selected = option.label;
+          renderOptionContent(value, option, true);
+          trigger.setAttribute(
+            'aria-label',
+            `${data.label || ''}: ${selected}${modifierDescription(option)}`
+          );
+          setStateValue('selected', selected);
+        }
       });
       optionsNode.appendChild(row);
     });
@@ -249,6 +292,47 @@ export default function(component) {
       placeholder.setAttribute('aria-hidden', 'true');
       return placeholder;
     }
+  }
+
+  function renderOptionContent(container, option, showImage = false) {
+    container.replaceChildren();
+    if (showImage && option.image) {
+      const image = document.createElement('img');
+      image.src = option.image;
+      image.alt = '';
+      image.width = 28;
+      image.height = 28;
+      image.decoding = 'async';
+      image.onerror = () => image.remove();
+      container.appendChild(image);
+    }
+
+    const name = document.createElement('span');
+    name.className = 'item-picker-option-name';
+    name.textContent = String(option.label || '');
+    container.appendChild(name);
+
+    if (option.raisedStat && option.loweredStat) {
+      appendModifier(container, `↑ ${option.raisedStat} ×1.1`, 'up');
+      appendModifier(container, `↓ ${option.loweredStat} ×0.9`, 'down');
+    } else if (option.neutral) {
+      appendModifier(container, '補正なし', 'neutral');
+    }
+  }
+
+  function appendModifier(container, text, direction) {
+    const modifier = document.createElement('span');
+    modifier.className = `item-picker-modifier item-picker-modifier-${direction}`;
+    modifier.textContent = text;
+    container.appendChild(modifier);
+  }
+
+  function modifierDescription(option) {
+    if (!option) return '';
+    if (option.raisedStat && option.loweredStat) {
+      return `、上昇 ${option.raisedStat}、下降 ${option.loweredStat}`;
+    }
+    return option.neutral ? '、補正なし' : '';
   }
 
   function updateActiveRow() {
@@ -341,23 +425,46 @@ def image_selectbox(
     *,
     key: str,
     disabled: bool = False,
+    option_modifiers: dict[str, tuple[str, str]] | None = None,
+    neutral_options: Sequence[str] = (),
+    reserve_image_space: bool = True,
 ) -> str:
-    """Render a selectbox-like control with images beside each option."""
+    """Render a searchable selectbox-like control with optional images and modifiers."""
+    option_modifiers = option_modifiers or {}
+    neutral_option_names = set(neutral_options)
     component_options = [
-        {"label": option, "image": image_sources.get(option)} for option in options
+        {
+            "label": option,
+            "image": image_sources.get(option),
+            "raisedStat": option_modifiers.get(option, (None, None))[0],
+            "loweredStat": option_modifiers.get(option, (None, None))[1],
+            "neutral": option in neutral_option_names,
+        }
+        for option in options
     ]
+    component_key = f"{key}_image_select"
+
+    def sync_selected_value() -> None:
+        component_state = st.session_state.get(component_key)
+        if not isinstance(component_state, dict):
+            return
+        selected_value = component_state.get("selected")
+        if isinstance(selected_value, str) and selected_value in options:
+            st.session_state[key] = selected_value
+
     result = _get_component()(
         data={
             "label": label,
             "options": component_options,
             "value": value,
             "disabled": disabled,
+            "reserveImageSpace": reserve_image_space,
         },
-        default={"select": None},
-        key=f"{key}_image_select",
+        default={"selected": value},
+        key=component_key,
         width="stretch",
         height="content",
-        on_select_change=lambda: None,
+        on_selected_change=sync_selected_value,
     )
-    selected = result.get("select")
+    selected = result.get("selected")
     return selected if isinstance(selected, str) and selected in options else value

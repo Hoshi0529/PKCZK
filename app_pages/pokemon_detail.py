@@ -121,15 +121,6 @@ NATURE_MODIFIERS: dict[str, tuple[StatName, StatName]] = {
 }
 
 
-def _format_nature_option(nature: str) -> str:
-    modifier = NATURE_MODIFIERS.get(nature)
-    if modifier:
-        return f"{nature}　🔴↑{modifier[0]} / 🔵↓{modifier[1]}"
-    if nature == "指定なし":
-        return nature
-    return f"{nature}　（補正なし）"
-
-
 def _category_rows(
     battle_data: BattleDataResponse | None, category: str
 ) -> list[BattleRow]:
@@ -528,36 +519,44 @@ def render() -> None:
         nature_col, ability_col, item_col = st.columns(3, gap="medium")
         with nature_col:
             saved_nature = saved.get("nature", "指定なし")
-            nature = st.selectbox(
+            nature_key = _key(pokemon_name, "nature")
+            nature_value = st.session_state.get(nature_key, saved_nature)
+            if nature_value not in nature_names:
+                nature_value = saved_nature if saved_nature in nature_names else nature_names[0]
+            nature = image_selectbox(
                 "性格",
                 nature_names,
-                format_func=_format_nature_option,
-                key=_key(pokemon_name, "nature"),
-                index=nature_names.index(saved_nature) if saved_nature in nature_names else 0,
+                nature_value,
+                {},
+                key=nature_key,
+                option_modifiers={
+                    name: modifier
+                    for name, modifier in NATURE_MODIFIERS.items()
+                    if name in nature_names
+                },
+                neutral_options=[
+                    name
+                    for name in nature_names
+                    if name != "指定なし" and name not in NATURE_MODIFIERS
+                ],
+                reserve_image_space=False,
             )
-            nature_modifier = NATURE_MODIFIERS.get(nature)
-            if nature_modifier:
-                st.markdown(
-                    '<div class="nature-effect">'
-                    f'<span class="nature-up">↑ {nature_modifier[0]} ×1.1</span>'
-                    '<span class="nature-down">↓ '
-                    f'{nature_modifier[1]} ×0.9</span>'
-                    '</div>',
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.markdown(
-                    '<div class="nature-effect nature-neutral">この性格は能力値を補正しません</div>',
-                    unsafe_allow_html=True,
-                )
+            st.session_state[nature_key] = nature
         with ability_col:
             saved_ability = saved.get("ability", abilities[0])
-            ability = st.selectbox(
+            ability_key = _key(pokemon_name, "ability")
+            ability_value = st.session_state.get(ability_key, saved_ability)
+            if ability_value not in abilities:
+                ability_value = saved_ability if saved_ability in abilities else abilities[0]
+            ability = image_selectbox(
                 "特性",
                 abilities,
-                key=_key(pokemon_name, "ability"),
-                index=abilities.index(saved_ability) if saved_ability in abilities else 0,
+                ability_value,
+                {},
+                key=ability_key,
+                reserve_image_space=False,
             )
+            st.session_state[ability_key] = ability
         with item_col:
             saved_item = saved.get("item", "指定しない")
             if is_mega:
