@@ -1,3 +1,4 @@
+import base64
 import json
 import re
 from html import escape
@@ -17,6 +18,7 @@ from ui.chat_session import (
     require_conversation_store,
 )
 from ui.battle_data import API_ATTRIBUTION
+from ui.item_picker import image_selectbox
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 from ui.pokemon_types import (
@@ -46,6 +48,8 @@ PCBD_FORMS = _read_json("pcbd_forms.json")
 POKEMON_MOVES = _read_json("pokemon_moves.json")
 MOVE_NAMES = _read_json("move_names_ja_en.json")
 ABILITY_NAMES_JA = _read_json("pcbd_ability_names_ja.json")
+ITEM_SHOWDOWN_IDS = _read_json("item_showdown_ids.json")
+ITEM_ICON_DIR = Path(__file__).resolve().parents[1] / "ui" / "assets" / "items"
 POKEMON_ID_BY_NAME = {
     names.get("name_ja"): pokemon_id
     for pokemon_id, names in POKEMON_NAMES.items()
@@ -143,6 +147,26 @@ def _load_local_options(filename: str, key: str) -> list[str]:
             return cast(list[str], json.load(file)[key])
     except (OSError, KeyError, json.JSONDecodeError, TypeError):
         return []
+
+
+@st.cache_data(ttl=24 * 60 * 60, show_spinner=False)
+def _load_item_image_data(item_id: str) -> str | None:
+    if not re.fullmatch(r"[a-z0-9]+", item_id):
+        return None
+    try:
+        image = (ITEM_ICON_DIR / f"{item_id}.png").read_bytes()
+    except OSError:
+        return None
+    return "data:image/png;base64," + base64.b64encode(image).decode("ascii")
+
+
+def _item_image_sources(item_names: list[str]) -> dict[str, str]:
+    sources: dict[str, str] = {}
+    for item_name in item_names:
+        item_id = ITEM_SHOWDOWN_IDS.get(item_name)
+        if isinstance(item_id, str) and (image_data := _load_item_image_data(item_id)):
+            sources[item_name] = image_data
+    return sources
 
 
 def _showdown_id_for_name(pokemon_name: str) -> str | None:
@@ -540,13 +564,19 @@ def render() -> None:
                 # 保存済みの別アイテムがあっても、石以外が選択状態にならないよう補正する。
                 saved_item = mega_stone or unavailable_mega_stone
                 st.session_state[_key(pokemon_name, "item")] = saved_item
-            item = st.selectbox(
-                "持ち物",
+            item_key = _key(pokemon_name, "item")
+            item_value = st.session_state.get(item_key, saved_item)
+            if item_value not in item_names:
+                item_value = saved_item if saved_item in item_names else item_names[0]
+            item = image_selectbox(
+                "\u6301\u3061\u7269",
                 item_names,
-                key=_key(pokemon_name, "item"),
-                index=item_names.index(saved_item) if saved_item in item_names else 0,
+                item_value,
+                _item_image_sources(item_names),
+                key=item_key,
                 disabled=is_mega and not mega_stone,
             )
+            st.session_state[item_key] = item
 
         build_left, build_right = st.columns([1.2, 0.8], gap="medium")
         with build_left:
