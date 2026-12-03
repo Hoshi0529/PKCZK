@@ -592,6 +592,7 @@ def render() -> None:
                             f"技{index + 1}",
                             available_moves,
                             key=move_key,
+                            label_visibility="collapsed",
                         )
                     )
 
