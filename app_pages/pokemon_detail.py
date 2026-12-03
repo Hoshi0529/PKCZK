@@ -9,6 +9,7 @@ import streamlit as st
 
 from back.champions_battle_data import BattleDataResponse, BattleRow, rows_for_category
 from back.conversations import ConversationError, ConversationStore
+from back.move_stats import move_showdown_id, move_stats
 from back.pokemon_metadata import fetch_species_metadata
 from ui.chat_session import (
     create_pokemon_conversation,
@@ -17,6 +18,9 @@ from ui.chat_session import (
 )
 from ui.battle_data import API_ATTRIBUTION
 from ui.item_picker import image_selectbox
+from ui.pokemon_catalog import POKEMON, pokemon_image_url
+from ui.pokemon_identity_cards import pokemon_identity_cards
+from ui.type_icons import type_icon_data_url
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 from ui.pokemon_stats import NATURE_MODIFIERS, calculate_champions_stats, metadata_stats
@@ -48,9 +52,12 @@ POKEMON_NAMES = _read_json("pokemon_champions_names_all_forms.json")
 PCBD_FORMS = _read_json("pcbd_forms.json")
 POKEMON_MOVES = _read_json("pokemon_moves.json")
 MOVE_NAMES = _read_json("move_names_ja_en.json")
+MOVE_METADATA = _read_json("move_metadata.json").get("moves", {})
 ABILITY_NAMES_JA = _read_json("pcbd_ability_names_ja.json")
 ITEM_SHOWDOWN_IDS = _read_json("item_showdown_ids.json")
 ITEM_ICON_DIR = Path(__file__).resolve().parents[1] / "ui" / "assets" / "items"
+MOVE_CATEGORY_ICON_DIR = DATA_DIR / "move_category_icons"
+PLACEHOLDER = "\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044"
 POKEMON_ID_BY_NAME = {
     names.get("name_ja"): pokemon_id
     for pokemon_id, names in POKEMON_NAMES.items()
@@ -135,6 +142,17 @@ def _item_image_sources(item_names: list[str]) -> dict[str, str]:
         if isinstance(item_id, str) and (image_data := _load_item_image_data(item_id)):
             sources[item_name] = image_data
     return sources
+
+
+@st.cache_data(show_spinner=False)
+def _load_move_category_icon_data(category: str) -> str | None:
+    if category not in {"Physical", "Special", "Status"}:
+        return None
+    try:
+        image = (MOVE_CATEGORY_ICON_DIR / f"{category}.png").read_bytes()
+    except OSError:
+        return None
+    return "data:image/png;base64," + base64.b64encode(image).decode("ascii")
 
 
 def _showdown_id_for_name(pokemon_name: str) -> str | None:
@@ -234,6 +252,62 @@ def _local_moves(pokemon_name: str, fallback: list[str]) -> list[str]:
     return localized or fallback
 
 
+def _move_picker_metadata(move_names: list[str]) -> tuple[
+    dict[str, str], dict[str, str], dict[str, dict[str, str]], dict[str, list[str] | None]
+]:
+    category_labels = {
+        "Physical": "物理",
+        "Special": "特殊",
+        "Status": "変化",
+    }
+    images: dict[str, str] = {}
+    details: dict[str, str] = {}
+    categories: dict[str, dict[str, str]] = {}
+    tags: dict[str, list[str] | None] = {}
+    for name in move_names:
+        stats = move_stats(name) or {}
+        move_id = stats.get("move_id") or move_showdown_id(name)
+        metadata = MOVE_METADATA.get(move_id, {})
+        if not isinstance(metadata, dict):
+            metadata = {}
+        category_id = metadata.get("category")
+        category = category_labels.get(category_id, "未確認")
+        category_icon = _load_move_category_icon_data(category_id)
+        if category_icon:
+            categories[name] = {"label": category, "image": category_icon}
+
+        power_kind = stats.get("power_kind")
+        if power_kind == "fixed" and type(stats.get("power")) is int:
+            power = str(stats["power"])
+        else:
+            power = {
+                "status": "—",
+                "variable": "可変",
+                "direct_damage": "固定ダメージ",
+                "ohko": "一撃必殺",
+                "damage_or_heal": "可変",
+            }.get(power_kind, "未確認")
+
+        accuracy_kind = stats.get("accuracy_kind")
+        if accuracy_kind == "percent" and type(stats.get("accuracy")) is int:
+            accuracy = f"{stats['accuracy']}%"
+        else:
+            accuracy = {
+                "always_hit": "必中",
+                "no_check": "—",
+            }.get(accuracy_kind, "未確認")
+
+        pp_value = metadata.get("pp")
+        pp = str(pp_value) if type(pp_value) is int and pp_value > 0 else "未確認"
+        details[name] = f"威力：{power}　命中率：{accuracy}　PP：{pp}"
+        raw_tags = metadata.get("tags")
+        tags[name] = raw_tags if isinstance(raw_tags, list) else None
+        type_name = stats.get("type_ja")
+        if isinstance(type_name, str) and (icon := type_icon_data_url(type_name)):
+            images[name] = icon
+    return images, details, categories, tags
+
+
 def _format_options(rows: list[BattleRow]):
     usage = {
         row["name"]: row.get("percentage", "")
@@ -280,6 +354,29 @@ def _load_stat_points(saved: PokemonBuild) -> StatPointValues:
 def _key(pokemon_name: str, field: str) -> str:
     slug = re.sub(r"\W+", "_", pokemon_name)
     return f"pokemon_build_{slug}_{field}"
+
+
+def _selected_detail_roster(
+    current_name: str, current_profile: PokemonProfile
+) -> list[tuple[str, str, PokemonProfile]]:
+    roster: list[tuple[str, str, PokemonProfile]] = []
+    for slot in ("first", "second"):
+        name = st.session_state.get(
+            f"new_advice_{slot}_pokemon",
+            st.session_state.get(f"{slot}_pokemon_select", ""),
+        )
+        if not isinstance(name, str) or name == PLACEHOLDER or name not in POKEMON:
+            continue
+        profile = POKEMON[name]
+        roster.append((slot, name, {**profile, "image": pokemon_image_url(name, profile["image"])}))
+
+    if not any(name == current_name for _, name, _ in roster):
+        slot = st.session_state.get("pokemon_detail_slot", "first")
+        slot = slot if slot in {"first", "second"} else "first"
+        roster.append((slot, current_name, current_profile))
+        if slot == "second":
+            roster.sort(key=lambda entry: entry[0] != "first")
+    return roster
 
 
 def _adjust_stat_point(key: str, amount: int, max_value: int = 32) -> None:
@@ -434,7 +531,7 @@ def render() -> None:
             st.switch_page("app_pages/pokemon_selection.py")
         return
     pokemon = cast(PokemonProfile, raw_pokemon)
-
+    detail_roster = _selected_detail_roster(pokemon_name, pokemon)
     species: PokemonSpecies = SPECIES.get(
         pokemon_name,
         {"base_stats": [0, 0, 0, 0, 0, 0], "abilities": [], "moves": []},
@@ -474,17 +571,13 @@ def render() -> None:
 
     with st.container(key="build_editor_card"):
         with st.container(key="build_identity_card"):
-            header_image, header_text = st.columns([0.14, 0.86], vertical_alignment="center")
-            with header_image:
-                st.image(pokemon["image"], width=72)
-            with header_text:
-                st.markdown(
-                    '<div class="build-identity-eyebrow">設定するポケモン</div>'
-                    f'<div class="detail-number">{pokemon["number"]}　 ·　{pokemon["type"]}</div>'
-                    f'<div class="build-pokemon-name">{pokemon_name}</div>',
-                    unsafe_allow_html=True,
-                )
-
+            pokemon_identity_cards(
+                detail_roster,
+                pokemon_name,
+                key="pokemon_detail_identity",
+            )
+            if st.session_state.pop("pokemon_detail_add_partner_requested", False):
+                st.switch_page("app_pages/pokemon_selection.py")
         nature_col, ability_col, item_col = st.columns(3, gap="medium")
         with nature_col:
             saved_nature = saved.get("nature", "指定なし")
@@ -559,6 +652,12 @@ def render() -> None:
                     '<div class="build-section-title move-section-title">技を選ぶ</div>',
                     unsafe_allow_html=True,
                 )
+                (
+                    move_icon_sources,
+                    move_details,
+                    move_categories,
+                    move_tags,
+                ) = _move_picker_metadata(move_names)
                 move_options = ["指定しない", *move_names]
                 move_keys = [
                     _key(pokemon_name, f"move_{index}") for index in range(4)
@@ -587,25 +686,39 @@ def render() -> None:
                         for move in move_options
                         if move == "指定しない" or move not in selected_elsewhere
                     ]
-                    moves.append(
-                        st.selectbox(
-                            f"技{index + 1}",
-                            available_moves,
-                            key=move_key,
-                            label_visibility="collapsed",
-                        )
+                    selected_move = image_selectbox(
+                        f"技{index + 1}",
+                        available_moves,
+                        st.session_state[move_key],
+                        move_icon_sources,
+                        key=move_key,
+                        option_details=move_details,
+                        option_categories=move_categories,
+                        option_tags=move_tags,
+                        reserve_image_space=False,
+                        hide_label=True,
                     )
+                    st.session_state[move_key] = selected_move
+                    moves.append(selected_move)
 
                 selected_moves = [move for move in moves if move != "指定しない"]
                 move_summary = "、".join(selected_moves) if selected_moves else "技はまだ選択されていません。"
-                st.caption(
-                    f"設定中: 性格 {nature}　/　特性 {ability}　/　持ち物 {item}"
-                )
-                st.markdown(
-                    f'<div class="build-summary"><b>選択した技</b><br>'
-                    f'<span>{escape(move_summary)}</span></div>',
-                    unsafe_allow_html=True,
-                )
+
+    build: PokemonBuild = {
+        "nature": nature,
+        "ability": ability,
+        "item": item,
+        "stat_points": stat_points,
+        "actual_stats": calculate_champions_stats(
+            species["base_stats"], stat_points, nature
+        ),
+        "untrained_stats": calculate_champions_stats(
+            species["base_stats"], {}, nature
+        ),
+        "moves": moves,
+    }
+    # Save each rendered build as a draft so carousel navigation keeps edits.
+    builds[pokemon_name] = build
 
     with st.container(key="build_actions"):
         back_col, save_col = st.columns([0.42, 0.58], gap="small")
@@ -626,19 +739,6 @@ def render() -> None:
                         f"能力ポイントの合計を{MAX_TOTAL_STAT_POINTS}以下にしてください。"
                     )
                 else:
-                    build: PokemonBuild = {
-                        "nature": nature,
-                        "ability": ability,
-                        "item": item,
-                        "stat_points": stat_points,
-                        "actual_stats": calculate_champions_stats(
-                            species["base_stats"], stat_points, nature
-                        ),
-                        "untrained_stats": calculate_champions_stats(
-                            species["base_stats"], {}, nature
-                        ),
-                        "moves": moves,
-                    }
                     first_selected = st.session_state.get(
                         "new_advice_first_pokemon",
                         st.session_state.get("first_pokemon_select", ""),
@@ -647,11 +747,10 @@ def render() -> None:
                         "new_advice_second_pokemon",
                         st.session_state.get("second_pokemon_select", ""),
                     )
-                    placeholder = "選択してください"
                     if (
                         st.session_state.get("pokemon_detail_slot") == "second"
                         and first_selected
-                        and first_selected != placeholder
+                        and first_selected != PLACEHOLDER
                     ):
                         first_pokemon = first_selected
                         second_pokemon = pokemon_name
@@ -659,19 +758,36 @@ def render() -> None:
                         first_pokemon = pokemon_name
                         second_pokemon = (
                             second_selected
-                            if second_selected not in ("", placeholder, pokemon_name)
+                            if second_selected not in ("", PLACEHOLDER, pokemon_name)
                             else ""
                         )
+                    selected_names = [
+                        name
+                        for name in (first_pokemon, second_pokemon)
+                        if name and name != PLACEHOLDER
+                    ]
+                    conversation_builds = {}
+                    for name in selected_names:
+                        saved_build = builds.get(name)
+                        if not isinstance(saved_build, dict):
+                            conversation_builds[name] = {}
+                            continue
+                        conversation_builds[name] = {
+                            **saved_build,
+                            "moves": [
+                                move for move in (saved_build.get("moves") or [])
+                                if move != PLACEHOLDER
+                            ],
+                        }
                     try:
                         conversation = create_pokemon_conversation(
                             store,
                             (first_pokemon, second_pokemon),
-                            builds={pokemon_name: {**build, "moves": selected_moves}},
+                            builds=conversation_builds,
                         )
                     except ConversationError as error:
                         st.error(str(error))
                     else:
-                        builds[pokemon_name] = build
                         open_conversation(conversation["id"], opening_for=store.user_id)
 
     st.markdown(

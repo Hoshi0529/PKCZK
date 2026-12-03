@@ -36,6 +36,9 @@ _CSS = """
   font-size: 0.875rem;
   line-height: 1.5;
 }
+.item-picker-label[hidden] {
+  display: none;
+}
 .item-picker-control {
   position: relative;
   width: 100%;
@@ -136,6 +139,14 @@ _CSS = """
   text-align: left;
   cursor: pointer;
 }
+.item-picker-option[data-has-detail="true"] {
+  min-height: 64px;
+  align-items: flex-start;
+}
+.item-picker-option[data-has-detail="true"] > img,
+.item-picker-option[data-has-detail="true"] > .item-picker-icon-placeholder {
+  margin-top: 2px;
+}
 .item-picker-option:hover,
 .item-picker-option[data-active="true"] {
   background: #f1f5f1;
@@ -152,8 +163,59 @@ _CSS = """
   flex-wrap: wrap;
   gap: 2px 10px;
 }
+.item-picker-option-content[data-has-detail="true"] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
 .item-picker-option-name {
   overflow-wrap: anywhere;
+}
+.item-picker-option-detail {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: #718078;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.item-picker-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #3d5149;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.item-picker-category-icon {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+}
+.item-picker-detail-values {
+  overflow-wrap: anywhere;
+}
+.item-picker-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.item-picker-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eef3ef;
+  color: #5d7066;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.item-picker-tag-unknown {
+  color: #87948c;
+  font-size: 0.72rem;
 }
 .item-picker-value > .item-picker-option-name {
   overflow: hidden;
@@ -194,6 +256,8 @@ export default function(component) {
   const { data, parentElement, setStateValue } = component;
   const root = parentElement.querySelector('.item-picker');
   if (!root) return;
+  const optionImage = (option) =>
+    option.image || data.imagesByKey?.[option.imageKey] || '';
 
   const label = root.querySelector('[data-label]');
   const trigger = root.querySelector('.item-picker-trigger');
@@ -206,9 +270,10 @@ export default function(component) {
   let selected = typeof data.value === 'string' ? data.value : '';
 
   label.textContent = data.label || '';
+  label.hidden = Boolean(data.hideLabel);
   const selectedOption = (Array.isArray(data.options) ? data.options : [])
     .find((option) => option.label === selected);
-  renderOptionContent(value, selectedOption || { label: selected }, true);
+  renderOptionContent(value, selectedOption || { label: selected }, true, false);
   trigger.disabled = Boolean(data.disabled);
   trigger.setAttribute(
     'aria-label',
@@ -246,10 +311,14 @@ export default function(component) {
       row.setAttribute('role', 'option');
       row.setAttribute('aria-selected', String(option.label === selected));
       row.dataset.active = String(index === activeIndex);
+      row.dataset.hasDetail = String(
+        Boolean(option.detail || option.category || option.tags !== undefined)
+      );
 
-      if (option.image) {
+      const imageSource = optionImage(option);
+      if (imageSource) {
         const image = document.createElement('img');
-        image.src = option.image;
+        image.src = imageSource;
         image.alt = '';
         image.width = 28;
         image.height = 28;
@@ -263,6 +332,7 @@ export default function(component) {
 
       const content = document.createElement('span');
       content.className = 'item-picker-option-content';
+      content.dataset.hasDetail = row.dataset.hasDetail;
       renderOptionContent(content, option);
       row.appendChild(content);
       row.addEventListener('mouseenter', () => {
@@ -275,7 +345,7 @@ export default function(component) {
         trigger.focus();
         if (option.label !== selected) {
           selected = option.label;
-          renderOptionContent(value, option, true);
+          renderOptionContent(value, option, true, false);
           trigger.setAttribute(
             'aria-label',
             `${data.label || ''}: ${selected}${modifierDescription(option)}`
@@ -294,11 +364,12 @@ export default function(component) {
     }
   }
 
-  function renderOptionContent(container, option, showImage = false) {
+  function renderOptionContent(container, option, showImage = false, showDetail = true) {
     container.replaceChildren();
-    if (showImage && option.image) {
+    const imageSource = optionImage(option);
+    if (showImage && imageSource) {
       const image = document.createElement('img');
-      image.src = option.image;
+      image.src = imageSource;
       image.alt = '';
       image.width = 28;
       image.height = 28;
@@ -311,6 +382,54 @@ export default function(component) {
     name.className = 'item-picker-option-name';
     name.textContent = String(option.label || '');
     container.appendChild(name);
+
+    if (showDetail && (option.category || option.detail || option.tags !== undefined)) {
+      const detail = document.createElement('span');
+      detail.className = 'item-picker-option-detail';
+      if (option.category) {
+        const category = document.createElement('span');
+        category.className = 'item-picker-category';
+        const categoryImage = data.imagesByKey?.[option.category.iconKey];
+        if (categoryImage) {
+          const icon = document.createElement('img');
+          icon.className = 'item-picker-category-icon';
+          icon.src = categoryImage;
+          icon.alt = '';
+          icon.width = 20;
+          icon.height = 20;
+          icon.decoding = 'async';
+          category.appendChild(icon);
+        }
+        const categoryName = document.createElement('span');
+        categoryName.textContent = String(option.category.label || '');
+        category.appendChild(categoryName);
+        detail.appendChild(category);
+      }
+      if (option.detail) {
+        const values = document.createElement('span');
+        values.className = 'item-picker-detail-values';
+        values.textContent = String(option.detail);
+        detail.appendChild(values);
+      }
+      container.appendChild(detail);
+    }
+
+    if (showDetail && Array.isArray(option.tags) && option.tags.length > 0) {
+      const tagList = document.createElement('span');
+      tagList.className = 'item-picker-tag-list';
+      for (const tagText of option.tags) {
+        const tag = document.createElement('span');
+        tag.className = 'item-picker-tag';
+        tag.textContent = String(tagText);
+        tagList.appendChild(tag);
+      }
+      container.appendChild(tagList);
+    } else if (showDetail && option.tags === null) {
+      const unknownTags = document.createElement('span');
+      unknownTags.className = 'item-picker-tag-unknown';
+      unknownTags.textContent = 'タグ未確認';
+      container.appendChild(unknownTags);
+    }
 
     if (option.raisedStat && option.loweredStat) {
       appendModifier(container, `↑ ${option.raisedStat} ×1.1`, 'up');
@@ -426,22 +545,53 @@ def image_selectbox(
     key: str,
     disabled: bool = False,
     option_modifiers: dict[str, tuple[str, str]] | None = None,
+    option_details: dict[str, str] | None = None,
+    option_categories: dict[str, dict[str, str]] | None = None,
+    option_tags: dict[str, list[str] | None] | None = None,
     neutral_options: Sequence[str] = (),
     reserve_image_space: bool = True,
+    hide_label: bool = False,
 ) -> str:
     """Render a searchable selectbox-like control with optional images and modifiers."""
     option_modifiers = option_modifiers or {}
+    option_details = option_details or {}
+    option_categories = option_categories or {}
+    option_tags = option_tags or {}
     neutral_option_names = set(neutral_options)
-    component_options = [
-        {
+    images_by_key: dict[str, str] = {}
+    image_keys: dict[str, str] = {}
+
+    def register_image(image: str | None) -> str | None:
+        if not image:
+            return None
+        image_key = image_keys.get(image)
+        if image_key is None:
+            image_key = f"image-{len(images_by_key)}"
+            image_keys[image] = image_key
+            images_by_key[image_key] = image
+        return image_key
+
+    component_options = []
+    for option in options:
+        category = option_categories.get(option)
+        category_option = None
+        if category:
+            category_option = {
+                "label": category.get("label", ""),
+                "iconKey": register_image(category.get("image")),
+            }
+        component_option = {
             "label": option,
-            "image": image_sources.get(option),
+            "imageKey": register_image(image_sources.get(option)),
             "raisedStat": option_modifiers.get(option, (None, None))[0],
             "loweredStat": option_modifiers.get(option, (None, None))[1],
             "neutral": option in neutral_option_names,
+            "detail": option_details.get(option),
+            "category": category_option,
         }
-        for option in options
-    ]
+        if option in option_tags:
+            component_option["tags"] = option_tags[option]
+        component_options.append(component_option)
     component_key = f"{key}_image_select"
 
     def sync_selected_value() -> None:
@@ -456,9 +606,11 @@ def image_selectbox(
         data={
             "label": label,
             "options": component_options,
+            "imagesByKey": images_by_key,
             "value": value,
             "disabled": disabled,
             "reserveImageSpace": reserve_image_space,
+            "hideLabel": hide_label,
         },
         default={"selected": value},
         key=component_key,

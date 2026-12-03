@@ -1,0 +1,3245 @@
+{
+  "source_url": "https://pkmn-cp-dataportal.com/move/",
+  "retrieved_on": "2026-12-03",
+  "category_fallback_source": "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/moves.ts",
+  "moves": {
+    "accelerock": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "acidarmor": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "acidspray": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "弾"
+      ]
+    },
+    "acrobatics": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "acupressure": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "aerialace": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "afteryou": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "agility": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "aircutter": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "切り",
+        "風"
+      ]
+    },
+    "airslash": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "切り"
+      ]
+    },
+    "alluringvoice": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "allyswitch": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "優先度",
+        "優先度+2"
+      ]
+    },
+    "amnesia": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "ancientpower": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "appleacid": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "aquacutter": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "切り"
+      ]
+    },
+    "aquajet": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "aquaring": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "aquastep": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "踊り"
+      ]
+    },
+    "aquatail": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "armorcannon": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "aromaticmist": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "assurance": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "attract": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "メンタル"
+      ]
+    },
+    "aurasphere": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "弾",
+        "波動"
+      ]
+    },
+    "aurawheel": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "auroraveil": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "avalanche": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度-4"
+      ]
+    },
+    "axekick": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "babydolleyes": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "banefulbunker": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度+4"
+      ]
+    },
+    "barbbarrage": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "batonpass": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "beakblast": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度-3",
+        "弾"
+      ]
+    },
+    "beatup": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "belch": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "bellydrum": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "bind": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "bite": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "bitterblade": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "bittermalice": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "blastburn": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "blazekick": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "blizzard": {
+      "category": "Special",
+      "pp": 8,
+      "tags": [
+        "風"
+      ]
+    },
+    "block": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "bodypress": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "bodyslam": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "bonerush": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "boomburst": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "bounce": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "bravebird": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "breakingswipe": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "brickbreak": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "brutalswing": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "bugbite": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "bugbuzz": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "bulkup": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "bulldoze": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": []
+    },
+    "bulletpunch": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1",
+        "パンチ"
+      ]
+    },
+    "bulletseed": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "弾"
+      ]
+    },
+    "burningjealousy": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "burnup": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "calmmind": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "ceaselessedge": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "charge": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "chargebeam": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "charm": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "chillingwater": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "chillyreception": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "circlethrow": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度-6"
+      ]
+    },
+    "clangingscales": {
+      "category": "Special",
+      "pp": 8,
+      "tags": [
+        "音"
+      ]
+    },
+    "clangoroussoul": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "音",
+        "踊り"
+      ]
+    },
+    "clearsmog": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "closecombat": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "coaching": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "coil": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "comeuppance": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "confuseray": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "copycat": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "corrosivegas": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "cosmicpower": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "cottonguard": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "cottonspore": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "粉"
+      ]
+    },
+    "counter": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度-5"
+      ]
+    },
+    "courtchange": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "covet": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "crabhammer": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "crosschop": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "crosspoison": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "crunch": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "crushclaw": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "curse": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "darkestlariat": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "darkpulse": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "波動"
+      ]
+    },
+    "dazzlinggleam": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "decorate": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "defog": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "destinybond": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "detect": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度+4"
+      ]
+    },
+    "dig": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "direclaw": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "disable": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "メンタル"
+      ]
+    },
+    "disarmingvoice": {
+      "category": "Special",
+      "pp": null,
+      "tags": null
+    },
+    "discharge": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "dive": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "doubleedge": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "doublehit": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "doubleshock": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "パンチ",
+        "接触"
+      ]
+    },
+    "doubleteam": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "dracometeor": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "dragoncheer": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "音"
+      ]
+    },
+    "dragonclaw": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "dragondance": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "踊り"
+      ]
+    },
+    "dragondarts": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "dragonpulse": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "波動"
+      ]
+    },
+    "dragonrush": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "dragontail": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度-6"
+      ]
+    },
+    "drainingkiss": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "drainpunch": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "drillpeck": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "drillrun": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "drumbeating": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "dualwingbeat": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "dynamicpunch": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "earthpower": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "earthquake": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "eerieimpulse": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "eeriespell": {
+      "category": "Special",
+      "pp": 8,
+      "tags": [
+        "音"
+      ]
+    },
+    "electricterrain": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "electrify": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "electroball": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "弾"
+      ]
+    },
+    "electroshot": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "electroweb": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "encore": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "メンタル"
+      ]
+    },
+    "endeavor": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "endure": {
+      "category": "Status",
+      "pp": 12,
+      "tags": [
+        "優先度",
+        "優先度+4"
+      ]
+    },
+    "energyball": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "弾"
+      ]
+    },
+    "entrainment": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "eruption": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "expandingforce": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "explosion": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "爆発"
+      ]
+    },
+    "extrasensory": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "extremespeed": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+2"
+      ]
+    },
+    "facade": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "fairylock": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "fakeout": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+3"
+      ]
+    },
+    "faketears": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "featherdance": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "踊り"
+      ]
+    },
+    "feint": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "優先度",
+        "優先度+2"
+      ]
+    },
+    "fellstinger": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "ficklebeam": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "fierydance": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "踊り"
+      ]
+    },
+    "finalgambit": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "fireblast": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "firefang": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "firelash": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "firepunch": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "firespin": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "firstimpression": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+2"
+      ]
+    },
+    "fissure": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "flail": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "flamecharge": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "flamethrower": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "flareblitz": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "flashcannon": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "flatter": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "fling": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "flipturn": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "flowertrick": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "fly": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "flyingpress": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "focusblast": {
+      "category": "Special",
+      "pp": 8,
+      "tags": [
+        "弾"
+      ]
+    },
+    "focusenergy": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "focuspunch": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度-3",
+        "パンチ"
+      ]
+    },
+    "followme": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+2"
+      ]
+    },
+    "forestscurse": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "foulplay": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "freezedry": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "frenzyplant": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "frostbreath": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "futuresight": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "gastroacid": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "gigadrain": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "gigaimpact": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "gigatonhammer": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "glaiverush": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "glare": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "grassknot": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "grassyglide": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "grassyterrain": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "gravapple": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "gravity": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "growth": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "guardsplit": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "guardswap": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "guillotine": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "gunkshot": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "gyroball": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触",
+        "弾"
+      ]
+    },
+    "hammerarm": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "hardpress": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "haze": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "headlongrush": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "headsmash": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "healbell": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "音"
+      ]
+    },
+    "healingwish": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "healpulse": {
+      "category": "Status",
+      "pp": 12,
+      "tags": [
+        "波動"
+      ]
+    },
+    "heatcrash": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "heatwave": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "風"
+      ]
+    },
+    "heavyslam": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "helpinghand": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+5"
+      ]
+    },
+    "hex": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "highhorsepower": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "highjumpkick": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "honeclaws": {
+      "category": "Status",
+      "pp": null,
+      "tags": null
+    },
+    "horndrill": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "hornleech": {
+      "category": "Physical",
+      "pp": 10,
+      "tags": [
+        "接触"
+      ]
+    },
+    "howl": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "音"
+      ]
+    },
+    "hurricane": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "風"
+      ]
+    },
+    "hydrocannon": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "hydropump": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "hyperbeam": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "hypervoice": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "hypnosis": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "icebeam": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "icefang": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "icehammer": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "icepunch": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "iceshard": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "icespinner": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "iciclecrash": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "iciclespear": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": []
+    },
+    "icywind": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "風"
+      ]
+    },
+    "imprison": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "infernalparade": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "inferno": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "infestation": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "ingrain": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "instruct": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "irondefense": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "ironhead": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "irontail": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "jawlock": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "jetpunch": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1",
+        "パンチ"
+      ]
+    },
+    "kingsshield": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度+4"
+      ]
+    },
+    "knockoff": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "kowtowcleave": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "lashout": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "lastresort": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "lastrespects": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "lavaplume": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "leafblade": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "leafstorm": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "leechlife": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "leechseed": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "lifedew": {
+      "category": "Status",
+      "pp": 12,
+      "tags": [
+        "回復"
+      ]
+    },
+    "lightofruin": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "lightscreen": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "liquidation": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "lockon": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "lowkick": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "lowsweep": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "luminacrash": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "lunge": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "machpunch": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1",
+        "パンチ"
+      ]
+    },
+    "magicalleaf": {
+      "category": "Special",
+      "pp": null,
+      "tags": null
+    },
+    "magicpowder": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "粉"
+      ]
+    },
+    "magicroom": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "magneticflux": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "magnetrise": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "makeitrain": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "matchagotcha": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "meanlook": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "megahorn": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "megakick": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "memento": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "metalburst": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "metalsound": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "音"
+      ]
+    },
+    "meteorassault": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "meteorbeam": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "meteormash": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "milkdrink": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "minimize": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "mirrorcoat": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度-5"
+      ]
+    },
+    "mistyexplosion": {
+      "category": "Special",
+      "pp": 8,
+      "tags": [
+        "爆発"
+      ]
+    },
+    "mistyterrain": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "moonblast": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "moonlight": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "morningsun": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "mortalspin": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "mountaingale": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "muddywater": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "mudshot": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "mudslap": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "mysticalfire": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "nastyplot": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "nightdaze": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "nightshade": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "nightslash": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "nobleroar": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "音"
+      ]
+    },
+    "noretreat": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "nuzzle": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "octolock": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "outrage": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "overdrive": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "overheat": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "painsplit": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "paraboliccharge": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "partingshot": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "音"
+      ]
+    },
+    "payback": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "perishsong": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "音"
+      ]
+    },
+    "petalblizzard": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "風"
+      ]
+    },
+    "petaldance": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "踊り"
+      ]
+    },
+    "phantomforce": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "pinmissile": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": []
+    },
+    "playrough": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "pluck": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "poisonfang": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "poisonjab": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "poisonpowder": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "粉"
+      ]
+    },
+    "pollenpuff": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "弾"
+      ]
+    },
+    "poltergeist": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "populationbomb": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "pounce": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "powergem": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "powersplit": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "powerswap": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "powertrick": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "powertrip": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "powerwhip": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "protect": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度+4"
+      ]
+    },
+    "psychic": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "psychicfangs": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "psychicnoise": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "psychicterrain": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "psychocut": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "切り"
+      ]
+    },
+    "psychup": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "psyshieldbash": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "psyshock": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "pyroball": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "弾"
+      ]
+    },
+    "quash": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "quickattack": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "quickguard": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "優先度",
+        "優先度+3"
+      ]
+    },
+    "quiverdance": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "踊り"
+      ]
+    },
+    "ragefist": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "パンチ",
+        "接触"
+      ]
+    },
+    "ragepowder": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+2"
+      ]
+    },
+    "ragingbull": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "ragingfury": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "raindance": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "rapidspin": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "razorshell": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "recover": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "recycle": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "reflect": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "reflecttype": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "rest": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "reversal": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "revivalblessing": {
+      "category": "Status",
+      "pp": 1,
+      "tags": []
+    },
+    "risingvoltage": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "roar": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度-6",
+        "音"
+      ]
+    },
+    "rockblast": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "弾"
+      ]
+    },
+    "rockpolish": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "rockslide": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "rocktomb": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": []
+    },
+    "rockwrecker": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "弾"
+      ]
+    },
+    "roleplay": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "roost": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "round": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "音"
+      ]
+    },
+    "sacredsword": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "safeguard": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "saltcure": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": []
+    },
+    "sandstorm": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "風"
+      ]
+    },
+    "sandtomb": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": []
+    },
+    "scald": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "scaleshot": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": []
+    },
+    "scaryface": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "scorchingsands": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "screech": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "音"
+      ]
+    },
+    "seedbomb": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "弾"
+      ]
+    },
+    "seismictoss": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "selfdestruct": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "爆発"
+      ]
+    },
+    "shadowball": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "弾"
+      ]
+    },
+    "shadowclaw": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "shadowpunch": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "shadowsneak": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "shedtail": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "sheercold": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "shellsidearm": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "shellsmash": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "shelter": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "shiftgear": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "simplebeam": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "sing": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "音"
+      ]
+    },
+    "skillswap": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "skittersmack": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "skyattack": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "slackoff": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "slash": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "sleeppowder": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "粉"
+      ]
+    },
+    "sleeptalk": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "sludgebomb": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "弾"
+      ]
+    },
+    "sludgewave": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "smackdown": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": []
+    },
+    "smartstrike": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "snaptrap": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "snarl": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "音"
+      ]
+    },
+    "snipeshot": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "snore": {
+      "category": "Special",
+      "pp": 16,
+      "tags": [
+        "音"
+      ]
+    },
+    "snowscape": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "soak": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "solarbeam": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "solarblade": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "sparklingaria": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "speedswap": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "spicyextract": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "spikes": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "spikyshield": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度+4"
+      ]
+    },
+    "spiritbreak": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "spiritshackle": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "spite": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "spitup": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "splash": {
+      "category": "Status",
+      "pp": null,
+      "tags": null
+    },
+    "stealthrock": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "steelbeam": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "steelroller": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "steelwing": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "stickyweb": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "stockpile": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "stompingtantrum": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "stoneaxe": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "stoneedge": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": []
+    },
+    "storedpower": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "stormthrow": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "strengthsap": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "stringshot": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "strugglebug": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "stuffcheeks": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "stunspore": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "粉"
+      ]
+    },
+    "substitute": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "suckerpunch": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "sunnyday": {
+      "category": "Status",
+      "pp": 8,
+      "tags": []
+    },
+    "supercellslam": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "superfang": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "superpower": {
+      "category": "Physical",
+      "pp": 8,
+      "tags": [
+        "接触"
+      ]
+    },
+    "surf": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "swagger": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "swallow": {
+      "category": "Status",
+      "pp": 12,
+      "tags": [
+        "回復"
+      ]
+    },
+    "sweetkiss": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "sweetscent": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "switcheroo": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "swordsdance": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "踊り"
+      ]
+    },
+    "synthesis": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "syrupbomb": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "弾"
+      ]
+    },
+    "tailslap": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "tailwind": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "風"
+      ]
+    },
+    "taunt": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "メンタル"
+      ]
+    },
+    "tearfullook": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "teatime": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "teeterdance": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "踊り"
+      ]
+    },
+    "temperflare": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "terrainpulse": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "波動"
+      ]
+    },
+    "thief": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "thrash": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "throatchop": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "thunder": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "thunderbolt": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "thunderfang": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "噛み"
+      ]
+    },
+    "thunderpunch": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "パンチ"
+      ]
+    },
+    "thundershock": {
+      "category": "Special",
+      "pp": null,
+      "tags": null
+    },
+    "thunderwave": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "tickle": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "tidyup": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "topsyturvy": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "torchsong": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "torment": {
+      "category": "Status",
+      "pp": 16,
+      "tags": [
+        "メンタル"
+      ]
+    },
+    "toxic": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "toxicspikes": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "toxicthread": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "trailblaze": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "transform": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "triattack": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "trick": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "trickortreat": {
+      "category": "Status",
+      "pp": 20,
+      "tags": []
+    },
+    "trickroom": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "優先度",
+        "優先度-7"
+      ]
+    },
+    "triplearrows": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": []
+    },
+    "tripleaxel": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "tropkick": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "twinbeam": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "upperhand": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "優先度",
+        "優先度+3"
+      ]
+    },
+    "uproar": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "音"
+      ]
+    },
+    "uturn": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "vacuumwave": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "venoshock": {
+      "category": "Special",
+      "pp": 12,
+      "tags": []
+    },
+    "voltswitch": {
+      "category": "Special",
+      "pp": 20,
+      "tags": []
+    },
+    "volttackle": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "waterfall": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "waterpulse": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "波動"
+      ]
+    },
+    "watershuriken": {
+      "category": "Special",
+      "pp": 20,
+      "tags": [
+        "優先度",
+        "優先度+1"
+      ]
+    },
+    "waterspout": {
+      "category": "Special",
+      "pp": 8,
+      "tags": []
+    },
+    "wavecrash": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    },
+    "weatherball": {
+      "category": "Special",
+      "pp": 12,
+      "tags": [
+        "弾"
+      ]
+    },
+    "whirlpool": {
+      "category": "Special",
+      "pp": 16,
+      "tags": []
+    },
+    "whirlwind": {
+      "category": "Status",
+      "pp": 20,
+      "tags": [
+        "風",
+        "優先度",
+        "優先度-6"
+      ]
+    },
+    "wideguard": {
+      "category": "Status",
+      "pp": 12,
+      "tags": [
+        "優先度",
+        "優先度+3"
+      ]
+    },
+    "wildcharge": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "willowisp": {
+      "category": "Status",
+      "pp": 16,
+      "tags": []
+    },
+    "wish": {
+      "category": "Status",
+      "pp": 8,
+      "tags": [
+        "回復"
+      ]
+    },
+    "wonderroom": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "woodhammer": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "worryseed": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "wrap": {
+      "category": "Physical",
+      "pp": 20,
+      "tags": [
+        "接触"
+      ]
+    },
+    "xscissor": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触",
+        "切り"
+      ]
+    },
+    "yawn": {
+      "category": "Status",
+      "pp": 12,
+      "tags": []
+    },
+    "zapcannon": {
+      "category": "Special",
+      "pp": 8,
+      "tags": [
+        "弾"
+      ]
+    },
+    "zenheadbutt": {
+      "category": "Physical",
+      "pp": 16,
+      "tags": [
+        "接触"
+      ]
+    },
+    "zingzap": {
+      "category": "Physical",
+      "pp": 12,
+      "tags": [
+        "接触"
+      ]
+    }
+  }
+}

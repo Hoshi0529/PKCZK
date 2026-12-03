@@ -15,13 +15,23 @@ TYPE_ICONS = {
 
 
 @lru_cache(maxsize=18)
-def _type_badge(name: str) -> str:
-    icon = ""
-    if name in TYPE_ICONS:
-        path = DATA_DIR / "type_icons" / f"{TYPE_ICONS[name]}.png"
+def type_icon_data_url(name: str) -> str | None:
+    icon_name = TYPE_ICONS.get(name)
+    if not icon_name:
+        return None
+    path = DATA_DIR / "type_icons" / f"{icon_name}.png"
+    try:
         data = b64encode(path.read_bytes()).decode("ascii")
-        icon = f'<img src="data:image/png;base64,{data}" width="24" height="24" alt="">'
-    return f'<span class="selection-type">{icon}{escape(name)}</span>'
+    except OSError:
+        return None
+    return f"data:image/png;base64,{data}"
+
+
+@lru_cache(maxsize=18)
+def _type_badge(name: str) -> str:
+    icon = type_icon_data_url(name)
+    image = f'<img src="{icon}" width="24" height="24" alt="">' if icon else ""
+    return f'<span class="selection-type">{image}{escape(name)}</span>'
 
 
 def type_badges(types: str) -> str:

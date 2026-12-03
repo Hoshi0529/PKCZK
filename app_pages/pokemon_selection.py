@@ -6,7 +6,6 @@ from back.conversations import ConversationError, ConversationStore
 from ui.chat_session import (
     create_pokemon_conversation,
     open_conversation,
-    remember_selected_pokemon,
     require_conversation_store,
 )
 from ui.layout import configure_page
