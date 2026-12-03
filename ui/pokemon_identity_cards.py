@@ -5,6 +5,7 @@ from collections.abc import Sequence
 import streamlit as st
 
 from ui.pokemon_types import PokemonProfile
+from ui.type_icons import type_icon_data_url
 
 
 _HTML = '<div class="pokemon-identity-grid" data-cards></div>'
@@ -74,8 +75,23 @@ _CSS = """
   font-weight: 750;
 }
 .pokemon-identity-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   color: #718078;
   font-size: 14px;
+}
+.pokemon-identity-type-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.pokemon-identity-type-part img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 .pokemon-identity-add {
   justify-content: center;
@@ -131,7 +147,30 @@ export default function(component) {
     name.textContent = String(card.name || '');
     const type = document.createElement('span');
     type.className = 'pokemon-identity-type';
-    type.textContent = [card.number, card.type].filter(Boolean).join('　');
+    if (card.number) {
+      const number = document.createElement('span');
+      number.textContent = String(card.number);
+      type.appendChild(number);
+    }
+    const types = Array.isArray(card.types) ? card.types : [];
+    for (const [typeIndex, typeInfo] of types.entries()) {
+      if (typeIndex > 0) type.appendChild(document.createTextNode('/'));
+      const part = document.createElement('span');
+      part.className = 'pokemon-identity-type-part';
+      if (typeInfo.icon) {
+        const icon = document.createElement('img');
+        icon.src = String(typeInfo.icon);
+        icon.alt = '';
+        icon.width = 20;
+        icon.height = 20;
+        icon.decoding = 'async';
+        part.appendChild(icon);
+      }
+      const label = document.createElement('span');
+      label.textContent = String(typeInfo.name || '');
+      part.appendChild(label);
+      type.appendChild(part);
+    }
     copy.append(eyebrow, name, type);
     button.appendChild(copy);
     button.addEventListener('click', () => setStateValue('selected', card.slot));
@@ -173,7 +212,14 @@ def pokemon_identity_cards(
             "name": name,
             "image": profile["image"],
             "number": profile["number"],
-            "type": profile["type"],
+            "types": [
+                {
+                    "name": type_name.strip(),
+                    "icon": type_icon_data_url(type_name.strip()),
+                }
+                for type_name in profile["type"].split("/")
+                if type_name.strip()
+            ],
         }
         for slot, name, profile in roster
     ]

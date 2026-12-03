@@ -1,6 +1,7 @@
 import base64
 import json
 import re
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from typing import cast
@@ -216,6 +217,57 @@ def _is_mega_pokemon(pokemon_name: str) -> bool:
         and isinstance(saved_name, str)
         and saved_name.startswith("Mega ")
     )
+
+
+UNSPECIFIED_ITEM = "\u6307\u5b9a\u3057\u306a\u3044"
+
+
+@lru_cache(maxsize=1)
+def _mega_stone_names() -> frozenset[str]:
+    return frozenset(
+        stone
+        for name in POKEMON_ID_BY_NAME
+        if _is_mega_pokemon(name)
+        if (stone := _mega_stone_for_pokemon(name))
+    )
+
+
+def _other_roster_item(
+    current_name: str,
+    roster: list[tuple[str, str, PokemonProfile]],
+    builds: PokemonBuildMap,
+) -> str | None:
+    for _, name, _ in roster:
+        if name == current_name:
+            continue
+        item_key = _key(name, "item")
+        saved_build = builds.get(name, {})
+        item = st.session_state.get(item_key, saved_build.get("item"))
+        if isinstance(item, str) and item != UNSPECIFIED_ITEM:
+            return item
+    return None
+
+
+def _deduplicate_build_items(
+    names: list[str], builds: PokemonBuildMap
+) -> None:
+    """Keep the first specified item and clear later duplicate or invalid Mega items."""
+    mega_stone_names = _mega_stone_names()
+    seen_items: set[str] = set()
+    for name in names:
+        build = builds.get(name)
+        if not isinstance(build, dict):
+            continue
+        item = build.get("item")
+        if not isinstance(item, str) or item == UNSPECIFIED_ITEM:
+            continue
+        invalid_mega_item = item in mega_stone_names and not _is_mega_pokemon(name)
+        if invalid_mega_item or item in seen_items:
+            build["item"] = UNSPECIFIED_ITEM
+            item_key = _key(name, "item")
+            st.session_state[item_key] = UNSPECIFIED_ITEM
+            continue
+        seen_items.add(item)
 
 
 @st.cache_data(ttl=24 * 60 * 60, show_spinner=False)
@@ -544,6 +596,9 @@ def render() -> None:
         "moves": _local_moves(pokemon_name, species["moves"]),
     }
     builds = cast(PokemonBuildMap, st.session_state.setdefault("pokemon_builds", {}))
+    _deduplicate_build_items(
+        [name for _, name, _ in detail_roster], builds
+    )
     saved: PokemonBuild = builds.get(pokemon_name, {})
     saved_moves: list[str] = (saved.get("moves") or []) + [""] * 4
     saved_stats = _load_stat_points(saved)
@@ -556,11 +611,15 @@ def render() -> None:
     is_mega = _is_mega_pokemon(pokemon_name)
     mega_stone = _mega_stone_for_pokemon(pokemon_name)
     unavailable_mega_stone = "\u5bfe\u5fdc\u3059\u308b\u30e1\u30ac\u30b9\u30c8\u30fc\u30f3\u304c\u3042\u308a\u307e\u305b\u3093"
+    available_items = _load_local_options("items.json", "items") or ITEMS
     item_names = [mega_stone] if mega_stone else (
         [unavailable_mega_stone]
         if is_mega
-        else (_load_local_options("items.json", "items") or ITEMS)
+        else [item for item in available_items if item not in _mega_stone_names()]
     )
+    other_item = _other_roster_item(pokemon_name, detail_roster, builds)
+    if other_item in item_names and other_item != UNSPECIFIED_ITEM:
+        item_names = [item for item in item_names if item != other_item]
     nature_names = _load_local_options("natures.json", "natures") or NATURES
 
     st.markdown(
@@ -766,6 +825,7 @@ def render() -> None:
                         for name in (first_pokemon, second_pokemon)
                         if name and name != PLACEHOLDER
                     ]
+                    _deduplicate_build_items(selected_names, builds)
                     conversation_builds = {}
                     for name in selected_names:
                         saved_build = builds.get(name)
