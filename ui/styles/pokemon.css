@@ -605,153 +605,119 @@
 
 .type-pill { --type-color: #237b61; }
 
-.chat-intro {
-    display: flex;
-    gap: 9px;
-    margin: 11px 0 16px;
-    color: #52665c;
-    font-size: 16px;
-}
-
-.chat-intro-mark {
-    color: var(--green);
-    font-size: 17px;
-}
-
-.chat-intro b {
-    color: var(--green);
-    font-size: 16px;
-}
-
-.chat-intro p {
-    margin: 4px 0 0;
-    line-height: 1.7;
-}
-
-.st-key-chat_build_carousel [data-testid="stHorizontalBlock"] {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr) 76px;
-    align-items: center;
-    gap: 8px;
-}
-
-.st-key-chat_build_carousel [data-testid="stColumn"] {
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-.st-key-chat_build_carousel [data-testid="stHorizontalBlock"] [data-testid="stColumn"] [data-testid="stButton"] {
+.st-key-chat_build_carousel {
+    container-type: inline-size;
+    position: relative;
     width: 100%;
-}
-
-.st-key-chat_build_carousel [data-testid="stColumn"] [data-testid="stButton"] > button {
-    background: #fff;
-    color: var(--green);
-}
-
-.st-key-chat_build_carousel [data-testid="stButton"] > button:disabled {
-    background: #f2f5f1;
-    color: #83928a;
+    padding-inline: 56px;
+    box-sizing: border-box;
+    margin-inline: auto;
 }
 
 .chat-build-card {
-    min-height: 112px;
-    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 20fr) minmax(0, 44fr) minmax(0, 36fr);
+    grid-template-areas: "art title stats" "art techniques stats";
+    grid-template-rows: auto 1fr;
+    gap: 20px 24px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 14px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-}
-
-.chat-build-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px 8px;
-    margin-bottom: 10px;
-}
-
-.chat-build-title h2 {
-    margin: 0;
-    padding: 0;
+    border-radius: 16px;
+    background: white;
     color: var(--ink);
-    font-size: 20px;
-    line-height: 1.4;
-}
-
-.chat-build-body {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.chat-build-art {
-    display: flex;
-    width: 68px;
-    height: 68px;
-    flex: 0 0 68px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: #fff2c8;
-}
-
-.chat-build-art img {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-}
-
-.chat-build-content {
-    flex: 1;
-    min-width: 0;
-    color: #52665c;
-    font-size: 16px;
     overflow-wrap: anywhere;
 }
 
-.chat-build-fields {
+.chat-build-art {
+    grid-area: art;
+    display: grid;
+    place-items: center;
+}
+
+.chat-build-card .chat-build-art img {
+    width: min(100%, 176px);
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.chat-build-title {
+    grid-area: title;
     display: flex;
-    flex-wrap: wrap;
-    gap: 5px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px 16px;
+}
+.chat-build-techniques { grid-area: techniques; }
+.chat-build-stats { grid-area: stats; }
+.chat-build-card h2 { margin: 0; padding: 0; }
+.chat-build-types { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+
+.chat-build-fields { display: grid; gap: 8px; margin: 0 0 20px; }
+.chat-build-fields > div { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); }
+.chat-build-fields dt { font-weight: 600; }
+.chat-build-fields dd { margin: 0; }
+
+.chat-build-card .chat-build-moves {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
     margin: 0;
+    font-size: 14px;
 }
 
-.chat-build-fields > div {
-    min-width: 0;
+.chat-build-card .chat-build-moves :is(th, td) {
+    padding: 10px 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
-.chat-build-fields dt,
-.chat-build-fields dd {
-    display: inline;
-    margin: 0;
+.chat-build-moves :is(th, td):first-child { width: 40%; }
+.chat-build-moves :is(th, td):nth-child(2) { width: 34%; }
+.chat-build-moves :is(th, td):nth-child(3) { width: 14%; }
+.chat-build-moves :is(th, td):nth-child(4) { width: 12%; }
+.chat-build-moves .selection-type { display: inline-flex; white-space: nowrap; }
+.chat-build-moves img { vertical-align: middle; margin-right: 4px; }
+
+.chat-stat-row {
+    display: grid;
+    grid-template-columns: 5em minmax(0, 1fr) minmax(4ch, max-content);
+    align-items: center;
+    gap: 8px;
+    margin-block: 6px;
+}
+.chat-stat-row strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.chat-stat-track {
+    display: flex;
+    height: 10px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #e5ebe7;
+}
+.chat-stat-track.low { --meter-color: #b93945; }
+.chat-stat-track.medium { --meter-color: #26825d; }
+.chat-stat-track.high { --meter-color: #245fbd; }
+.chat-stat-track span { background: var(--meter-color); }
+.chat-stat-track span + span { background: color-mix(in srgb, var(--meter-color) 40%, white); }
+
+@container (width < 800px) {
+    .chat-build-card {
+        grid-template-columns: minmax(0, 88px) minmax(0, 1fr);
+        grid-template-areas: "art title" "techniques techniques" "stats stats";
+        grid-template-rows: auto;
+        padding: 16px 14px;
+    }
+    .chat-build-title { align-self: center; }
 }
 
-.chat-build-fields dt {
-    margin-right: 5px;
-    color: var(--ink);
-    font-weight: 650;
-}
+@media (max-width: 620px) {
 
-.chat-build-content .chat-build-unset {
-    margin: 0;
-}
 
-.chat-build-moves,
-.chat-build-stats {
-    flex-basis: 100%;
-}
-
-.chat-build-moves {
-    padding: 6px 8px;
-    border-radius: 7px;
-    background: #f2f5f1;
-}
-
-.chat-section-heading {
-    margin: 16px 0 8px;
-    color: var(--ink);
-    font-size: 18px;
-    font-weight: 700;
 }
 
 .chat-empty-note {
@@ -782,26 +748,6 @@
     border-color: var(--line);
     border-radius: 11px;
     font-size: 18px;
-}
-
-@media (max-width: 760px) {
-    .st-key-chat_build_carousel [data-testid="stHorizontalBlock"] {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 24px;
-    }
-    .st-key-chat_build_carousel [data-testid="stColumn"]:nth-child(1) {
-        grid-area: 2 / 1;
-    }
-    .st-key-chat_build_carousel [data-testid="stColumn"]:nth-child(2) {
-        grid-area: 1 / 1 / 2 / -1;
-    }
-    .st-key-chat_build_carousel [data-testid="stColumn"]:nth-child(3) {
-        grid-area: 2 / 2;
-    }
-    .chat-build-card { padding: 10px; }
-    .chat-build-body { gap: 8px; }
-    .chat-build-art { width: 52px; height: 52px; flex-basis: 52px; }
-    .chat-build-art img { width: 48px; height: 48px; }
 }
 
 [data-testid="stNumberInput"] input,
@@ -871,6 +817,19 @@
     .st-key-build_move_panel { padding: 11px 9px; }
 }
 
+.st-key-selection_workspace [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    box-sizing: border-box;
+    padding-inline: 24px;
+    gap: 16px;
+}
+
+.st-key-selection_workspace [data-testid="stColumn"] {
+    width: 100%;
+    min-width: 0;
+}
+
 .st-key-selection_first_panel,
 .st-key-selection_second_panel {
     min-width: 0;
@@ -904,6 +863,20 @@
     height: 170px;
 }
 
+.selection-types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+}
+
+.selection-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
 .selection-art img {
     display: block;
     width: 100%;
@@ -930,7 +903,144 @@
     .st-key-selection_workspace [data-testid="stColumn"] {
         width: 100%;
         flex: auto;
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 16px;
     }
 
     .selection-preview { height: 225px; }
+}
+
+
+.st-key-chat_build_carousel .st-key-previous_build_card,
+.st-key-chat_build_carousel .st-key-next_build_card {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    z-index: 2;
+}
+.st-key-chat_build_carousel .st-key-previous_build_card { left: 0; }
+.st-key-chat_build_carousel .st-key-next_build_card { right: 0; }
+.st-key-chat_build_carousel :is(.st-key-previous_build_card, .st-key-next_build_card) button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--green);
+}
+.st-key-chat_build_carousel :is(.st-key-previous_build_card, .st-key-next_build_card) button [data-testid="stIconMaterial"] {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+}
+.st-key-chat_build_carousel :is(.st-key-previous_build_card, .st-key-next_build_card) button:disabled { opacity: 0.3; }
+
+/* Extend the composer background from 10px above the input to the bottom. */
+[data-testid="stBottom"]:has(.st-key-chat_prompt),
+[data-testid="stBottom"]:has(.st-key-chat_prompt) > div,
+[data-testid="stBottomBlockContainer"]:has(.st-key-chat_prompt) {
+    background: #fff !important;
+    box-shadow: none !important;
+}
+[data-testid="stBottom"]:has(.st-key-chat_prompt)::before,
+[data-testid="stBottom"]:has(.st-key-chat_prompt)::after,
+[data-testid="stBottom"]:has(.st-key-chat_prompt) > div::before,
+[data-testid="stBottom"]:has(.st-key-chat_prompt) > div::after {
+    display: none;
+}
+[data-testid="stBottomBlockContainer"]:has(.st-key-chat_prompt) {
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+.st-key-chat_prompt [data-testid="stChatInput"] {
+    margin-top: 0;
+    min-height: 60px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+}
+.st-key-chat_prompt [data-testid="stChatInput"] > div {
+    min-height: 58px;
+}
+[data-testid="stAppViewContainer"]:has(.st-key-chat_prompt) [data-testid="stMainBlockContainer"] {
+    padding-bottom: 110px !important;
+}
+
+.chat-build-card,
+.chat-build-card :is(h2, p, dt, dd, th, td, span, strong) {
+    font-size: 18px;
+}
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] :is(p, li, td, th, blockquote, code) {
+    font-size: 20px;
+    line-height: 1.65;
+}
+
+.chat-build-card .chat-build-title h2,
+.chat-build-card .chat-build-title h2 * {
+    font-size: 24px;
+}
+
+@container (width < 400px) {
+    .chat-build-card .chat-build-moves thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .chat-build-card .chat-build-moves,
+    .chat-build-card .chat-build-moves tbody { display: block; }
+    .chat-build-card .chat-build-moves tr {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.8fr);
+        border-bottom: 1px solid var(--line);
+        padding-block: 8px;
+    }
+    .chat-build-card .chat-build-moves td {
+        display: block;
+        width: auto;
+        border: 0;
+        padding: 4px;
+    }
+    .chat-build-card .chat-build-moves td:first-child {
+        grid-column: 1 / -1;
+        font-weight: 600;
+    }
+    .chat-build-card .chat-build-moves td::before {
+        display: block;
+        font-size: 18px;
+        color: var(--muted);
+    }
+    .chat-build-card .chat-build-moves td:nth-child(2)::before { content: "タイプ"; }
+    .chat-build-card .chat-build-moves td:nth-child(3)::before { content: "命中率"; }
+    .chat-build-card .chat-build-moves td:nth-child(4)::before { content: "威力"; }
+    .chat-build-card .chat-build-moves td:nth-child(n+3) { white-space: nowrap; }
+}
+
+.chat-thread-title {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000000;
+    max-width: calc(100vw - 240px);
+    height: 3.75rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    pointer-events: none;
+}
+@media (max-width: 620px) {
+    .chat-thread-title {
+        max-width: calc(100vw - 160px);
+        font-size: 18px;
+    }
 }

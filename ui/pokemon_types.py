@@ -50,6 +50,7 @@ class PokemonBuild(TypedDict, total=False):
     item: str
     stat_points: StatPointValues
     actual_stats: dict[StatName, int]
+    untrained_stats: dict[StatName, int]
     effort: EffortValues  # Legacy EV field, migrated when the build is loaded.
     moves: list[str]
 

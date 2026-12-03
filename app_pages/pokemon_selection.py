@@ -12,10 +12,9 @@ from ui.chat_session import (
 from ui.layout import configure_page
 from ui.pokemon_catalog import POKEMON, pokemon_image_url, pokemon_selection_conflicts
 from ui.sidebar import render_sidebar
+from ui.type_icons import type_badges
 
 PLACEHOLDER = "選択してください"
-
-
 def _saved_selection(slot: str) -> str:
     name = st.session_state.get(
         f"{slot}_pokemon_select", st.session_state.get(f"new_advice_{slot}_pokemon")
@@ -41,10 +40,11 @@ def _render_slot(slot: str, saved: str, other: str) -> str:
                 f'<img src="{escape(image_url, quote=True)}" alt="{escape(selected)}">'
                 if image_url else "画像未登録"
             )
+            badges = type_badges(profile["type"])
             preview = (
                 f'<h2>{escape(selected)}</h2>'
-                f'<span class="type-pill" style="--type-color:{escape(profile["color"])}">'
-                f'{escape(profile["type"])}</span><div class="selection-art">{artwork}</div>'
+                f'<div class="selection-types">{badges}</div>'
+                f'<div class="selection-art">{artwork}</div>'
             )
         else:
             preview = '<p>ポケモンを選ぶとここに表示されます。</p>'
@@ -91,7 +91,6 @@ def _render_selection_workspace(store: ConversationStore) -> None:
             except ConversationError as error:
                 st.error(str(error))
                 return
-            remember_selected_pokemon(conversation["id"], first, partner)
             open_conversation(conversation["id"], opening_for=store.user_id)
 
 

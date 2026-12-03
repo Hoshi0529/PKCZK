@@ -13,14 +13,13 @@ from back.pokemon_metadata import fetch_species_metadata
 from ui.chat_session import (
     create_pokemon_conversation,
     open_conversation,
-    remember_conversation_builds,
-    remember_selected_pokemon,
     require_conversation_store,
 )
 from ui.battle_data import API_ATTRIBUTION
 from ui.item_picker import image_selectbox
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
+from ui.pokemon_stats import NATURE_MODIFIERS, calculate_champions_stats, metadata_stats
 from ui.pokemon_types import (
     MAX_TOTAL_STAT_POINTS,
     STAT_NAMES,
@@ -99,30 +98,6 @@ NATURES = [
     "がんばりや", "きまぐれ", "すなお", "てれや", "まじめ",
 ]
 ITEMS = ["指定しない", "きあいのタスキ", "いのちのたま", "こだわりハチマキ", "こだわりスカーフ", "こだわりメガネ", "たべのこし", "オボンのみ", "とつげきチョッキ"]
-NATURE_MODIFIERS: dict[str, tuple[StatName, StatName]] = {
-    "さみしがり": ("こうげき", "ぼうぎょ"),
-    "いじっぱり": ("こうげき", "とくこう"),
-    "やんちゃ": ("こうげき", "とくぼう"),
-    "ゆうかん": ("こうげき", "すばやさ"),
-    "のうてんき": ("ぼうぎょ", "とくぼう"),
-    "のんき": ("ぼうぎょ", "すばやさ"),
-    "ようき": ("すばやさ", "とくこう"),
-    "ひかえめ": ("とくこう", "こうげき"),
-    "おっとり": ("とくこう", "ぼうぎょ"),
-    "うっかりや": ("とくこう", "とくぼう"),
-    "れいせい": ("とくこう", "すばやさ"),
-    "おくびょう": ("すばやさ", "こうげき"),
-    "ずぶとい": ("ぼうぎょ", "こうげき"),
-    "しんちょう": ("とくぼう", "とくこう"),
-    "わんぱく": ("ぼうぎょ", "とくこう"),
-    "おだやか": ("とくぼう", "こうげき"),
-    "おとなしい": ("とくぼう", "ぼうぎょ"),
-    "なまいき": ("とくぼう", "すばやさ"),
-    "むじゃき": ("すばやさ", "とくぼう"),
-    "せっかち": ("すばやさ", "ぼうぎょ"),
-}
-
-
 def _category_rows(
     battle_data: BattleDataResponse | None, category: str
 ) -> list[BattleRow]:
@@ -242,21 +217,6 @@ def _metadata_abilities(metadata: dict[str, object] | None, fallback: list[str])
     return fallback
 
 
-def _metadata_stats(metadata: dict[str, object] | None, fallback: list[int]) -> list[int]:
-    if not metadata:
-        return fallback
-    keys = ("hp", "atk", "def", "spa", "spd", "spe")
-    values = [metadata.get(key) for key in keys]
-    if not all(isinstance(value, (int, float)) for value in values):
-        return fallback
-
-    # PCBD metadata stores level-50 stats with max-equivalent IVs and zero SP,
-    # while this screen displays species base stats and calculates actual stats
-    # separately. Undo the level-50 offsets before using metadata as base stats.
-    level_50_offsets = (75, 20, 20, 20, 20, 20)
-    return [int(value) - offset for value, offset in zip(values, level_50_offsets)]
-
-
 def _local_moves(pokemon_name: str, fallback: list[str]) -> list[str]:
     showdown_id = _showdown_id_for_name(pokemon_name)
     moves = POKEMON_MOVES.get(showdown_id, []) if showdown_id else []
@@ -315,32 +275,6 @@ def _load_stat_points(saved: PokemonBuild) -> StatPointValues:
         )
         for stat in STAT_NAMES
     }
-
-
-def _calculate_champions_stats(
-    base_stats: list[int], stat_points: StatPointValues, nature: str
-) -> dict[StatName, int]:
-    """Calculate level-50 Champions stats with max-equivalent IVs fixed."""
-    modifier = NATURE_MODIFIERS.get(nature)
-    raised_stat = modifier[0] if modifier else None
-    lowered_stat = modifier[1] if modifier else None
-    actual_stats: dict[StatName, int] = {}
-    for stat_name, base_value in zip(STAT_NAMES, base_stats):
-        points = stat_points.get(stat_name, 0)
-        # At level 50, fixed max-equivalent IVs simplify to base + 75 + SP.
-        if stat_name == "HP":
-            actual_stats[stat_name] = base_value + 75 + points
-            continue
-
-        # Other stats simplify to base + 20 + SP before the nature modifier.
-        neutral_value = base_value + 20 + points
-        if stat_name == raised_stat:
-            actual_stats[stat_name] = neutral_value * 11 // 10
-        elif stat_name == lowered_stat:
-            actual_stats[stat_name] = neutral_value * 9 // 10
-        else:
-            actual_stats[stat_name] = neutral_value
-    return actual_stats
 
 
 def _key(pokemon_name: str, field: str) -> str:
@@ -403,7 +337,8 @@ def _render_stat_points_editor(
         stat_name: int(st.session_state[_key(pokemon_name, f"stat_points_{stat_name}")])
         for stat_name in STAT_NAMES
     }
-    actual_stats = _calculate_champions_stats(base_stats, stat_points, nature)
+    actual_stats = calculate_champions_stats(base_stats, stat_points, nature)
+    nature_modifier = NATURE_MODIFIERS.get(nature)
 
     for stat_name, base_value in zip(STAT_NAMES, base_stats):
         other_stat_points = sum(
@@ -507,7 +442,7 @@ def render() -> None:
     metadata = _fetch_species_metadata(pokemon_name)
     species = {
         **species,
-        "base_stats": _metadata_stats(metadata, species["base_stats"]),
+        "base_stats": metadata_stats(metadata, species["base_stats"]),
         "abilities": _metadata_abilities(metadata, species["abilities"]),
         "moves": _local_moves(pokemon_name, species["moves"]),
     }
@@ -695,8 +630,11 @@ def render() -> None:
                         "ability": ability,
                         "item": item,
                         "stat_points": stat_points,
-                        "actual_stats": _calculate_champions_stats(
+                        "actual_stats": calculate_champions_stats(
                             species["base_stats"], stat_points, nature
+                        ),
+                        "untrained_stats": calculate_champions_stats(
+                            species["base_stats"], {}, nature
                         ),
                         "moves": moves,
                     }
@@ -724,19 +662,15 @@ def render() -> None:
                             else ""
                         )
                     try:
-                        conversation = create_pokemon_conversation(store, (first_pokemon, second_pokemon))
+                        conversation = create_pokemon_conversation(
+                            store,
+                            (first_pokemon, second_pokemon),
+                            builds={pokemon_name: {**build, "moves": selected_moves}},
+                        )
                     except ConversationError as error:
                         st.error(str(error))
                     else:
                         builds[pokemon_name] = build
-                        remember_selected_pokemon(
-                            conversation["id"], first_pokemon, second_pokemon
-                        )
-                        remember_conversation_builds(
-                            store.user_id,
-                            conversation["id"],
-                            {pokemon_name: {**build, "moves": selected_moves}},
-                        )
                         open_conversation(conversation["id"], opening_for=store.user_id)
 
     st.markdown(

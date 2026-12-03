@@ -61,9 +61,14 @@ def _fetch_statistics(showdown_id: str, battle_format: BattleFormat, categories:
                 "percentage": row.get("percentage") or None,
                 "percentage_value": row.get("percentage_value"),
             }
-            kind = {"move": "move", "ability": "ability", "held_item": "item"}.get(category)
+            kind = {"move": "move", "ability": "ability", "held_item": "item", "teammate": "pokemon"}.get(category)
             if kind:
-                entry[f"{kind}_id"] = entity_id(kind, name)
+                entry_id = entity_id(kind, name)
+                if kind == "pokemon":
+                    if entry_id is None:
+                        continue
+                    entry["name"] = entity_name(kind, entry_id)
+                entry[f"{kind}_id"] = entry_id
             if category == "move" and (stats := move_stats(name)) is not None:
                 entry["move_stats"] = stats
             statistics[category].append(entry)

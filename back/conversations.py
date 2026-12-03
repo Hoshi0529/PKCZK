@@ -65,12 +65,18 @@ class ConversationStore:
         return rows[0] if rows else None
 
     def find_messages(self, conversation_id: str) -> list[dict] | None:
-        if self.get(conversation_id) is None:
+        conversation = self.find_with_messages(conversation_id)
+        return conversation[1] if conversation is not None else None
+
+    def find_with_messages(self, conversation_id: str) -> tuple[dict, list[dict]] | None:
+        conversation = self.get(conversation_id)
+        if conversation is None:
             return None
-        return _fetch_all(
+        messages = _fetch_all(
             self.client.table("messages").select("*")
             .eq("conversation_id", conversation_id).order("position")
         )
+        return conversation, messages
 
     def messages(self, conversation_id: str) -> list[dict]:
         messages = self.find_messages(conversation_id)
@@ -78,8 +84,13 @@ class ConversationStore:
             raise ConversationError("この会話は開けません。")
         return messages
 
-    def create(self, title: str = DEFAULT_CONVERSATION_TITLE, *, conversation_id: str | None = None) -> dict:
+    def create(
+        self, title: str = DEFAULT_CONVERSATION_TITLE, *,
+        conversation_id: str | None = None, pokemon_context: dict | None = None,
+    ) -> dict:
         values = {"title": title}
+        if pokemon_context is not None:
+            values["pokemon_context"] = pokemon_context
         if conversation_id is not None:
             values["id"] = conversation_id
         rows = _fetch(self.client.table("conversations").insert(values))

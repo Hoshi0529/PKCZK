@@ -1446,7 +1446,7 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/maushold",
     "saved_name": "Maushold",
     "showdown_name": "Maushold",
-    "metadata_row_available": false
+    "metadata_row_available": true
   },
   "mausholdfour": {
     "metadata_id": "maushold",

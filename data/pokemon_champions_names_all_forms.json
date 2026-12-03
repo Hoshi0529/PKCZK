@@ -1325,6 +1325,12 @@
     "type_ja": ["むし", "ひこう"],
     "type_en": ["bug", "flying"]
   },
+  "vivillonicysnow": {
+    "name_ja": "ビビヨン（ひょうせつのもよう）",
+    "name_en": "Vivillon-Icy Snow",
+    "type_ja": ["むし", "ひこう"],
+    "type_en": ["bug", "flying"]
+  },
   "pyroar": {
     "name_ja": "カエンジシ",
     "name_en": "Pyroar",
@@ -1914,8 +1920,14 @@
     "type_en": ["electric", "fight"]
   },
   "maushold": {
-    "name_ja": "イッカネズミ",
+    "name_ja": "イッカネズミ（３びきかぞく）",
     "name_en": "Maushold",
+    "type_ja": ["ノーマル"],
+    "type_en": ["normal"]
+  },
+  "mausholdfour": {
+    "name_ja": "イッカネズミ（４ひきかぞく）",
+    "name_en": "Maushold-Four",
     "type_ja": ["ノーマル"],
     "type_en": ["normal"]
   },

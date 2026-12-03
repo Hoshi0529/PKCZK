@@ -28,7 +28,10 @@ from typing_extensions import NotRequired, TypedDict
 
 from back.battle_rag import BATTLE_RULES_TOOL, BattleSearchError, render_answer, search_request
 from back.conversations import ConversationError, ConversationStore
-from back.entity_references import ENTITY_PROMPT, EntityTextStream, localize_entities, mentioned_entities
+from back.entity_references import (
+    ENTITY_PROMPT, EntityTextStream, entity_id, entity_name, localize_entities,
+    mentioned_entities, pokemon_roster_prompt, reference_errors, unavailable_species,
+)
 from back.move_stats import MOVE_STATS_TOOL, move_showdown_id, run_move_stats_tool
 from back.observability import workflow_tracing
 from back.opening_display import OpeningDisplay, RECORD_PROMPT
@@ -190,7 +193,8 @@ def _request_completion(
     options = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
     with _groq_client(max_retries=max_retries) as client:
         with client.chat.completions.create(
-            model=MODEL, messages=messages, max_completion_tokens=max_completion_tokens, stream=True, **options,
+            model=MODEL, messages=messages, max_completion_tokens=max_completion_tokens,temperature=0.3,
+            stream=True, **options,
         ) as stream:
             for chunk in stream:
                 usage = chunk.usage or (chunk.x_groq.usage if chunk.x_groq else None) or usage
@@ -304,12 +308,23 @@ def _move_ranking_request(question: str, pokemon: list[ReplyPokemon]) -> dict | 
         "battle_format": "Doubles" if match[1] == "ダブル" else "Singles",
         "categories": ["move"],
     })
-    return {**request, "move_ranking": (selected[0]["name"], int(match["count"]), bool(match["stats"]))}
+    return {**request, "move_ranking": (entity_name("pokemon", showdown_id), int(match["count"]), bool(match["stats"]))}
 
 
 def _decide_tools(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
     question = state["messages"][-1].get("content")
     if isinstance(question, str):
+        for name in unavailable_species(question):
+            # Only answer the single-species availability question locally. A comparison
+            # or a request for alternatives still belongs to the normal conversation.
+            if re.fullmatch(
+                r"\s*(?:チャンピオンズ(?:で|に)(?:は)?)?" + re.escape(name)
+                + r"(?:は|って|が)?(?:チャンピオンズ(?:で|に)(?:は)?)?"
+                r"(?:使え(?:る|ます)|登場(?:する|します)|出(?:る|ます)|い(?:る|ます)|参戦(?:する|します))"
+                r"(?:の|か|のか|んか|んですか)?[?？。!！\s]*",
+                unicodedata.normalize("NFKC", question), re.IGNORECASE,
+            ):
+                return {"answer": "そのポケモンはポケモンチャンピオンズに登場しません。"}
         ranking = _move_ranking_request(question, runtime.context["pokemon"])
         if ranking is not None:
             return ranking
@@ -320,13 +335,14 @@ def _decide_tools(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
             if move_showdown_id(move_name):
                 return _local_tool_request(MOVE_STATS_TOOL["function"]["name"], {"moves": [move_name]})
             if re.fullmatch(r"[ァ-ヶー]+", move_name):
-                return {"answer": f"「{move_name}」の威力・命中率は確認できませんでした。技名を確認してください。"}
+                return {"answer": "その技の威力・命中率は確認できませんでした。技名を確認してください。"}
     request, _ = _request_tool_decision(state["messages"], bool(_allowed_showdown_ids(runtime)))
     return {"tool_request": request} if request is not None else {}
 
 
 def _allowed_showdown_ids(runtime: Runtime[ReplyContext]) -> list[str]:
-    return [showdown_id for pokemon in runtime.context["pokemon"] if (showdown_id := pokemon.get("showdown_id"))]
+    return [value for pokemon in runtime.context["pokemon"]
+            if (value := pokemon.get("showdown_id")) and entity_id("pokemon", value) == value]
 
 
 def _retrieve_battle_data(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
@@ -370,6 +386,10 @@ def _generate_answer(state: ChatState) -> dict[str, str]:
         return {"answer": names.finish()}
     if (evidence := state.get("battle_evidence")) is not None:
         try:
+            evidence = {**evidence, "evidence": [
+                row for row in evidence["evidence"]
+                if not unavailable_species(" ".join(row[key] for key in ("title", "section", "content")))
+            ]}
             raw = ""
             if evidence["evidence"]:
                 excerpts = [
@@ -388,13 +408,35 @@ def _generate_answer(state: ChatState) -> dict[str, str]:
             return {"answer": localize_entities(render_answer(evidence, raw))}
         except BattleSearchError as error:
             raise ChatError(str(error)) from None
-    names = EntityTextStream(get_stream_writer())
-    answer, _ = _request_completion(state["messages"], names.feed)
-    return {"answer": names.finish(answer)}
+    answer, _ = _request_completion(state["messages"], lambda _: None)
+    return {"answer": _checked_answer(state["messages"], answer)}
+
+
+@traceable(name="Validate Chat Entity References", run_type="chain")
+def _checked_answer(messages: list[ChatCompletionMessageParam], answer: str) -> str:
+    errors = reference_errors(answer)
+    if errors:
+        repair = (
+            "回答の名称を修正してください。確認できない候補を外し、名前・フォームは一覧のIDで参照し、"
+            "本文に名称を直書きしないでください。対象外のポケモンについて尋ねられた場合は"
+            "その名前を繰り返さずに説明してください。質問と根拠を保った回答全文だけを返してください。"
+            "\n確認が必要な箇所: " + json.dumps(errors, ensure_ascii=False)
+        )
+        answer, _ = _request_completion([
+            *messages, {"role": "assistant", "content": answer}, {"role": "user", "content": repair},
+        ], lambda _: None)
+        if not answer.strip() or reference_errors(answer):
+            raise ChatError("回答に含まれる名称を対象一覧で確認できませんでした。もう一度お試しください。")
+    return localize_entities(answer)
 
 
 def _prepare_opening(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
-    pokemon = runtime.context["pokemon"]
+    pokemon = []
+    for entry in runtime.context["pokemon"]:
+        pokemon_id = entry.get("showdown_id") or entity_id("pokemon", entry["name"])
+        if not pokemon_id or entity_id("pokemon", pokemon_id) != pokemon_id:
+            return {"answer": "選択したポケモンのフォームを対象一覧で確認できませんでした。"}
+        pokemon.append({**entry, "showdown_id": pokemon_id, "name": entity_name("pokemon", pokemon_id)})
     if not pokemon or not has_build(pokemon[0]):
         name = pokemon[0]["name"] if pokemon else "相談したいポケモン"
         return {"answer": f"{name}の型が未設定です。技・特性・持ち物・Lv.50の実数値を設定して相談できます。どんな型で使いたいですか？"}
@@ -403,7 +445,7 @@ def _prepare_opening(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
 
 def _propose_opening_candidates(state: ChatState) -> dict:
     messages: list[ChatCompletionMessageParam] = [
-        {"role": "system", "content": CANDIDATE_PROMPT},
+        {"role": "system", "content": CANDIDATE_PROMPT + "\n" + pokemon_roster_prompt()},
         {"role": "user", "content": json.dumps({
             "consultation": opening_context(state["opening_data"]),
         }, ensure_ascii=False)},
@@ -436,15 +478,20 @@ def _verify_opening_candidates(state: ChatState) -> dict:
 
 def _load_history(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
     history = runtime.context["store"].messages(state["conversation_id"])
-    system_prompt = SYSTEM_PROMPT
+    system_prompt = SYSTEM_PROMPT + "\n" + pokemon_roster_prompt()
     question = next((
         message.get("content", "") for message in history
         if str(message["id"]) == state["question_id"] and message.get("role") == "user"
     ), "")
     if isinstance(question, str) and (references := mentioned_entities(question)):
         system_prompt += (
-            "\n今回の質問に出た技・特性・持ち物の辞書対応表です。説明対象の名前にはreferenceをそのまま使ってください。\n"
+            "\n今回の質問に出たポケモン・技・特性・持ち物の辞書対応表です。説明対象にはreferenceを使ってください。\n"
             + json.dumps(references, ensure_ascii=False)
+        )
+    if isinstance(question, str) and (unavailable := unavailable_species(question)):
+        system_prompt += (
+            "\n質問中の次の種族は対象一覧外です。候補から外し、対象外であることを説明する場合は"
+            "「そのポケモン」と呼んでください。\n" + json.dumps(unavailable, ensure_ascii=False)
         )
     if pokemon := runtime.context["pokemon"]:
         system_prompt += (
