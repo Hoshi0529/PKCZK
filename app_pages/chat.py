@@ -7,10 +7,12 @@ import streamlit as st
 
 from back.conversations import ConversationError, ConversationStore, conversation_id_from_url
 from back.groq_chat import ChatError, ReplyPokemon, stream_reply
-from back.move_stats import move_showdown_id, move_stats
+from back.move_stats import move_showdown_id
 from back.pokemon_metadata import fetch_species_metadata
 from ui.battle_data import SHOWDOWN_IDS
+from ui.chat_card_panel import mount_chat_card_panel
 from ui.chat_session import require_conversation_store
+from ui.item_icons import item_icon_data_url
 from ui.layout import configure_page
 from ui.pokemon_catalog import (
     ABILITY_SHOWDOWN_IDS,
@@ -19,6 +21,7 @@ from ui.pokemon_catalog import (
     pokemon_image_url,
 )
 from ui.pokemon_stats import calculate_champions_stats, metadata_stats
+from ui.move_display import move_display
 from ui.type_icons import type_badges
 from ui.pokemon_types import STAT_NAMES, PokemonBuild, PokemonBuildMap, PokemonProfile
 from ui.sidebar import render_sidebar
@@ -64,34 +67,43 @@ def _stat_meters(pokemon_name: str, build: PokemonBuild) -> str:
         color = "low" if value < low else "high" if value >= high else "medium"
         filled = max(0, min(value, limit))
         before = max(0, min(baseline.get(stat, value), filled))
+        allocated = points.get(stat, 0) if points is not None else None
+        allocation = f"+{allocated}pt" if type(allocated) is int and allocated >= 0 else "—"
         rows.append(
             f'<div class="chat-stat-row"><span>{stat}</span>'
             f'<div class="chat-stat-track {color}" aria-hidden="true">'
             f'<span style="width:{before / limit:.4%}"></span>'
             f'<span style="width:{(filled - before) / limit:.4%}"></span></div>'
-            f'<strong>{value}</strong></div>'
+            f'<strong>{value}</strong>'
+            f'<span class="chat-stat-points">{allocation}</span></div>'
         )
     return "".join(rows) if rows else "<p>未設定</p>"
 
 
 def _build_moves(moves: list[str]) -> str:
-    if not moves:
-        return "<p>技は未設定</p>"
-    rows = []
+    items = []
     for name in moves:
-        move = move_stats(name) or {}
-        types = type_badges(move.get("type_ja") or "") or "未確認"
-        power = "未確認"
-        if move:
-            power = str(move["power"]) if move.get("power") is not None else "—"
-        accuracy = escape(move.get("accuracy_label", "未確認").split("（", 1)[0].removesuffix("%"))
-        rows.append(f"<tr><td>{escape(name)}</td><td>{types}</td><td>{accuracy}</td><td>{power}</td></tr>")
-    return (
-        '<table class="chat-build-moves"><thead><tr>'
-        '<th scope="col">技名</th><th scope="col">タイプ</th>'
-        '<th scope="col">命中</th><th scope="col">威力</th></tr></thead>'
-        f'<tbody>{"".join(rows)}</tbody></table>'
-    )
+        if not name or name == "指定しない":
+            continue
+        move = move_display(name)
+        type_icon = (
+            f'<img class="chat-move-type" src="{move.type_icon}" alt="{escape(move.type_name)}">'
+            if move.type_icon else ""
+        )
+        category_icon = f'<img src="{move.category_icon}" alt="">' if move.category_icon else ""
+        details = "".join(f"<span>{escape(detail)}</span>" for detail in move.details)
+        tags = "".join(f"<span>{escape(tag)}</span>" for tag in move.tags or ())
+        tag_group = f'<span class="chat-move-tags">{tags}</span>' if tags else ""
+        items.append(
+            f'<li class="chat-build-move">{type_icon}<div class="chat-move-content">'
+            f'<div class="chat-move-heading"><strong>{escape(name)}</strong>{tag_group}</div>'
+            f'<div class="chat-move-details"><span class="chat-move-category">'
+            f'{category_icon}{escape(move.category)}</span>{details}</div></div></li>'
+        )
+    if not items:
+        return "<p>技は未設定</p>"
+    return f'<ul class="chat-build-moves">{"".join(items)}</ul>'
+
 
 
 def _render_build_card(pokemon_name: str, build: PokemonBuild | None) -> None:
@@ -100,10 +112,14 @@ def _render_build_card(pokemon_name: str, build: PokemonBuild | None) -> None:
     art = f'<img src="{escape(image, quote=True)}" alt="">' if image else "画像未登録"
     details = "<p>型は未設定</p>"
     if build is not None:
+        item = build.get("item") or "未設定"
+        icon = item_icon_data_url(item)
+        image = f'<img src="{icon}" width="28" height="28" alt="">' if icon else ""
         fields = "".join(
             f"<div><dt>{label}</dt><dd>{escape(build.get(key) or '未設定')}</dd></div>"
-            for label, key in (("性格", "nature"), ("特性", "ability"), ("持ち物", "item"))
+            for label, key in (("性格", "nature"), ("特性", "ability"))
         )
+        fields += f'<div><dt>持ち物</dt><dd class="chat-build-item">{image}<span>{escape(item)}</span></dd></div>'
         details = f'<dl class="chat-build-fields">{fields}</dl>'
     moves = _build_moves(build.get("moves", []) if build is not None else [])
     st.markdown(
@@ -133,6 +149,7 @@ def _render_build_carousel(
     name = pokemon_names[index]
     with st.container(key="chat_build_carousel"):
         _render_build_card(name, builds.get(name))
+        mount_chat_card_panel()
         if last == 0:
             return
         st.button(
@@ -332,6 +349,7 @@ def render() -> None:
     if pokemon_names:
         with cards.container():
             _render_build_carousel(store.user_id, conversation_id, pokemon_names, builds)
+            st.space(15)
     with history:
         if messages or draft or start_opening:
             for message in messages:

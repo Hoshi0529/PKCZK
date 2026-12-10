@@ -1,4 +1,3 @@
-import base64
 import json
 import re
 from html import escape
@@ -9,7 +8,6 @@ import streamlit as st
 
 from back.champions_battle_data import BattleDataResponse, BattleRow, rows_for_category
 from back.conversations import ConversationError, ConversationStore
-from back.move_stats import move_showdown_id, move_stats
 from back.pokemon_metadata import fetch_species_metadata
 from ui.chat_session import (
     create_pokemon_conversation,
@@ -20,7 +18,8 @@ from ui.battle_data import API_ATTRIBUTION
 from ui.item_picker import image_selectbox
 from ui.pokemon_catalog import POKEMON, pokemon_image_url
 from ui.pokemon_identity_cards import pokemon_identity_cards
-from ui.type_icons import type_icon_data_url
+from ui.item_icons import item_icon_data_url
+from ui.move_display import move_display
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 from ui.pokemon_stats import NATURE_MODIFIERS, calculate_champions_stats, metadata_stats
@@ -52,11 +51,7 @@ POKEMON_NAMES = _read_json("pokemon_champions_names_all_forms.json")
 PCBD_FORMS = _read_json("pcbd_forms.json")
 POKEMON_MOVES = _read_json("pokemon_moves.json")
 MOVE_NAMES = _read_json("move_names_ja_en.json")
-MOVE_METADATA = _read_json("move_metadata.json").get("moves", {})
 ABILITY_NAMES_JA = _read_json("pcbd_ability_names_ja.json")
-ITEM_SHOWDOWN_IDS = _read_json("item_showdown_ids.json")
-ITEM_ICON_DIR = Path(__file__).resolve().parents[1] / "ui" / "assets" / "items"
-MOVE_CATEGORY_ICON_DIR = DATA_DIR / "move_category_icons"
 PLACEHOLDER = "\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044"
 POKEMON_ID_BY_NAME = {
     names.get("name_ja"): pokemon_id
@@ -122,37 +117,6 @@ def _load_local_options(filename: str, key: str) -> list[str]:
             return cast(list[str], json.load(file)[key])
     except (OSError, KeyError, json.JSONDecodeError, TypeError):
         return []
-
-
-@st.cache_data(ttl=24 * 60 * 60, show_spinner=False)
-def _load_item_image_data(item_id: str) -> str | None:
-    if not re.fullmatch(r"[a-z0-9]+", item_id):
-        return None
-    try:
-        image = (ITEM_ICON_DIR / f"{item_id}.png").read_bytes()
-    except OSError:
-        return None
-    return "data:image/png;base64," + base64.b64encode(image).decode("ascii")
-
-
-def _item_image_sources(item_names: list[str]) -> dict[str, str]:
-    sources: dict[str, str] = {}
-    for item_name in item_names:
-        item_id = ITEM_SHOWDOWN_IDS.get(item_name)
-        if isinstance(item_id, str) and (image_data := _load_item_image_data(item_id)):
-            sources[item_name] = image_data
-    return sources
-
-
-@st.cache_data(show_spinner=False)
-def _load_move_category_icon_data(category: str) -> str | None:
-    if category not in {"Physical", "Special", "Status"}:
-        return None
-    try:
-        image = (MOVE_CATEGORY_ICON_DIR / f"{category}.png").read_bytes()
-    except OSError:
-        return None
-    return "data:image/png;base64," + base64.b64encode(image).decode("ascii")
 
 
 def _showdown_id_for_name(pokemon_name: str) -> str | None:
@@ -255,56 +219,18 @@ def _local_moves(pokemon_name: str, fallback: list[str]) -> list[str]:
 def _move_picker_metadata(move_names: list[str]) -> tuple[
     dict[str, str], dict[str, str], dict[str, dict[str, str]], dict[str, list[str] | None]
 ]:
-    category_labels = {
-        "Physical": "物理",
-        "Special": "特殊",
-        "Status": "変化",
-    }
-    images: dict[str, str] = {}
-    details: dict[str, str] = {}
-    categories: dict[str, dict[str, str]] = {}
-    tags: dict[str, list[str] | None] = {}
+    images = {}
+    details = {}
+    categories = {}
+    tags = {}
     for name in move_names:
-        stats = move_stats(name) or {}
-        move_id = stats.get("move_id") or move_showdown_id(name)
-        metadata = MOVE_METADATA.get(move_id, {})
-        if not isinstance(metadata, dict):
-            metadata = {}
-        category_id = metadata.get("category")
-        category = category_labels.get(category_id, "未確認")
-        category_icon = _load_move_category_icon_data(category_id)
-        if category_icon:
-            categories[name] = {"label": category, "image": category_icon}
-
-        power_kind = stats.get("power_kind")
-        if power_kind == "fixed" and type(stats.get("power")) is int:
-            power = str(stats["power"])
-        else:
-            power = {
-                "status": "—",
-                "variable": "可変",
-                "direct_damage": "固定ダメージ",
-                "ohko": "一撃必殺",
-                "damage_or_heal": "可変",
-            }.get(power_kind, "未確認")
-
-        accuracy_kind = stats.get("accuracy_kind")
-        if accuracy_kind == "percent" and type(stats.get("accuracy")) is int:
-            accuracy = f"{stats['accuracy']}%"
-        else:
-            accuracy = {
-                "always_hit": "必中",
-                "no_check": "—",
-            }.get(accuracy_kind, "未確認")
-
-        pp_value = metadata.get("pp")
-        pp = str(pp_value) if type(pp_value) is int and pp_value > 0 else "未確認"
-        details[name] = f"威力：{power}　命中率：{accuracy}　PP：{pp}"
-        raw_tags = metadata.get("tags")
-        tags[name] = raw_tags if isinstance(raw_tags, list) else None
-        type_name = stats.get("type_ja")
-        if isinstance(type_name, str) and (icon := type_icon_data_url(type_name)):
-            images[name] = icon
+        move = move_display(name)
+        if move.type_icon:
+            images[name] = move.type_icon
+        details[name] = "　".join(move.details)
+        if move.category_icon:
+            categories[name] = {"label": move.category, "image": move.category_icon}
+        tags[name] = move.tags
     return images, details, categories, tags
 
 
@@ -633,7 +559,7 @@ def render() -> None:
                 "\u6301\u3061\u7269",
                 item_names,
                 item_value,
-                _item_image_sources(item_names),
+                {name: icon for name in item_names if (icon := item_icon_data_url(name))},
                 key=item_key,
                 disabled=is_mega and not mega_stone,
             )
