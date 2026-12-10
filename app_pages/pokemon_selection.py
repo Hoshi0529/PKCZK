@@ -101,7 +101,7 @@ def _render_selection_workspace(store: ConversationStore) -> None:
             configure_col, chat_col = st.columns(2, gap="small")
             with configure_col:
                 if st.button(
-                    "個別の型を設定する",
+                    "ポケモンの型を設定する",
                     key="configure_first_build",
                     use_container_width=True,
                     disabled=first_profile is None,
@@ -116,7 +116,7 @@ def _render_selection_workspace(store: ConversationStore) -> None:
                     st.switch_page("app_pages/pokemon_detail.py")
             with chat_col:
                 chat_clicked = st.button(
-                    "チャットで相談",
+                    "相談",
                     type="primary",
                     use_container_width=True,
                     key="continue_button",

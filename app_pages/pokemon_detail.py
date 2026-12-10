@@ -30,7 +30,6 @@ from ui.pokemon_types import (
     PokemonBuild,
     PokemonBuildMap,
     PokemonProfile,
-    PokemonSpecies,
     StatName,
     StatPointValues,
     stat_point_slider_max,
@@ -72,43 +71,6 @@ POKEMON_ID_BY_NAME = {
 }
 
 
-SPECIES: dict[str, PokemonSpecies] = {
-    "ピカチュウ": {
-        "base_stats": [35, 55, 40, 50, 50, 90],
-        "abilities": ["せいでんき", "ひらいしん"],
-        "moves": ["10まんボルト", "かみなり", "でんこうせっか", "くさむすび", "なみのり", "アンコール", "でんじは"],
-    },
-    "ガブリアス": {
-        "base_stats": [108, 130, 95, 80, 85, 102],
-        "abilities": ["すながくれ", "さめはだ"],
-        "moves": ["じしん", "げきりん", "ドラゴンクロー", "ストーンエッジ", "どくづき", "つるぎのまい", "ステルスロック", "ほのおのキバ"],
-    },
-    "マリル": {
-        "base_stats": [70, 20, 50, 20, 50, 40],
-        "abilities": ["あついしぼう", "ちからもち", "そうしょく"],
-        "moves": ["アクアブレイク", "じゃれつく", "アクアジェット", "ばかぢから", "はたきおとす", "れいとうパンチ", "はらだいこ", "アンコール"],
-    },
-    "ルカリオ": {
-        "base_stats": [70, 110, 70, 115, 70, 90],
-        "abilities": ["ふくつのこころ", "せいしんりょく", "せいぎのこころ"],
-        "moves": ["インファイト", "はどうだん", "しんそく", "ラスターカノン", "バレットパンチ", "つるぎのまい", "れいとうパンチ", "じしん"],
-    },
-    "イーブイ": {
-        "base_stats": [55, 55, 50, 45, 65, 55],
-        "abilities": ["にげあし", "てきおうりょく", "きけんよち"],
-        "moves": ["すてみタックル", "でんこうせっか", "あくび", "まもる", "バトンタッチ", "ねがいごと", "とっておき", "のしかかり"],
-    },
-}
-
-NATURES = [
-    "指定なし", "さみしがり", "いじっぱり", "やんちゃ", "ゆうかん",
-    "ずぶとい", "わんぱく", "のうてんき", "のんき",
-    "ひかえめ", "おっとり", "うっかりや", "れいせい",
-    "おだやか", "おとなしい", "しんちょう", "なまいき",
-    "おくびょう", "せっかち", "ようき", "むじゃき",
-    "がんばりや", "きまぐれ", "すなお", "てれや", "まじめ",
-]
-ITEMS = ["指定しない", "きあいのタスキ", "いのちのたま", "こだわりハチマキ", "こだわりスカーフ", "こだわりメガネ", "たべのこし", "オボンのみ", "とつげきチョッキ"]
 def _category_rows(
     battle_data: BattleDataResponse | None, category: str
 ) -> list[BattleRow]:
@@ -173,7 +135,7 @@ def _mega_stone_for_pokemon(pokemon_name: str) -> str | None:
         candidates.append(root + variant + night)
     candidates.append(root[:-1] + night + variant)
 
-    available_items = _load_local_options("items.json", "items") or ITEMS
+    available_items = _load_local_options("items.json", "items")
     return next((stone for stone in candidates if stone in available_items), None)
 
 
@@ -530,19 +492,24 @@ def render() -> None:
         return
     pokemon = cast(PokemonProfile, raw_pokemon)
     detail_roster = _selected_detail_roster(pokemon_name, pokemon)
-    species: PokemonSpecies = SPECIES.get(
-        pokemon_name,
-        {"base_stats": [0, 0, 0, 0, 0, 0], "abilities": [], "moves": []},
-    )
     metadata = _fetch_species_metadata(pokemon_name)
-    species = {
-        **species,
-        "base_stats": metadata_stats(metadata, species["base_stats"]),
-        "abilities": _metadata_abilities(
-            pokemon_name, metadata, species["abilities"]
-        ),
-        "moves": _local_moves(pokemon_name, species["moves"]),
-    }
+    base_stats = metadata_stats(metadata, [])
+    if len(base_stats) != len(STAT_NAMES):
+        st.error("能力値データを取得できません。通信状態を確認して再読み込みしてください。")
+        return
+    abilities = _metadata_abilities(pokemon_name, metadata, [])
+    if not abilities:
+        st.error("特性データを取得できません。通信状態を確認して再読み込みしてください。")
+        return
+    move_names = _local_moves(pokemon_name, [])
+    available_items = _load_local_options("items.json", "items")
+    if not available_items:
+        st.error("持ち物リストを読み込めません。")
+        return
+    nature_names = _load_local_options("natures.json", "natures")
+    if not nature_names:
+        st.error("性格リストを読み込めません。")
+        return
     builds = cast(PokemonBuildMap, st.session_state.setdefault("pokemon_builds", {}))
     _deduplicate_build_items(
         [name for _, name, _ in detail_roster], builds
@@ -551,15 +518,9 @@ def render() -> None:
     saved_moves: list[str] = (saved.get("moves") or []) + [""] * 4
     saved_stats = _load_stat_points(saved)
 
-    abilities = species["abilities"]
-    if not abilities:
-        abilities = ["特性データを取得できません"]
-    move_names = species["moves"]
-    # メガフォームは対応する石だけを選択肢にし、未登録なら通常の持ち物を出さない。
     is_mega = _is_mega_pokemon(pokemon_name)
     mega_stone = _mega_stone_for_pokemon(pokemon_name)
     unavailable_mega_stone = "\u5bfe\u5fdc\u3059\u308b\u30e1\u30ac\u30b9\u30c8\u30fc\u30f3\u304c\u3042\u308a\u307e\u305b\u3093"
-    available_items = _load_local_options("items.json", "items") or ITEMS
     item_names = [mega_stone] if mega_stone else (
         [unavailable_mega_stone]
         if is_mega
@@ -568,7 +529,6 @@ def render() -> None:
     other_item = _other_roster_item(pokemon_name, detail_roster, builds)
     if other_item in item_names and other_item != UNSPECIFIED_ITEM:
         item_names = [item for item in item_names if item != other_item]
-    nature_names = _load_local_options("natures.json", "natures") or NATURES
 
     title_back, title_text = st.columns(
         [0.18, 0.82], gap="small", vertical_alignment="center"
@@ -663,7 +623,7 @@ def render() -> None:
         with build_left:
             with st.container(key="stat_editor_panel"):
                 stat_points, total_stat_points = _render_stat_points_editor(
-                    pokemon_name, species["base_stats"], nature, saved_stats
+                    pokemon_name, base_stats, nature, saved_stats
                 )
 
         with build_right:
@@ -731,10 +691,10 @@ def render() -> None:
         "item": item,
         "stat_points": stat_points,
         "actual_stats": calculate_champions_stats(
-            species["base_stats"], stat_points, nature
+            base_stats, stat_points, nature
         ),
         "untrained_stats": calculate_champions_stats(
-            species["base_stats"], {}, nature
+            base_stats, {}, nature
         ),
         "moves": moves,
     }
