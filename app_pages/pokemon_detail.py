@@ -173,6 +173,9 @@ def _mega_stone_for_pokemon(pokemon_name: str) -> str | None:
 
     # 「メガ」を外し、X/Y/Zの違いを保ったまま候補の石名を組み立てる。
     root = japanese[len(mega_prefix):]
+    # Tatsugiri's Mega forms include their body shape in parentheses, but all
+    # three forms use the same Tatsugirinite.
+    root = re.split(r"[（(]", root, maxsplit=1)[0]
     variant = ""
     if root[-1:] in ("X", "Y", "Z", "\uff38", "\uff39", "\uff3a"):
         variant = {
@@ -622,11 +625,24 @@ def render() -> None:
         item_names = [item for item in item_names if item != other_item]
     nature_names = _load_local_options("natures.json", "natures") or NATURES
 
-    st.markdown(
-        '<h1 class="page-title">相棒の型を組み立てよう。</h1>'
-        '<p class="page-description">能力ポイントを調整し、性格や技を選んで相談内容を整えます。</p>',
-        unsafe_allow_html=True,
+    title_back, title_text = st.columns(
+        [0.18, 0.82], gap="small", vertical_alignment="center"
     )
+    with title_back:
+        if st.button(
+            "戻る",
+            icon=":material/arrow_back:",
+            help="ポケモン選択に戻る",
+            type="tertiary",
+            width="content",
+        ):
+            st.switch_page("app_pages/pokemon_selection.py")
+    with title_text:
+        st.markdown(
+            '<h1 class="page-title">相棒の型を組み立てよう。</h1>'
+            '<p class="page-description">能力ポイントを調整し、性格や技を選んで相談内容を整えます。</p>',
+            unsafe_allow_html=True,
+        )
 
     with st.container(key="build_editor_card"):
         with st.container(key="build_identity_card"):
@@ -762,6 +778,7 @@ def render() -> None:
 
                 selected_moves = [move for move in moves if move != "指定しない"]
                 move_summary = "、".join(selected_moves) if selected_moves else "技はまだ選択されていません。"
+            consult_button_slot = st.empty()
 
     build: PokemonBuild = {
         "nature": nature,
@@ -780,75 +797,70 @@ def render() -> None:
     builds[pokemon_name] = build
 
     with st.container(key="build_actions"):
-        back_col, save_col = st.columns([0.42, 0.58], gap="small")
-        with back_col:
-            if st.button("← ポケモン選択に戻る", use_container_width=True):
-                st.switch_page("app_pages/pokemon_selection.py")
-        with save_col:
-            if st.button(
-                "この内容で相談する　→",
-                type="primary",
-                use_container_width=True,
-            ):
-                if is_mega and not mega_stone:
-                    # 対応する石がデータにない場合、別アイテムでビルドを保存させない。
-                    st.error(unavailable_mega_stone)
-                elif total_stat_points > MAX_TOTAL_STAT_POINTS:
-                    st.error(
-                        f"能力ポイントの合計を{MAX_TOTAL_STAT_POINTS}以下にしてください。"
-                    )
+        if consult_button_slot.button(
+            "この内容で相談する　→",
+            type="primary",
+            use_container_width=True,
+        ):
+            if is_mega and not mega_stone:
+                # 対応する石がデータにない場合、別アイテムでビルドを保存させない。
+                st.error(unavailable_mega_stone)
+            elif total_stat_points > MAX_TOTAL_STAT_POINTS:
+                st.error(
+                    f"能力ポイントの合計を{MAX_TOTAL_STAT_POINTS}以下にしてください。"
+                )
+            else:
+                first_selected = st.session_state.get(
+                    "new_advice_first_pokemon",
+                    st.session_state.get("first_pokemon_select", ""),
+                )
+                second_selected = st.session_state.get(
+                    "new_advice_second_pokemon",
+                    st.session_state.get("second_pokemon_select", ""),
+                )
+                if (
+                    st.session_state.get("pokemon_detail_slot") == "second"
+                    and first_selected
+                    and first_selected != PLACEHOLDER
+                ):
+                    first_pokemon = first_selected
+                    second_pokemon = pokemon_name
                 else:
-                    first_selected = st.session_state.get(
-                        "new_advice_first_pokemon",
-                        st.session_state.get("first_pokemon_select", ""),
+                    first_pokemon = pokemon_name
+                    second_pokemon = (
+                        second_selected
+                        if second_selected not in ("", PLACEHOLDER, pokemon_name)
+                        else ""
                     )
-                    second_selected = st.session_state.get(
-                        "new_advice_second_pokemon",
-                        st.session_state.get("second_pokemon_select", ""),
+                selected_names = [
+                    name
+                    for name in (first_pokemon, second_pokemon)
+                    if name and name != PLACEHOLDER
+                ]
+                _deduplicate_build_items(selected_names, builds)
+                conversation_builds = {}
+                for name in selected_names:
+                    saved_build = builds.get(name)
+                    if not isinstance(saved_build, dict):
+                        conversation_builds[name] = {}
+                        continue
+                    conversation_builds[name] = {
+                        **saved_build,
+                        "moves": [
+                            move for move in (saved_build.get("moves") or [])
+                            if move != PLACEHOLDER
+                        ],
+                    }
+                try:
+                    conversation = create_pokemon_conversation(
+                        store,
+                        (first_pokemon, second_pokemon),
+                        builds=conversation_builds,
                     )
-                    if (
-                        st.session_state.get("pokemon_detail_slot") == "second"
-                        and first_selected
-                        and first_selected != PLACEHOLDER
-                    ):
-                        first_pokemon = first_selected
-                        second_pokemon = pokemon_name
-                    else:
-                        first_pokemon = pokemon_name
-                        second_pokemon = (
-                            second_selected
-                            if second_selected not in ("", PLACEHOLDER, pokemon_name)
-                            else ""
-                        )
-                    selected_names = [
-                        name
-                        for name in (first_pokemon, second_pokemon)
-                        if name and name != PLACEHOLDER
-                    ]
-                    _deduplicate_build_items(selected_names, builds)
-                    conversation_builds = {}
-                    for name in selected_names:
-                        saved_build = builds.get(name)
-                        if not isinstance(saved_build, dict):
-                            conversation_builds[name] = {}
-                            continue
-                        conversation_builds[name] = {
-                            **saved_build,
-                            "moves": [
-                                move for move in (saved_build.get("moves") or [])
-                                if move != PLACEHOLDER
-                            ],
-                        }
-                    try:
-                        conversation = create_pokemon_conversation(
-                            store,
-                            (first_pokemon, second_pokemon),
-                            builds=conversation_builds,
-                        )
-                    except ConversationError as error:
-                        st.error(str(error))
-                    else:
-                        open_conversation(conversation["id"], opening_for=store.user_id)
+                except ConversationError as error:
+                    st.error(str(error))
+                else:
+                    open_conversation(conversation["id"], opening_for=store.user_id)
 
     st.markdown(
         f'<div class="api-attribution">{API_ATTRIBUTION}</div>',

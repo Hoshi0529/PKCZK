@@ -23,6 +23,16 @@ def _load_json(filename: str) -> dict:
 _NAMES = _load_json("pokemon_champions_names_all_forms.json")
 _FORMS = _load_json("pcbd_forms.json")
 _LEGACY_POKEMON = _load_json("legacy_pokemon.json")
+_POKEMON_IDS_BY_NAME = {
+    names["name_ja"]: pokemon_id
+    for pokemon_id, names in _NAMES.items()
+    if isinstance(names, dict) and isinstance(names.get("name_ja"), str)
+}
+_SHOWDOWN_POKEMON_SPRITES = {
+    "tatsugirimega": "tatsugiri-curlymega.png",
+    "tatsugiridroopymega": "tatsugiri-droopymega.png",
+    "tatsugiristretchymega": "tatsugiri-stretchymega.png",
+}
 ABILITY_SHOWDOWN_IDS: dict[str, str] = {}
 # PCBD's translation table is keyed by English name. Use Showdown's toID rule.
 for english_name, japanese_name in _load_json("pcbd_ability_names_ja.json").items():
@@ -112,6 +122,10 @@ def pokemon_selection_conflicts(first: str, second: str) -> bool:
 
 
 def pokemon_image_url(pokemon_name: str, fallback: str = "") -> str:
+    pokemon_id = _POKEMON_IDS_BY_NAME.get(pokemon_name)
+    sprite = _SHOWDOWN_POKEMON_SPRITES.get(pokemon_id or "")
+    if sprite:
+        return f"https://play.pokemonshowdown.com/sprites/gen5/{sprite}"
     saved_name = _ARTWORK_NAMES.get(pokemon_name)
     if not saved_name:
         return fallback

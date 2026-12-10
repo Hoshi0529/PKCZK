@@ -50,14 +50,6 @@ def _render_slot(slot: str, saved: str, other: str) -> str:
         st.markdown(
             f'<div class="selection-preview">{preview}</div>', unsafe_allow_html=True
         )
-        if st.button(
-            "個体の型を設定する", key=f"configure_{slot}_build",
-            use_container_width=True, disabled=profile is None,
-        ):
-            st.session_state.pokemon_detail_target = selected
-            st.session_state.pokemon_detail_profile = {**profile, "image": image_url}
-            st.session_state.pokemon_detail_slot = slot
-            st.switch_page("app_pages/pokemon_detail.py")
     return selected
 
 
@@ -78,12 +70,34 @@ def _render_selection_workspace(store: ConversationStore) -> None:
         left, right = st.columns(2)
         with left:
             first = _render_slot("first", first, second)
+            configure_col, chat_col = st.columns(2, gap="small")
+            first_profile = POKEMON.get(first)
+            with configure_col:
+                if st.button(
+                    "個別の型を設定する",
+                    key="configure_first_build",
+                    use_container_width=True,
+                    disabled=first_profile is None,
+                ):
+                    image_url = pokemon_image_url(first, first_profile["image"])
+                    st.session_state.pokemon_detail_target = first
+                    st.session_state.pokemon_detail_profile = {
+                        **first_profile,
+                        "image": image_url,
+                    }
+                    st.session_state.pokemon_detail_slot = "first"
+                    st.switch_page("app_pages/pokemon_detail.py")
+            with chat_col:
+                chat_clicked = st.button(
+                    "チャットで相談",
+                    type="primary",
+                    use_container_width=True,
+                    key="continue_button",
+                    disabled=first == PLACEHOLDER,
+                )
         with right:
             second = _render_slot("second", second, first)
-        if st.button(
-            "チャットへ進む", type="primary", use_container_width=True,
-            key="continue_button", disabled=first == PLACEHOLDER,
-        ):
+        if chat_clicked:
             partner = "" if second == PLACEHOLDER else second
             try:
                 conversation = create_pokemon_conversation(store, (first, partner))
