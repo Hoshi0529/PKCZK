@@ -802,6 +802,16 @@
     font-size: 16px;
 }
 
+[data-baseweb="popover"] [role="option"][aria-selected="true"] {
+    background: #dff1e6 !important;
+    color: #176b51 !important;
+    font-weight: 700;
+}
+
+[data-baseweb="popover"] [role="option"][aria-selected="true"]:hover {
+    background: #cbe8d6 !important;
+}
+
 .st-key-build_editor_card [data-testid="stHorizontalBlock"] {
     align-items: center;
 }
@@ -882,6 +892,11 @@
     border: 1px solid var(--line);
     border-radius: 16px;
     background: #fff;
+}
+
+.st-key-selection_actions {
+    width: min(100%, 760px);
+    margin: 18px auto 0;
 }
 
 .selection-preview {

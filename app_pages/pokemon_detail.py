@@ -53,6 +53,14 @@ PCBD_FORMS = _read_json("pcbd_forms.json")
 POKEMON_MOVES = _read_json("pokemon_moves.json")
 MOVE_NAMES = _read_json("move_names_ja_en.json")
 ABILITY_NAMES_JA = _read_json("pcbd_ability_names_ja.json")
+ITEM_SHOWDOWN_IDS = _read_json("item_showdown_ids.json")
+FORM_ABILITY_OVERRIDES = {
+    "tatsugirimega": ["Special Order"],
+    "tatsugiridroopymega": ["Special Order"],
+    "tatsugiristretchymega": ["Special Order"],
+}
+ITEM_ICON_DIR = Path(__file__).resolve().parents[1] / "ui" / "assets" / "items"
+MOVE_CATEGORY_ICON_DIR = DATA_DIR / "move_category_icons"
 PLACEHOLDER = "\u9078\u629e\u3057\u3066\u304f\u3060\u3055\u3044"
 POKEMON_ID_BY_NAME = {
     names.get("name_ja"): pokemon_id
@@ -243,7 +251,16 @@ def _fetch_species_metadata(pokemon_name: str) -> dict[str, object] | None:
     return fetch_species_metadata(showdown_id) if showdown_id else None
 
 
-def _metadata_abilities(metadata: dict[str, object] | None, fallback: list[str]) -> list[str]:
+def _metadata_abilities(
+    pokemon_name: str,
+    metadata: dict[str, object] | None,
+    fallback: list[str],
+) -> list[str]:
+    showdown_id = _showdown_id_for_name(pokemon_name)
+    override = FORM_ABILITY_OVERRIDES.get(showdown_id or "")
+    if override:
+        return [ABILITY_NAMES_JA.get(name, name) for name in override]
+
     raw = metadata.get("abilities") if metadata else None
     if isinstance(raw, str) and raw:
         return [
@@ -333,7 +350,7 @@ def _load_stat_points(saved: PokemonBuild) -> StatPointValues:
 
 
 def _key(pokemon_name: str, field: str) -> str:
-    slug = re.sub(r"\W+", "_", pokemon_name)
+    slug = re.sub(r"\W+", "_", pokemon_name).strip("_")
     return f"pokemon_build_{slug}_{field}"
 
 
@@ -521,7 +538,9 @@ def render() -> None:
     species = {
         **species,
         "base_stats": metadata_stats(metadata, species["base_stats"]),
-        "abilities": _metadata_abilities(metadata, species["abilities"]),
+        "abilities": _metadata_abilities(
+            pokemon_name, metadata, species["abilities"]
+        ),
         "moves": _local_moves(pokemon_name, species["moves"]),
     }
     builds = cast(PokemonBuildMap, st.session_state.setdefault("pokemon_builds", {}))
