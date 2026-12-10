@@ -1,8 +1,8 @@
 {
-  "target_moves": 515,
-  "matched": 515,
+  "target_moves": 525,
+  "matched": 525,
   "unmatched": 0,
-  "generated_at_utc": "2026-11-04T00:50:09.848790+00:00",
+  "generated_at_utc": "2026-12-10T01:21:01.715796+00:00",
   "sources": {
     "game_text_jpn": "https://github.com/projectpokemon/champout/blob/50e7233b78c3b81df29563f9695386c28e77fc95/rom-txt/jpn/wazaname.json",
     "game_text_usa": "https://github.com/projectpokemon/champout/blob/50e7233b78c3b81df29563f9695386c28e77fc95/rom-txt/usa/wazaname.json",
@@ -713,6 +713,24 @@
       "pokeapi_name_ja": "あやしいひかり"
     },
     {
+      "move_id": "conversion",
+      "pcbd_name_en": "Conversion",
+      "game_name_en": "Conversion",
+      "name_ja": "テクスチャー",
+      "game_label": "WAZANAME_160",
+      "pokeapi_move_id": 160,
+      "pokeapi_name_ja": "テクスチャー"
+    },
+    {
+      "move_id": "conversion2",
+      "pcbd_name_en": "Conversion 2",
+      "game_name_en": "Conversion 2",
+      "name_ja": "テクスチャー２",
+      "game_label": "WAZANAME_176",
+      "pokeapi_move_id": 176,
+      "pokeapi_name_ja": "テクスチャー２"
+    },
+    {
       "move_id": "copycat",
       "pcbd_name_en": "Copycat",
       "game_name_en": "Copycat",
@@ -828,6 +846,15 @@
       "game_label": "WAZANAME_306",
       "pokeapi_move_id": 306,
       "pokeapi_name_ja": "ブレイククロー"
+    },
+    {
+      "move_id": "crushgrip",
+      "pcbd_name_en": "Crush Grip",
+      "game_name_en": "Crush Grip",
+      "name_ja": "にぎりつぶす",
+      "game_label": "WAZANAME_462",
+      "pokeapi_move_id": 462,
+      "pokeapi_name_ja": "にぎりつぶす"
     },
     {
       "move_id": "curse",
@@ -956,6 +983,15 @@
       "pokeapi_name_ja": "ダイビング"
     },
     {
+      "move_id": "doodle",
+      "pcbd_name_en": "Doodle",
+      "game_name_en": "Doodle",
+      "name_ja": "うつしえ",
+      "game_label": "WAZANAME_867",
+      "pokeapi_move_id": 867,
+      "pokeapi_name_ja": "うつしえ"
+    },
+    {
       "move_id": "doubleedge",
       "pcbd_name_en": "Double-Edge",
       "game_name_en": "Double-Edge",
@@ -1035,6 +1071,15 @@
       "game_label": "WAZANAME_751",
       "pokeapi_move_id": 751,
       "pokeapi_name_ja": "ドラゴンアロー"
+    },
+    {
+      "move_id": "dragonenergy",
+      "pcbd_name_en": "Dragon Energy",
+      "game_name_en": "Dragon Energy",
+      "name_ja": "ドラゴンエナジー",
+      "game_label": "WAZANAME_820",
+      "pokeapi_move_id": 820,
+      "pokeapi_name_ja": "ドラゴンエナジー"
     },
     {
       "move_id": "dragonpulse",
@@ -2378,6 +2423,15 @@
       "pokeapi_name_ja": "とびかかる"
     },
     {
+      "move_id": "lusterpurge",
+      "pcbd_name_en": "Luster Purge",
+      "game_name_en": "Luster Purge",
+      "name_ja": "ラスターパージ",
+      "game_label": "WAZANAME_295",
+      "pokeapi_move_id": 295,
+      "pokeapi_name_ja": "ラスターパージ"
+    },
+    {
       "move_id": "machpunch",
       "pcbd_name_en": "Mach Punch",
       "game_name_en": "Mach Punch",
@@ -2412,6 +2466,15 @@
       "game_label": "WAZANAME_478",
       "pokeapi_move_id": 478,
       "pokeapi_name_ja": "マジックルーム"
+    },
+    {
+      "move_id": "magmastorm",
+      "pcbd_name_en": "Magma Storm",
+      "game_name_en": "Magma Storm",
+      "name_ja": "マグマストーム",
+      "game_label": "WAZANAME_463",
+      "pokeapi_move_id": 463,
+      "pokeapi_name_ja": "マグマストーム"
     },
     {
       "move_id": "magneticflux",
@@ -2556,6 +2619,15 @@
       "game_label": "WAZANAME_243",
       "pokeapi_move_id": 243,
       "pokeapi_name_ja": "ミラーコート"
+    },
+    {
+      "move_id": "mistball",
+      "pcbd_name_en": "Mist Ball",
+      "game_name_en": "Mist Ball",
+      "name_ja": "ミストボール",
+      "game_label": "WAZANAME_296",
+      "pokeapi_move_id": 296,
+      "pokeapi_name_ja": "ミストボール"
     },
     {
       "move_id": "mistyexplosion",
@@ -2727,6 +2799,15 @@
       "game_label": "WAZANAME_753",
       "pokeapi_move_id": 753,
       "pokeapi_name_ja": "たこがため"
+    },
+    {
+      "move_id": "orderup",
+      "pcbd_name_en": "Order Up",
+      "game_name_en": "Order Up",
+      "name_ja": "いっちょうあがり",
+      "game_label": "WAZANAME_856",
+      "pokeapi_move_id": 856,
+      "pokeapi_name_ja": "いっちょうあがり"
     },
     {
       "move_id": "outrage",
@@ -4196,6 +4277,15 @@
       "pokeapi_name_ja": "１０まんボルト"
     },
     {
+      "move_id": "thundercage",
+      "pcbd_name_en": "Thunder Cage",
+      "game_name_en": "Thunder Cage",
+      "name_ja": "サンダープリズン",
+      "game_label": "WAZANAME_819",
+      "pokeapi_move_id": 819,
+      "pokeapi_name_ja": "サンダープリズン"
+    },
+    {
       "move_id": "thunderfang",
       "pcbd_name_en": "Thunder Fang",
       "game_name_en": "Thunder Fang",
@@ -4646,5 +4736,5 @@
       "pokeapi_name_ja": "びりびりちくちく"
     }
   ],
-  "output_sha256": "d538f79a10396c483abf04f8df342c6927e0ba50c00d27742c801a5b92f8f270"
+  "output_sha256": "baf889851b2eb8bc6b591f073f165f5f65360b3ee4cb85639fd4350464ed0a5f"
 }

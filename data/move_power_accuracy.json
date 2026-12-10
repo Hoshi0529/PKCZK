@@ -623,6 +623,22 @@
     "pcbd_power": null,
     "pcbd_accuracy": 100
   },
+  "conversion": {
+    "power": null,
+    "power_kind": "status",
+    "accuracy": null,
+    "accuracy_kind": "no_check",
+    "pcbd_power": null,
+    "pcbd_accuracy": 101
+  },
+  "conversion2": {
+    "power": null,
+    "power_kind": "status",
+    "accuracy": null,
+    "accuracy_kind": "no_check",
+    "pcbd_power": null,
+    "pcbd_accuracy": 101
+  },
   "copycat": {
     "power": null,
     "power_kind": "status",
@@ -726,6 +742,14 @@
     "accuracy_kind": "percent",
     "pcbd_power": 75,
     "pcbd_accuracy": 95
+  },
+  "crushgrip": {
+    "power": null,
+    "power_kind": "variable",
+    "accuracy": 100,
+    "accuracy_kind": "percent",
+    "pcbd_power": 1,
+    "pcbd_accuracy": 100
   },
   "curse": {
     "power": null,
@@ -839,6 +863,14 @@
     "pcbd_power": 80,
     "pcbd_accuracy": 100
   },
+  "doodle": {
+    "power": null,
+    "power_kind": "status",
+    "accuracy": 100,
+    "accuracy_kind": "percent",
+    "pcbd_power": null,
+    "pcbd_accuracy": 100
+  },
   "doubleedge": {
     "power": 120,
     "power_kind": "fixed",
@@ -909,6 +941,14 @@
     "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": 50,
+    "pcbd_accuracy": 100
+  },
+  "dragonenergy": {
+    "power": 150,
+    "power_kind": "variable",
+    "accuracy": 100,
+    "accuracy_kind": "percent",
+    "pcbd_power": 150,
     "pcbd_accuracy": 100
   },
   "dragonpulse": {
@@ -1434,10 +1474,10 @@
   "frostbreath": {
     "power": 60,
     "power_kind": "fixed",
-    "accuracy": 90,
+    "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": 60,
-    "pcbd_accuracy": 90
+    "pcbd_accuracy": 100
   },
   "futuresight": {
     "power": 120,
@@ -2103,6 +2143,14 @@
     "pcbd_power": 80,
     "pcbd_accuracy": 100
   },
+  "lusterpurge": {
+    "power": 95,
+    "power_kind": "fixed",
+    "accuracy": 100,
+    "accuracy_kind": "percent",
+    "pcbd_power": 95,
+    "pcbd_accuracy": 100
+  },
   "machpunch": {
     "power": 40,
     "power_kind": "fixed",
@@ -2134,6 +2182,14 @@
     "accuracy_kind": "no_check",
     "pcbd_power": null,
     "pcbd_accuracy": 101
+  },
+  "magmastorm": {
+    "power": 100,
+    "power_kind": "fixed",
+    "accuracy": 75,
+    "accuracy_kind": "percent",
+    "pcbd_power": 100,
+    "pcbd_accuracy": 75
   },
   "magneticflux": {
     "power": null,
@@ -2210,10 +2266,10 @@
   "metalsound": {
     "power": null,
     "power_kind": "status",
-    "accuracy": 85,
+    "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": null,
-    "pcbd_accuracy": 85
+    "pcbd_accuracy": 100
   },
   "meteorassault": {
     "power": 170,
@@ -2261,6 +2317,14 @@
     "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": 1,
+    "pcbd_accuracy": 100
+  },
+  "mistball": {
+    "power": 95,
+    "power_kind": "fixed",
+    "accuracy": 100,
+    "accuracy_kind": "percent",
+    "pcbd_power": 95,
     "pcbd_accuracy": 100
   },
   "mistyexplosion": {
@@ -2413,6 +2477,14 @@
     "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": null,
+    "pcbd_accuracy": 100
+  },
+  "orderup": {
+    "power": 80,
+    "power_kind": "fixed",
+    "accuracy": 100,
+    "accuracy_kind": "percent",
+    "pcbd_power": 80,
     "pcbd_accuracy": 100
   },
   "outrage": {
@@ -2890,10 +2962,10 @@
   "rockslide": {
     "power": 75,
     "power_kind": "fixed",
-    "accuracy": 90,
+    "accuracy": 95,
     "accuracy_kind": "percent",
     "pcbd_power": 75,
-    "pcbd_accuracy": 90
+    "pcbd_accuracy": 95
   },
   "rocktomb": {
     "power": 60,
@@ -3010,10 +3082,10 @@
   "screech": {
     "power": null,
     "power_kind": "status",
-    "accuracy": 85,
+    "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": null,
-    "pcbd_accuracy": 85
+    "pcbd_accuracy": 100
   },
   "seedbomb": {
     "power": 80,
@@ -3394,10 +3466,10 @@
   "steelwing": {
     "power": 70,
     "power_kind": "fixed",
-    "accuracy": 90,
+    "accuracy": 100,
     "accuracy_kind": "percent",
     "pcbd_power": 70,
-    "pcbd_accuracy": 90
+    "pcbd_accuracy": 100
   },
   "stickyweb": {
     "power": null,
@@ -3718,6 +3790,14 @@
     "accuracy_kind": "percent",
     "pcbd_power": 90,
     "pcbd_accuracy": 100
+  },
+  "thundercage": {
+    "power": 80,
+    "power_kind": "fixed",
+    "accuracy": 90,
+    "accuracy_kind": "percent",
+    "pcbd_power": 80,
+    "pcbd_accuracy": 90
   },
   "thunderfang": {
     "power": 65,

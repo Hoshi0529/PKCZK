@@ -559,6 +559,13 @@
     "showdown_name": "Clefable-Mega",
     "metadata_row_available": true
   },
+  "cobalion": {
+    "metadata_id": "cobalion",
+    "metadata_url": "https://championsbattledata.com/api/metadata/cobalion",
+    "saved_name": "Cobalion",
+    "showdown_name": "Cobalion",
+    "metadata_row_available": true
+  },
   "cofagrigus": {
     "metadata_id": "cofagrigus",
     "metadata_url": "https://championsbattledata.com/api/metadata/cofagrigus",
@@ -592,6 +599,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/crabominable",
     "saved_name": "Mega Crabominable",
     "showdown_name": "Crabominable-Mega",
+    "metadata_row_available": true
+  },
+  "cryogonal": {
+    "metadata_id": "cryogonal",
+    "metadata_url": "https://championsbattledata.com/api/metadata/cryogonal",
+    "saved_name": "Cryogonal",
+    "showdown_name": "Cryogonal",
     "metadata_row_available": true
   },
   "decidueye": {
@@ -641,6 +655,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/ditto",
     "saved_name": "Ditto",
     "showdown_name": "Ditto",
+    "metadata_row_available": true
+  },
+  "dondozo": {
+    "metadata_id": "dondozo",
+    "metadata_url": "https://championsbattledata.com/api/metadata/dondozo",
+    "saved_name": "Dondozo",
+    "showdown_name": "Dondozo",
     "metadata_row_available": true
   },
   "dragalge": {
@@ -804,6 +825,13 @@
     "showdown_name": "Feraligatr-Mega",
     "metadata_row_available": true
   },
+  "flamigo": {
+    "metadata_id": "flamigo",
+    "metadata_url": "https://championsbattledata.com/api/metadata/flamigo",
+    "saved_name": "Flamigo",
+    "showdown_name": "Flamigo",
+    "metadata_row_available": true
+  },
   "flapple": {
     "metadata_id": "flapple",
     "metadata_url": "https://championsbattledata.com/api/metadata/flapple",
@@ -866,6 +894,13 @@
     "saved_name": null,
     "showdown_name": "Florges-Yellow",
     "metadata_row_available": false
+  },
+  "flygon": {
+    "metadata_id": "flygon",
+    "metadata_url": "https://championsbattledata.com/api/metadata/flygon",
+    "saved_name": "Flygon",
+    "showdown_name": "Flygon",
+    "metadata_row_available": true
   },
   "forretress": {
     "metadata_id": "forretress",
@@ -1098,6 +1133,13 @@
     "showdown_name": "Gourgeist-Super",
     "metadata_row_available": true
   },
+  "grafaiai": {
+    "metadata_id": "grafaiai",
+    "metadata_url": "https://championsbattledata.com/api/metadata/grafaiai",
+    "saved_name": "Grafaiai",
+    "showdown_name": "Grafaiai",
+    "metadata_row_available": true
+  },
   "grapploct": {
     "metadata_id": "grapploct",
     "metadata_url": "https://championsbattledata.com/api/metadata/grapploct",
@@ -1112,6 +1154,13 @@
     "showdown_name": "Greninja",
     "metadata_row_available": true
   },
+  "greninjabond": {
+    "metadata_id": "greninja",
+    "metadata_url": "https://championsbattledata.com/api/metadata/greninja",
+    "saved_name": "Greninja-Bond",
+    "showdown_name": "Greninja-Bond",
+    "metadata_row_available": true
+  },
   "greninjamega": {
     "metadata_id": "greninja",
     "metadata_url": "https://championsbattledata.com/api/metadata/greninja",
@@ -1124,6 +1173,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/grimmsnarl",
     "saved_name": "Grimmsnarl",
     "showdown_name": "Grimmsnarl",
+    "metadata_row_available": true
+  },
+  "grumpig": {
+    "metadata_id": "grumpig",
+    "metadata_url": "https://championsbattledata.com/api/metadata/grumpig",
+    "saved_name": "Grumpig",
+    "showdown_name": "Grumpig",
     "metadata_row_available": true
   },
   "gyarados": {
@@ -1159,6 +1215,20 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/hawlucha",
     "saved_name": "Mega Hawlucha",
     "showdown_name": "Hawlucha-Mega",
+    "metadata_row_available": true
+  },
+  "heatran": {
+    "metadata_id": "heatran",
+    "metadata_url": "https://championsbattledata.com/api/metadata/heatran",
+    "saved_name": "Heatran",
+    "showdown_name": "Heatran",
+    "metadata_row_available": true
+  },
+  "heatranmega": {
+    "metadata_id": "heatran",
+    "metadata_url": "https://championsbattledata.com/api/metadata/heatran",
+    "saved_name": "Mega Heatran",
+    "showdown_name": "Heatran-Mega",
     "metadata_row_available": true
   },
   "heliolisk": {
@@ -1280,6 +1350,13 @@
     "showdown_name": "Kangaskhan-Mega",
     "metadata_row_available": true
   },
+  "kecleon": {
+    "metadata_id": "kecleon",
+    "metadata_url": "https://championsbattledata.com/api/metadata/kecleon",
+    "saved_name": "Kecleon",
+    "showdown_name": "Kecleon",
+    "metadata_row_available": true
+  },
   "kingambit": {
     "metadata_id": "kingambit",
     "metadata_url": "https://championsbattledata.com/api/metadata/kingambit",
@@ -1313,6 +1390,34 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/krookodile",
     "saved_name": "Krookodile",
     "showdown_name": "Krookodile",
+    "metadata_row_available": true
+  },
+  "latias": {
+    "metadata_id": "latias",
+    "metadata_url": "https://championsbattledata.com/api/metadata/latias",
+    "saved_name": "Latias",
+    "showdown_name": "Latias",
+    "metadata_row_available": true
+  },
+  "latiasmega": {
+    "metadata_id": "latias",
+    "metadata_url": "https://championsbattledata.com/api/metadata/latias",
+    "saved_name": "Mega Latias",
+    "showdown_name": "Latias-Mega",
+    "metadata_row_available": true
+  },
+  "latios": {
+    "metadata_id": "latios",
+    "metadata_url": "https://championsbattledata.com/api/metadata/latios",
+    "saved_name": "Latios",
+    "showdown_name": "Latios",
+    "metadata_row_available": true
+  },
+  "latiosmega": {
+    "metadata_id": "latios",
+    "metadata_url": "https://championsbattledata.com/api/metadata/latios",
+    "saved_name": "Mega Latios",
+    "showdown_name": "Latios-Mega",
     "metadata_row_available": true
   },
   "leafeon": {
@@ -1770,6 +1875,13 @@
     "showdown_name": "Polteageist-Antique",
     "metadata_row_available": false
   },
+  "porygonz": {
+    "metadata_id": "porygonz",
+    "metadata_url": "https://championsbattledata.com/api/metadata/porygonz",
+    "saved_name": "Porygon-Z",
+    "showdown_name": "Porygon-Z",
+    "metadata_row_available": true
+  },
   "primarina": {
     "metadata_id": "primarina",
     "metadata_url": "https://championsbattledata.com/api/metadata/primarina",
@@ -1838,6 +1950,48 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/rampardos",
     "saved_name": "Rampardos",
     "showdown_name": "Rampardos",
+    "metadata_row_available": true
+  },
+  "regice": {
+    "metadata_id": "regice",
+    "metadata_url": "https://championsbattledata.com/api/metadata/regice",
+    "saved_name": "Regice",
+    "showdown_name": "Regice",
+    "metadata_row_available": true
+  },
+  "regidrago": {
+    "metadata_id": "regidrago",
+    "metadata_url": "https://championsbattledata.com/api/metadata/regidrago",
+    "saved_name": "Regidrago",
+    "showdown_name": "Regidrago",
+    "metadata_row_available": true
+  },
+  "regieleki": {
+    "metadata_id": "regieleki",
+    "metadata_url": "https://championsbattledata.com/api/metadata/regieleki",
+    "saved_name": "Regieleki",
+    "showdown_name": "Regieleki",
+    "metadata_row_available": true
+  },
+  "regigigas": {
+    "metadata_id": "regigigas",
+    "metadata_url": "https://championsbattledata.com/api/metadata/regigigas",
+    "saved_name": "Regigigas",
+    "showdown_name": "Regigigas",
+    "metadata_row_available": true
+  },
+  "regirock": {
+    "metadata_id": "regirock",
+    "metadata_url": "https://championsbattledata.com/api/metadata/regirock",
+    "saved_name": "Regirock",
+    "showdown_name": "Regirock",
+    "metadata_row_available": true
+  },
+  "registeel": {
+    "metadata_id": "registeel",
+    "metadata_url": "https://championsbattledata.com/api/metadata/registeel",
+    "saved_name": "Registeel",
+    "showdown_name": "Registeel",
     "metadata_row_available": true
   },
   "reuniclus": {
@@ -2048,6 +2202,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/serperior",
     "saved_name": "Serperior",
     "showdown_name": "Serperior",
+    "metadata_row_available": true
+  },
+  "seviper": {
+    "metadata_id": "seviper",
+    "metadata_url": "https://championsbattledata.com/api/metadata/seviper",
+    "saved_name": "Seviper",
+    "showdown_name": "Seviper",
     "metadata_row_available": true
   },
   "sharpedo": {
@@ -2309,6 +2470,48 @@
     "showdown_name": "Talonflame",
     "metadata_row_available": true
   },
+  "tatsugiri": {
+    "metadata_id": "tatsugiri",
+    "metadata_url": "https://championsbattledata.com/api/metadata/tatsugiri",
+    "saved_name": "Tatsugiri Curly Form",
+    "showdown_name": "Tatsugiri",
+    "metadata_row_available": true
+  },
+  "tatsugiridroopy": {
+    "metadata_id": "tatsugiri",
+    "metadata_url": "https://championsbattledata.com/api/metadata/tatsugiri",
+    "saved_name": "Tatsugiri Droopy Form",
+    "showdown_name": "Tatsugiri-Droopy",
+    "metadata_row_available": true
+  },
+  "tatsugiridroopymega": {
+    "metadata_id": "tatsugiri",
+    "metadata_url": "https://championsbattledata.com/api/metadata/tatsugiri",
+    "saved_name": "Mega Tatsugiri Droopy Form",
+    "showdown_name": "Tatsugiri-Droopy-Mega",
+    "metadata_row_available": true
+  },
+  "tatsugirimega": {
+    "metadata_id": "tatsugiri",
+    "metadata_url": "https://championsbattledata.com/api/metadata/tatsugiri",
+    "saved_name": "Mega Tatsugiri Curly Form",
+    "showdown_name": "Tatsugiri-Mega",
+    "metadata_row_available": true
+  },
+  "tatsugiristretchy": {
+    "metadata_id": "tatsugiri",
+    "metadata_url": "https://championsbattledata.com/api/metadata/tatsugiri",
+    "saved_name": "Tatsugiri Stretchy Form",
+    "showdown_name": "Tatsugiri-Stretchy",
+    "metadata_row_available": true
+  },
+  "tatsugiristretchymega": {
+    "metadata_id": "tatsugiri",
+    "metadata_url": "https://championsbattledata.com/api/metadata/tatsugiri",
+    "saved_name": "Mega Tatsugiri Stretchy Form",
+    "showdown_name": "Tatsugiri-Stretchy-Mega",
+    "metadata_row_available": true
+  },
   "tauros": {
     "metadata_id": "tauros",
     "metadata_url": "https://championsbattledata.com/api/metadata/tauros",
@@ -2335,6 +2538,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/tauros",
     "saved_name": "Paldean Tauros Combat Breed",
     "showdown_name": "Tauros-Paldea-Combat",
+    "metadata_row_available": true
+  },
+  "terrakion": {
+    "metadata_id": "terrakion",
+    "metadata_url": "https://championsbattledata.com/api/metadata/terrakion",
+    "saved_name": "Terrakion",
+    "showdown_name": "Terrakion",
     "metadata_row_available": true
   },
   "thievul": {
@@ -2503,6 +2713,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/vileplume",
     "saved_name": "Vileplume",
     "showdown_name": "Vileplume",
+    "metadata_row_available": true
+  },
+  "virizion": {
+    "metadata_id": "virizion",
+    "metadata_url": "https://championsbattledata.com/api/metadata/virizion",
+    "saved_name": "Virizion",
+    "showdown_name": "Virizion",
     "metadata_row_available": true
   },
   "vivillon": {
@@ -2685,6 +2902,13 @@
     "metadata_url": "https://championsbattledata.com/api/metadata/wyrdeer",
     "saved_name": "Wyrdeer",
     "showdown_name": "Wyrdeer",
+    "metadata_row_available": true
+  },
+  "zangoose": {
+    "metadata_id": "zangoose",
+    "metadata_url": "https://championsbattledata.com/api/metadata/zangoose",
+    "saved_name": "Zangoose",
+    "showdown_name": "Zangoose",
     "metadata_row_available": true
   },
   "zoroark": {

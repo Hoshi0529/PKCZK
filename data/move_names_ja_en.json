@@ -467,6 +467,18 @@
     "type_ja": "ゴースト",
     "type_en": "ghost"
   },
+  "conversion": {
+    "name_ja": "テクスチャー",
+    "name_en": "Conversion",
+    "type_ja": "ノーマル",
+    "type_en": "normal"
+  },
+  "conversion2": {
+    "name_ja": "テクスチャー２",
+    "name_en": "Conversion 2",
+    "type_ja": "ノーマル",
+    "type_en": "normal"
+  },
   "copycat": {
     "name_ja": "まねっこ",
     "name_en": "Copycat",
@@ -542,6 +554,12 @@
   "crushclaw": {
     "name_ja": "ブレイククロー",
     "name_en": "Crush Claw",
+    "type_ja": "ノーマル",
+    "type_en": "normal"
+  },
+  "crushgrip": {
+    "name_ja": "にぎりつぶす",
+    "name_en": "Crush Grip",
     "type_ja": "ノーマル",
     "type_en": "normal"
   },
@@ -629,6 +647,12 @@
     "type_ja": "みず",
     "type_en": "water"
   },
+  "doodle": {
+    "name_ja": "うつしえ",
+    "name_en": "Doodle",
+    "type_ja": "ノーマル",
+    "type_en": "normal"
+  },
   "doubleedge": {
     "name_ja": "すてみタックル",
     "name_en": "Double-Edge",
@@ -680,6 +704,12 @@
   "dragondarts": {
     "name_ja": "ドラゴンアロー",
     "name_en": "Dragon Darts",
+    "type_ja": "ドラゴン",
+    "type_en": "dragon"
+  },
+  "dragonenergy": {
+    "name_ja": "ドラゴンエナジー",
+    "name_en": "Dragon Energy",
     "type_ja": "ドラゴン",
     "type_en": "dragon"
   },
@@ -1577,6 +1607,12 @@
     "type_ja": "むし",
     "type_en": "bug"
   },
+  "lusterpurge": {
+    "name_ja": "ラスターパージ",
+    "name_en": "Luster Purge",
+    "type_ja": "エスパー",
+    "type_en": "psychic"
+  },
   "machpunch": {
     "name_ja": "マッハパンチ",
     "name_en": "Mach Punch",
@@ -1600,6 +1636,12 @@
     "name_en": "Magic Room",
     "type_ja": "エスパー",
     "type_en": "psychic"
+  },
+  "magmastorm": {
+    "name_ja": "マグマストーム",
+    "name_en": "Magma Storm",
+    "type_ja": "ほのお",
+    "type_en": "fire"
   },
   "magneticflux": {
     "name_ja": "じばそうさ",
@@ -1694,6 +1736,12 @@
   "mirrorcoat": {
     "name_ja": "ミラーコート",
     "name_en": "Mirror Coat",
+    "type_ja": "エスパー",
+    "type_en": "psychic"
+  },
+  "mistball": {
+    "name_ja": "ミストボール",
+    "name_en": "Mist Ball",
     "type_ja": "エスパー",
     "type_en": "psychic"
   },
@@ -1810,6 +1858,12 @@
     "name_en": "Octolock",
     "type_ja": "かくとう",
     "type_en": "fight"
+  },
+  "orderup": {
+    "name_ja": "いっちょうあがり",
+    "name_en": "Order Up",
+    "type_ja": "ドラゴン",
+    "type_en": "dragon"
   },
   "outrage": {
     "name_ja": "げきりん",
@@ -2786,6 +2840,12 @@
   "thunderbolt": {
     "name_ja": "１０まんボルト",
     "name_en": "Thunderbolt",
+    "type_ja": "でんき",
+    "type_en": "electric"
+  },
+  "thundercage": {
+    "name_ja": "サンダープリズン",
+    "name_en": "Thunder Cage",
     "type_ja": "でんき",
     "type_en": "electric"
   },
