@@ -107,9 +107,6 @@
     .hero-title {
         margin: 0;
         color: var(--ink);
-        font-size: calc(clamp(18px, 1.7vw, 21px) + 2px) !important;
-        font-weight: 750;
-        line-height: 1.35 !important;
         letter-spacing: 0.01em;
     }
 
@@ -139,7 +136,6 @@
     .form-heading {
         margin: 0;
         color: var(--ink);
-        font-size: 18px !important;
         font-weight: 750;
     }
 

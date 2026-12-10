@@ -9,9 +9,41 @@
 
     .stApp {
         --app-background: #e8eee7;
+        --page-title-size: clamp(24px, 2.4vw, 30px);
+        --section-title-size: 18px;
+        --card-title-size: clamp(18px, 1.4vw, 20px);
+        --description-size: 16px;
         background: var(--app-background);
         color: var(--ink);
         font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    .page-title,
+    .hero-title {
+        font-size: var(--page-title-size) !important;
+        font-weight: 750;
+        line-height: 1.35 !important;
+    }
+
+    .page-title {
+        margin: 0 0 8px !important;
+        padding: 0 !important;
+        color: var(--ink);
+    }
+
+    .page-description {
+        margin: 0 0 24px !important;
+        color: var(--muted);
+        font-size: var(--description-size) !important;
+        line-height: 1.7 !important;
+    }
+
+    .section-title,
+    .build-section-title,
+    .account-heading,
+    .form-heading {
+        font-size: var(--section-title-size) !important;
+        line-height: 1.4;
     }
 
 

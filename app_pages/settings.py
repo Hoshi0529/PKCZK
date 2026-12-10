@@ -55,7 +55,6 @@ def render() -> None:
     configure_page(
         "\u63a8\u3057\u30dd\u30b1\u30e9\u30dc | \u8a2d\u5b9a",
         "setting.css",
-        [("設定", None)],
     )
     store = require_conversation_store()
 
@@ -70,7 +69,6 @@ def render() -> None:
 
     render_sidebar(store)
     st.markdown(
-        '<div class="page-eyebrow">SETTINGS</div>'
         '<h1 class="page-title">\u8a2d\u5b9a</h1>'
         '<p class="page-description">\u30a2\u30ab\u30a6\u30f3\u30c8\u60c5\u5831\u3092\u5909\u66f4\u3067\u304d\u307e\u3059\u3002</p>',
         unsafe_allow_html=True,

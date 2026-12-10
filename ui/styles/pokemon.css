@@ -155,6 +155,11 @@
     font-weight: 650;
 }
 
+.st-key-pokemon_detail_back [data-testid="stButton"] button {
+    min-height: 40px;
+    padding: 8px 14px;
+}
+
 .page-eyebrow {
     display: inline-block;
     margin: 0 0 14px;
@@ -163,22 +168,6 @@
     background: #eaf5ee;
     color: var(--green);
     font-size: 16px;
-}
-
-.page-title {
-    margin: 0 0 8px !important;
-    padding: 0 !important;
-    color: var(--ink);
-    font-size: calc(clamp(20px, 2.4vw, 27px) + 2px) !important;
-    font-weight: 750;
-    line-height: 1.35 !important;
-}
-
-.page-description {
-    margin: 0 0 26px !important;
-    color: var(--muted);
-    font-size: 16px !important;
-    line-height: 1.7 !important;
 }
 
 .advice-progress {
@@ -230,7 +219,6 @@
 .section-title {
     margin: 0 0 12px;
     color: var(--ink);
-    font-size: 16px;
     font-weight: 700;
 }
 
@@ -452,7 +440,6 @@
 .build-section-title {
     margin: 19px 0 9px;
     color: var(--ink);
-    font-size: 16px;
     font-weight: 700;
 }
 
@@ -895,8 +882,8 @@
 }
 
 .st-key-selection_actions {
-    width: min(100%, 760px);
-    margin: 18px auto 0;
+    width: 100%;
+    margin-top: 18px;
 }
 
 .selection-preview {
@@ -913,7 +900,7 @@
 .selection-preview h2 {
     margin: 0;
     padding: 0;
-    font-size: 1.4rem;
+    font-size: var(--card-title-size);
     overflow-wrap: anywhere;
 }
 
@@ -1122,7 +1109,7 @@
 
 .chat-build-card .chat-build-title h2,
 .chat-build-card .chat-build-title h2 * {
-    font-size: 24px;
+    font-size: var(--card-title-size);
 }
 
 .chat-thread-title {
@@ -1137,7 +1124,7 @@
     align-items: center;
     overflow: hidden;
     white-space: nowrap;
-    font-size: 20px;
+    font-size: var(--card-title-size);
     font-weight: 700;
     color: var(--ink);
     pointer-events: none;
@@ -1145,6 +1132,6 @@
 @media (max-width: 620px) {
     .chat-thread-title {
         max-width: calc(100vw - 160px);
-        font-size: 18px;
+        font-size: var(--card-title-size);
     }
 }

@@ -531,7 +531,7 @@ def render() -> None:
         item_names = [item for item in item_names if item != other_item]
 
     title_back, title_text = st.columns(
-        [0.18, 0.82], gap="small", vertical_alignment="center"
+        [0.14, 0.86], gap="small", vertical_alignment="center"
     )
     with title_back:
         if st.button(
@@ -540,6 +540,7 @@ def render() -> None:
             help="ポケモン選択に戻る",
             type="tertiary",
             width="content",
+            key="pokemon_detail_back",
         ):
             st.switch_page("app_pages/pokemon_selection.py")
     with title_text:
