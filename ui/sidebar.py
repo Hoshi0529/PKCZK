@@ -12,6 +12,7 @@ def _reset_new_advice_state() -> None:
         "second_pokemon_select",
         "new_advice_first_pokemon",
         "new_advice_second_pokemon",
+        "new_advice_pokemon_list",
         "pokemon_builds",
         "pokemon_detail_target",
         "pokemon_detail_profile",

@@ -14,11 +14,34 @@ from ui.sidebar import render_sidebar
 from ui.type_icons import type_badges
 
 PLACEHOLDER = "選択してください"
+SELECTION_LIST_KEY = "new_advice_pokemon_list"
+SELECTION_INDEX = {"first": 0, "second": 1}
+
+
 def _saved_selection(slot: str) -> str:
-    name = st.session_state.get(
-        f"{slot}_pokemon_select", st.session_state.get(f"new_advice_{slot}_pokemon")
-    )
+    saved_list = st.session_state.get(SELECTION_LIST_KEY)
+    name = None
+    index = SELECTION_INDEX[slot]
+    if isinstance(saved_list, list) and len(saved_list) > index:
+        name = saved_list[index]
+    if name not in POKEMON:
+        name = st.session_state.get(
+            f"new_advice_{slot}_pokemon",
+            st.session_state.get(f"{slot}_pokemon_select"),
+        )
     return name if name in POKEMON else PLACEHOLDER
+
+
+def _store_selection(slot: str, name: str) -> None:
+    index = SELECTION_INDEX[slot]
+    saved_list = st.session_state.get(SELECTION_LIST_KEY)
+    if not isinstance(saved_list, list) or len(saved_list) != 2:
+        saved_list = [PLACEHOLDER, PLACEHOLDER]
+    else:
+        saved_list = list(saved_list)
+    saved_list[index] = name
+    st.session_state[SELECTION_LIST_KEY] = saved_list
+    st.session_state[f"new_advice_{slot}_pokemon"] = name
 
 
 def _render_slot(slot: str, saved: str, other: str) -> str:
@@ -31,7 +54,7 @@ def _render_slot(slot: str, saved: str, other: str) -> str:
         selected = st.selectbox(
             label, options, index=options.index(saved), key=f"{slot}_pokemon_select"
         )
-        st.session_state[f"new_advice_{slot}_pokemon"] = selected
+        _store_selection(slot, selected)
         profile = POKEMON.get(selected)
         if profile:
             image_url = pokemon_image_url(selected, profile["image"])
@@ -65,13 +88,17 @@ def _render_selection_workspace(store: ConversationStore) -> None:
     if first != PLACEHOLDER and (first == second or pokemon_selection_conflicts(first, second)):
         second = PLACEHOLDER
         st.session_state["second_pokemon_select"] = second
+        _store_selection("second", second)
 
     with st.container(key="selection_workspace"):
         left, right = st.columns(2)
         with left:
             first = _render_slot("first", first, second)
+        with right:
+            second = _render_slot("second", second, first)
+        first_profile = POKEMON.get(first)
+        with st.container(key="selection_actions"):
             configure_col, chat_col = st.columns(2, gap="small")
-            first_profile = POKEMON.get(first)
             with configure_col:
                 if st.button(
                     "個別の型を設定する",
@@ -95,8 +122,6 @@ def _render_selection_workspace(store: ConversationStore) -> None:
                     key="continue_button",
                     disabled=first == PLACEHOLDER,
                 )
-        with right:
-            second = _render_slot("second", second, first)
         if chat_clicked:
             partner = "" if second == PLACEHOLDER else second
             try:
