@@ -1114,8 +1114,8 @@
 .chat-build-card :is(h2, p, dt, dd, th, td, span, strong) {
     font-size: 18px;
 }
-[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
-[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] :is(p, li, td, th, blockquote, code) {
+[data-testid="stChatMessage"] :is([data-testid="stMarkdownContainer"], [data-testid="stHtml"]),
+[data-testid="stChatMessage"] :is([data-testid="stMarkdownContainer"], [data-testid="stHtml"]) :is(p, li, td, th, blockquote, code) {
     font-size: 20px;
     line-height: 1.65;
 }

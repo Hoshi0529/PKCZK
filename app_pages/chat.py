@@ -13,7 +13,7 @@ from ui.battle_data import SHOWDOWN_IDS
 from ui.chat_card_panel import mount_chat_card_panel
 from ui.chat_session import require_conversation_store
 from ui.item_icons import item_icon_data_url
-from ui.tooltips import mount_tooltips, pokemon_tip, entity_tip
+from ui.tooltips import answer_html, entity_tip, mount_tooltips, pokemon_tip
 from ui.layout import configure_page
 from ui.pokemon_catalog import (
     ABILITY_SHOWDOWN_IDS,
@@ -248,8 +248,7 @@ def _render_reply(
             text = st.empty()
             with text.container(), st.spinner("回答を考えています…"), closing(chunks()) as stream:
                 displayed = st.write_stream(stream)
-            if displayed != saved_answer:
-                text.markdown(saved_answer)
+            text.html(answer_html(saved_answer or displayed))
     except (ChatError, ConversationError):
         reply.empty()
         raise
@@ -355,7 +354,10 @@ def render() -> None:
         if messages or draft or start_opening:
             for message in messages:
                 with st.chat_message(message["role"]):
-                    st.write(message["content"])
+                    if message["role"] == "assistant":
+                        st.html(answer_html(message["content"]))
+                    else:
+                        st.write(message["content"])
         else:
             st.markdown(
                 '<div class="chat-empty-note">相談したいことを入力してください。過去の発言がある場合は、この下に表示されます。</div>',

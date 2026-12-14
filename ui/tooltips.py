@@ -6,12 +6,13 @@ from pathlib import Path
 import re
 
 import streamlit as st
+from markdown_it import MarkdownIt
 
 from back.move_stats import move_showdown_id
 from ui.battle_data import SHOWDOWN_IDS
 from ui.item_icons import item_icon_data_url
 from ui.move_display import move_display
-from ui.pokemon_catalog import DATA_DIR, ITEM_SHOWDOWN_IDS, pokemon_image_url
+from ui.pokemon_catalog import DATA_DIR, ITEM_SHOWDOWN_IDS, POKEMON, pokemon_image_url
 from ui.pokemon_types import STAT_NAMES
 from ui.type_icons import type_badges
 
@@ -80,6 +81,45 @@ def entity_content(kind, name, *, include_icon=True):
 def entity_tip(kind, name):
     body = entity_content(kind, name)
     return _trigger(name, body) if body else escape(name)
+
+
+@lru_cache(maxsize=1)
+def _answer_names():
+    kinds = {name: "pokemon" for name in POKEMON}
+    for kind in ("moves", "abilities", "items"):
+        for row in _descriptions()[kind].values():
+            name = row["name_ja"]
+            kinds[name] = kind
+            kinds[name.translate(str.maketrans("０１２３４５６７８９", "0123456789"))] = kind
+    pattern = re.compile("|".join(map(re.escape, sorted(kinds, key=len, reverse=True))))
+    return pattern, kinds
+
+
+def answer_html(answer: str) -> str:
+    """Only decorate Markdown text nodes. Keep model HTML inert and links intact."""
+    pattern, kinds = _answer_names()
+
+    def decorate(match):
+        name = match.group()
+        if name == "ゴースト" and match.string[match.end():].startswith(("タイプ", "技", "耐性", "弱点")):
+            return name
+        if kinds[name] == "pokemon":
+            return pokemon_tip(name, POKEMON[name])
+        return entity_tip(kinds[name], name)
+
+    parser = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
+    tokens = parser.parse(answer)
+    for block in tokens:
+        in_link = False
+        for token in block.children or ():
+            if token.type == "link_open":
+                in_link = True
+            elif token.type == "link_close":
+                in_link = False
+            elif token.type == "text" and not in_link:
+                token.content = pattern.sub(decorate, escape(token.content, quote=False))
+                token.type = "html_inline"
+    return parser.renderer.render(tokens, parser.options, {})
 
 
 @st.cache_resource(show_spinner=False)
