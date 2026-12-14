@@ -168,3 +168,21 @@
         color: #52665c;
         font-size: 16px;
     }
+
+.lab-tip-trigger {
+  font: inherit; font-weight: inherit; color: inherit; background: transparent;
+  padding: 0; border: 0; text-decoration: underline dotted; text-underline-offset: .23em;
+  cursor: help;
+}
+.lab-tip-content[hidden] { display: none !important; }
+.lab-tip-popup:popover-open {
+  position: fixed; inset: auto; margin: 0; display: grid; justify-items: start; gap: .45rem;
+  box-sizing: border-box; width: max-content; max-width: min(22rem, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px); overflow: auto; overflow-wrap: anywhere;
+  padding: .8rem 1rem; border: 1px solid #adcdc2; border-radius: .8rem;
+  background: #fff; color: #193a30; box-shadow: 0 6px 24px #173d3029;
+  font-size: .92rem; line-height: 1.5;
+}
+.lab-tip-popup img { object-fit: contain; }
+.lab-tip-stats { display: flex; flex-wrap: wrap; gap: .55rem; }
+.lab-tip-stats > span { display: grid; text-align: center; font-size: .82rem; }

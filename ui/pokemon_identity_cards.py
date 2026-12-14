@@ -4,6 +4,8 @@ from collections.abc import Sequence
 
 import streamlit as st
 
+from ui.tooltips import pokemon_content
+
 from ui.pokemon_types import PokemonProfile
 from ui.type_icons import type_icon_data_url
 
@@ -11,6 +13,8 @@ from ui.type_icons import type_icon_data_url
 _HTML = '<div class="pokemon-identity-grid" data-cards></div>'
 
 _CSS = """
+.lab-info { display: inline-block; width: 24px; text-align: center; color: #237b61; cursor: help; }
+.lab-info::after { content: "ⓘ"; }
 :host {
   display: block;
   color: var(--ink, #263d38);
@@ -144,7 +148,11 @@ export default function(component) {
     eyebrow.textContent = card.slot === data.selected ? '編集中のポケモン' : 'パートナー';
     const name = document.createElement('span');
     name.className = 'pokemon-identity-name';
+    name.dataset.labTip = card.tooltip;
     name.textContent = String(card.name || '');
+    const info = document.createElement('span');
+    info.className = 'lab-info';
+    name.appendChild(info);
     const type = document.createElement('span');
     type.className = 'pokemon-identity-type';
     if (card.number) {
@@ -209,6 +217,7 @@ def pokemon_identity_cards(
     cards = [
         {
             "slot": slot,
+            "tooltip": pokemon_content(name, profile),
             "name": name,
             "image": profile["image"],
             "number": profile["number"],

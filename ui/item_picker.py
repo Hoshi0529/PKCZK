@@ -4,6 +4,8 @@ from collections.abc import Sequence
 
 import streamlit as st
 
+from ui.tooltips import entity_content
+
 
 _HTML = """
 <div class="item-picker">
@@ -24,6 +26,8 @@ _HTML = """
 """
 
 _CSS = """
+.lab-info { display: inline-block; width: 24px; text-align: center; color: #237b61; cursor: help; }
+.lab-info::after { content: "ⓘ"; }
 :host {
   display: block;
   color: var(--ink, #263d38);
@@ -381,6 +385,13 @@ export default function(component) {
     const name = document.createElement('span');
     name.className = 'item-picker-option-name';
     name.textContent = String(option.label || '');
+    if (option.tooltip) {
+      name.dataset.labTip = option.tooltip;
+      name.tipImage = imageSource;
+      const info = document.createElement('span');
+      info.className = 'lab-info';
+      name.appendChild(info);
+    }
     container.appendChild(name);
 
     if (showDetail && (option.category || option.detail || option.tags !== undefined)) {
@@ -544,6 +555,7 @@ def image_selectbox(
     *,
     key: str,
     disabled: bool = False,
+    tooltip_kind: str | None = None,
     option_modifiers: dict[str, tuple[str, str]] | None = None,
     option_details: dict[str, str] | None = None,
     option_categories: dict[str, dict[str, str]] | None = None,
@@ -589,6 +601,8 @@ def image_selectbox(
             "detail": option_details.get(option),
             "category": category_option,
         }
+        if tooltip_kind:
+            component_option["tooltip"] = entity_content(tooltip_kind, option, include_icon=False)
         if option in option_tags:
             component_option["tags"] = option_tags[option]
         component_options.append(component_option)

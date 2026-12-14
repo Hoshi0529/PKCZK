@@ -21,6 +21,7 @@ from ui.pokemon_catalog import POKEMON, pokemon_image_url
 from ui.pokemon_identity_cards import pokemon_identity_cards
 from ui.item_icons import item_icon_data_url
 from ui.move_display import move_display
+from ui.tooltips import mount_tooltips
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 from ui.pokemon_stats import NATURE_MODIFIERS, calculate_champions_stats, metadata_stats
@@ -482,6 +483,7 @@ def render() -> None:
         "pokemon.css",
     )
     store = require_conversation_store()
+    mount_tooltips()
     render_sidebar(store)
     pokemon_name = cast(str | None, st.session_state.get("pokemon_detail_target"))
     raw_pokemon = st.session_state.get("pokemon_detail_profile")
@@ -597,6 +599,7 @@ def render() -> None:
                 ability_value,
                 {},
                 key=ability_key,
+                tooltip_kind="abilities",
                 reserve_image_space=False,
             )
             st.session_state[ability_key] = ability
@@ -616,6 +619,7 @@ def render() -> None:
                 item_value,
                 {name: icon for name in item_names if (icon := item_icon_data_url(name))},
                 key=item_key,
+                tooltip_kind="items",
                 disabled=is_mega and not mega_stone,
             )
             st.session_state[item_key] = item
@@ -673,6 +677,7 @@ def render() -> None:
                         st.session_state[move_key],
                         move_icon_sources,
                         key=move_key,
+                        tooltip_kind="moves",
                         option_details=move_details,
                         option_categories=move_categories,
                         option_tags=move_tags,
