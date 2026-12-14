@@ -13,6 +13,7 @@ from ui.battle_data import SHOWDOWN_IDS
 from ui.chat_card_panel import mount_chat_card_panel
 from ui.chat_session import require_conversation_store
 from ui.item_icons import item_icon_data_url
+from ui.tooltips import mount_tooltips, pokemon_tip, entity_tip
 from ui.layout import configure_page
 from ui.pokemon_catalog import (
     ABILITY_SHOWDOWN_IDS,
@@ -96,7 +97,7 @@ def _build_moves(moves: list[str]) -> str:
         tag_group = f'<span class="chat-move-tags">{tags}</span>' if tags else ""
         items.append(
             f'<li class="chat-build-move">{type_icon}<div class="chat-move-content">'
-            f'<div class="chat-move-heading"><strong>{escape(name)}</strong>{tag_group}</div>'
+            f'<div class="chat-move-heading"><strong>{entity_tip("moves", name)}</strong>{tag_group}</div>'
             f'<div class="chat-move-details"><span class="chat-move-category">'
             f'{category_icon}{escape(move.category)}</span>{details}</div></div></li>'
         )
@@ -115,17 +116,16 @@ def _render_build_card(pokemon_name: str, build: PokemonBuild | None) -> None:
         item = build.get("item") or "未設定"
         icon = item_icon_data_url(item)
         image = f'<img src="{icon}" width="28" height="28" alt="">' if icon else ""
-        fields = "".join(
-            f"<div><dt>{label}</dt><dd>{escape(build.get(key) or '未設定')}</dd></div>"
-            for label, key in (("性格", "nature"), ("特性", "ability"))
-        )
-        fields += f'<div><dt>持ち物</dt><dd class="chat-build-item">{image}<span>{escape(item)}</span></dd></div>'
+        nature = escape(build.get("nature") or "未設定")
+        ability = entity_tip("abilities", build.get("ability") or "未設定")
+        fields = f"<div><dt>性格</dt><dd>{nature}</dd></div><div><dt>特性</dt><dd>{ability}</dd></div>"
+        fields += f'<div><dt>持ち物</dt><dd class="chat-build-item">{image}<span>{entity_tip("items", item)}</span></dd></div>'
         details = f'<dl class="chat-build-fields">{fields}</dl>'
     moves = _build_moves(build.get("moves", []) if build is not None else [])
     st.markdown(
         '<div class="chat-build-card">'
         f'<div class="chat-build-art">{art}</div>'
-        f'<div class="chat-build-title"><h2>{escape(pokemon_name)}</h2>'
+        f'<div class="chat-build-title"><h2>{pokemon_tip(pokemon_name, profile)}</h2>'
         f'<div class="chat-build-types">{type_badges(profile["type"])}</div></div>'
         f'<div class="chat-build-techniques">{moves}</div>'
         '<div class="chat-build-stats">'
@@ -300,6 +300,7 @@ def render() -> None:
     draft_status = _show_question(pending, draft) if draft else None
 
     store = require_conversation_store()
+    mount_tooltips()
     verified_draft = drafts.get((store.user_id, conversation_id))
     if draft is not verified_draft:
         pending.empty()

@@ -1,0 +1,4660 @@
+{
+  "checked_on": "2026-12-10",
+  "sources": {
+    "moves": "https://github.com/projectpokemon/champout/blob/c58cd0e1c932dc9c8e89ddc14451a0a15051cec8/rom-txt/jpn/wazainfo_syn.json",
+    "abilities": "https://github.com/projectpokemon/champout/blob/c58cd0e1c932dc9c8e89ddc14451a0a15051cec8/rom-txt/jpn/tokuseiinfo_syn.json",
+    "items": "https://github.com/projectpokemon/champout/blob/c58cd0e1c932dc9c8e89ddc14451a0a15051cec8/rom-txt/jpn/iteminfo_syn.json",
+    "showdown": "https://github.com/smogon/pokemon-showdown/blob/41ba4797f8bffa503111fb42dc1d66d8cdb8405c/data/moves.ts"
+  },
+  "moves": {
+    "accelerock": {
+      "name_ja": "アクセルロック",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "acidarmor": {
+      "name_ja": "とける",
+      "description_ja": "自分の防御を2段階上げる。",
+      "source": "moves"
+    },
+    "acidspray": {
+      "name_ja": "アシッドボム",
+      "description_ja": "相手の特防を2段階下げる。",
+      "source": "moves"
+    },
+    "acrobatics": {
+      "name_ja": "アクロバット",
+      "description_ja": "自分が道具を持っていない場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "acupressure": {
+      "name_ja": "つぼをつく",
+      "description_ja": "自分か味方の攻撃防御特攻特防素早さ命中率回避率のいずれか1つを2段階上げる。",
+      "source": "moves"
+    },
+    "aerialace": {
+      "name_ja": "つばめがえし",
+      "description_ja": "相手に必ず命中する。",
+      "source": "moves"
+    },
+    "afteryou": {
+      "name_ja": "おさきにどうぞ",
+      "description_ja": "相手の行動を自分の行動のすぐ後にする。",
+      "source": "moves"
+    },
+    "agility": {
+      "name_ja": "こうそくいどう",
+      "description_ja": "自分の素早さを2段階上げる。",
+      "source": "moves"
+    },
+    "aircutter": {
+      "name_ja": "エアカッター",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "airslash": {
+      "name_ja": "エアスラッシュ",
+      "description_ja": "30%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "alluringvoice": {
+      "name_ja": "みわくのボイス",
+      "description_ja": "使ったターン中相手の能力が上がっている場合相手をこんらん状態にする。",
+      "source": "moves"
+    },
+    "allyswitch": {
+      "name_ja": "サイドチェンジ",
+      "description_ja": "自分と味方の場所を入れ替える。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "amnesia": {
+      "name_ja": "ドわすれ",
+      "description_ja": "自分の特防を2段階上げる。",
+      "source": "moves"
+    },
+    "ancientpower": {
+      "name_ja": "げんしのちから",
+      "description_ja": "10%の確率で自分の攻撃防御特攻特防素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "appleacid": {
+      "name_ja": "りんごさん",
+      "description_ja": "相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "aquacutter": {
+      "name_ja": "アクアカッター",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "aquajet": {
+      "name_ja": "アクアジェット",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "aquaring": {
+      "name_ja": "アクアリング",
+      "description_ja": "自分はアクアリング状態になる。",
+      "source": "moves"
+    },
+    "aquastep": {
+      "name_ja": "アクアステップ",
+      "description_ja": "自分の素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "aquatail": {
+      "name_ja": "アクアテール",
+      "description_ja": "みずタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "armorcannon": {
+      "name_ja": "アーマーキャノン",
+      "description_ja": "自分の防御特防を1段階下げる。",
+      "source": "moves"
+    },
+    "aromaticmist": {
+      "name_ja": "アロマミスト",
+      "description_ja": "味方の特防を1段階上げる。",
+      "source": "moves"
+    },
+    "assurance": {
+      "name_ja": "ダメおし",
+      "description_ja": "使ったターン中相手がすでにダメージを受けているなら威力が2倍になる。",
+      "source": "moves"
+    },
+    "attract": {
+      "name_ja": "メロメロ",
+      "description_ja": "相手をメロメロ状態にする。同性性別不明の相手には失敗する。",
+      "source": "moves"
+    },
+    "aurasphere": {
+      "name_ja": "はどうだん",
+      "description_ja": "相手に必ず命中する。",
+      "source": "moves"
+    },
+    "aurawheel": {
+      "name_ja": "オーラぐるま",
+      "description_ja": "自分の素早さを1段階上げる。モルペコのフォルムでタイプが変わる。",
+      "source": "moves"
+    },
+    "auroraveil": {
+      "name_ja": "オーロラベール",
+      "description_ja": "5ターンの間味方の場をオーロラベール状態にする。ゆき状態の場合にしか使えない。",
+      "source": "moves"
+    },
+    "avalanche": {
+      "name_ja": "ゆきなだれ",
+      "description_ja": "この技を使うターンに相手からの技のダメージを受けていれば威力が2倍になる。",
+      "source": "moves"
+    },
+    "axekick": {
+      "name_ja": "かかとおとし",
+      "description_ja": "30%の確率で相手をこんらん状態にする。外れるか失敗すると自分の最大HPの1/2のダメージを受ける。",
+      "source": "moves"
+    },
+    "babydolleyes": {
+      "name_ja": "つぶらなひとみ",
+      "description_ja": "相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "banefulbunker": {
+      "name_ja": "トーチカ",
+      "description_ja": "使ったターン中相手の技から身を守る。接触技をしてきた相手をどく状態にする。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "barbbarrage": {
+      "name_ja": "どくばりセンボン",
+      "description_ja": "50%の確率で相手をどく状態にする。相手がどくもうどく状態の場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "batonpass": {
+      "name_ja": "バトンタッチ",
+      "description_ja": "手持ちの他のポケモンと交代する。能力変化みがわり等をそのポケモンに引き継ぐ。",
+      "source": "moves"
+    },
+    "beakblast": {
+      "name_ja": "くちばしキャノン",
+      "description_ja": "技を使う前に接触技を受けるとその相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "beatup": {
+      "name_ja": "ふくろだたき",
+      "description_ja": "手持ちのポケモンの数だけ相手を攻撃する。ひんしや状態異常のポケモンは数えない。技の威力は手持ちポケモンのこうげきで計算する。",
+      "source": "moves"
+    },
+    "belch": {
+      "name_ja": "ゲップ",
+      "description_ja": "戦闘中にきのみを食べていない場合この技は失敗する。",
+      "source": "moves"
+    },
+    "bellydrum": {
+      "name_ja": "はらだいこ",
+      "description_ja": "自分のHPを最大HPの1/2減らし攻撃を6段階目まで上げる。残りHPが足りない場合は失敗する。",
+      "source": "moves"
+    },
+    "bind": {
+      "name_ja": "しめつける",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "bite": {
+      "name_ja": "かみつく",
+      "description_ja": "30%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "bitterblade": {
+      "name_ja": "むねんのつるぎ",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。",
+      "source": "moves"
+    },
+    "bittermalice": {
+      "name_ja": "うらみつらみ",
+      "description_ja": "相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "blastburn": {
+      "name_ja": "ブラストバーン",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "blazekick": {
+      "name_ja": "ブレイズキック",
+      "description_ja": "10%の確率で相手をやけど状態にする。きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "blizzard": {
+      "name_ja": "ふぶき",
+      "description_ja": "10%の確率で相手をこおり状態にする。ゆき状態の場合相手に必ず命中する。",
+      "source": "moves"
+    },
+    "block": {
+      "name_ja": "とおせんぼう",
+      "description_ja": "相手をにげられない状態にする。",
+      "source": "moves"
+    },
+    "bodypress": {
+      "name_ja": "ボディプレス",
+      "description_ja": "この技は攻撃ではなく防御の数値でダメージが決まる。",
+      "source": "moves"
+    },
+    "bodyslam": {
+      "name_ja": "のしかかり",
+      "description_ja": "30%の確率で相手をまひ状態にする。ちいさくなる状態の相手には威力が2倍になり必ず命中する。",
+      "source": "moves"
+    },
+    "bonerush": {
+      "name_ja": "ボーンラッシュ",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "boomburst": {
+      "name_ja": "ばくおんぱ",
+      "description_ja": "自分以外の周囲のポケモンをまとめて攻撃する。音の技。",
+      "source": "showdown"
+    },
+    "bounce": {
+      "name_ja": "とびはねる",
+      "description_ja": "使ったターンで空中状態になり次のターンで攻撃する。30%の確率で相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "bravebird": {
+      "name_ja": "ブレイブバード",
+      "description_ja": "与えたダメージの1/3を自分も受ける。",
+      "source": "moves"
+    },
+    "breakingswipe": {
+      "name_ja": "ワイドブレイカー",
+      "description_ja": "相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "brickbreak": {
+      "name_ja": "かわらわり",
+      "description_ja": "相手の場のひかりのかべリフレクターオーロラベール状態を解除して攻撃する。",
+      "source": "moves"
+    },
+    "brutalswing": {
+      "name_ja": "ぶんまわす",
+      "description_ja": "自分以外の周囲のポケモンをまとめて攻撃する。",
+      "source": "showdown"
+    },
+    "bugbite": {
+      "name_ja": "むしくい",
+      "description_ja": "相手がきのみを持っていればそのきのみを代わりに食べ自分がその効果を受ける。",
+      "source": "moves"
+    },
+    "bugbuzz": {
+      "name_ja": "むしのさざめき",
+      "description_ja": "10%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "bulkup": {
+      "name_ja": "ビルドアップ",
+      "description_ja": "自分の攻撃防御を1段階上げる。",
+      "source": "moves"
+    },
+    "bulldoze": {
+      "name_ja": "じならし",
+      "description_ja": "相手の素早さを1段階下げる。グラスフィールド状態の時威力が1/2になる。",
+      "source": "moves"
+    },
+    "bulletpunch": {
+      "name_ja": "バレットパンチ",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "bulletseed": {
+      "name_ja": "タネマシンガン",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "burningjealousy": {
+      "name_ja": "しっとのほのお",
+      "description_ja": "使ったターンに相手の能力が上がっている場合相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "burnup": {
+      "name_ja": "もえつきる",
+      "description_ja": "自分のほのおタイプがなくなる。使うと自分のこおり状態を治す。自分がほのおタイプではない場合失敗する。",
+      "source": "moves"
+    },
+    "calmmind": {
+      "name_ja": "めいそう",
+      "description_ja": "自分の特攻特防を1段階上げる。",
+      "source": "moves"
+    },
+    "ceaselessedge": {
+      "name_ja": "ひけん・ちえなみ",
+      "description_ja": "相手の場をまきびし状態にする。",
+      "source": "moves"
+    },
+    "charge": {
+      "name_ja": "じゅうでん",
+      "description_ja": "自分の特防を1段階上げる。でんき威力アップ状態になる。",
+      "source": "moves"
+    },
+    "chargebeam": {
+      "name_ja": "チャージビーム",
+      "description_ja": "70%の確率で自分の特攻を1段階上げる。",
+      "source": "moves"
+    },
+    "charm": {
+      "name_ja": "あまえる",
+      "description_ja": "相手の攻撃を2段階下げる。",
+      "source": "moves"
+    },
+    "chillingwater": {
+      "name_ja": "ひやみず",
+      "description_ja": "相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "chillyreception": {
+      "name_ja": "さむいギャグ",
+      "description_ja": "5ターンの間ゆき状態にする。手持ちの他のポケモンと交代する。",
+      "source": "moves"
+    },
+    "circlethrow": {
+      "name_ja": "ともえなげ",
+      "description_ja": "相手に控えがいる場合相手をランダムに交代させる。",
+      "source": "moves"
+    },
+    "clangingscales": {
+      "name_ja": "スケイルノイズ",
+      "description_ja": "自分の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "clangoroussoul": {
+      "name_ja": "ソウルビート",
+      "description_ja": "自分のHPを最大HPの1/3減らし自分の攻撃防御特攻特防素早さを1段階上げる。残りHPが足りない場合は失敗する。",
+      "source": "moves"
+    },
+    "clearsmog": {
+      "name_ja": "クリアスモッグ",
+      "description_ja": "相手の能力変化を元に戻す。相手に必ず命中する。",
+      "source": "moves"
+    },
+    "closecombat": {
+      "name_ja": "インファイト",
+      "description_ja": "自分の防御特防を1段階下げる。",
+      "source": "moves"
+    },
+    "coaching": {
+      "name_ja": "コーチング",
+      "description_ja": "味方の攻撃防御を1段階上げる。",
+      "source": "moves"
+    },
+    "coil": {
+      "name_ja": "とぐろをまく",
+      "description_ja": "自分の攻撃防御命中率を1段階上げる。",
+      "source": "moves"
+    },
+    "comeuppance": {
+      "name_ja": "ほうふく",
+      "description_ja": "使ったターンに相手から受けた技のダメージを1.5倍にして返す。",
+      "source": "moves"
+    },
+    "confuseray": {
+      "name_ja": "あやしいひかり",
+      "description_ja": "相手をこんらん状態にする。",
+      "source": "moves"
+    },
+    "conversion": {
+      "name_ja": "テクスチャー",
+      "description_ja": "自分のタイプを覚えている技で最も上の技のタイプと同じにする。",
+      "source": "moves"
+    },
+    "conversion2": {
+      "name_ja": "テクスチャー２",
+      "description_ja": "自分のタイプを相手が直前に使った技のタイプに対して効果はいまひとつ効果がないタイプにする。",
+      "source": "moves"
+    },
+    "copycat": {
+      "name_ja": "まねっこ",
+      "description_ja": "最後に使われた技を出す。使われた技がない場合失敗する。",
+      "source": "moves"
+    },
+    "corrosivegas": {
+      "name_ja": "ふしょくガス",
+      "description_ja": "自分以外の場の全員の持っている道具を失わせる。",
+      "source": "moves"
+    },
+    "cosmicpower": {
+      "name_ja": "コスモパワー",
+      "description_ja": "自分の防御特防を1段階上げる。",
+      "source": "moves"
+    },
+    "cottonguard": {
+      "name_ja": "コットンガード",
+      "description_ja": "自分の防御を3段階上げる。",
+      "source": "moves"
+    },
+    "cottonspore": {
+      "name_ja": "わたほうし",
+      "description_ja": "相手の素早さを2段階下げる。くさタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "counter": {
+      "name_ja": "カウンター",
+      "description_ja": "使ったターンに相手から受けた物理技のダメージを2倍にして返す。",
+      "source": "moves"
+    },
+    "courtchange": {
+      "name_ja": "コートチェンジ",
+      "description_ja": "味方と相手の場の状態を入れ替える。",
+      "source": "moves"
+    },
+    "covet": {
+      "name_ja": "ほしがる",
+      "description_ja": "自分が道具を持っていない場合相手の道具を奪う。",
+      "source": "moves"
+    },
+    "crabhammer": {
+      "name_ja": "クラブハンマー",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "crosschop": {
+      "name_ja": "クロスチョップ",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "crosspoison": {
+      "name_ja": "クロスポイズン",
+      "description_ja": "10%の確率で相手をどく状態にする。きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "crunch": {
+      "name_ja": "かみくだく",
+      "description_ja": "20%の確率で相手の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "crushclaw": {
+      "name_ja": "ブレイククロー",
+      "description_ja": "50%の確率で相手の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "crushgrip": {
+      "name_ja": "にぎりつぶす",
+      "description_ja": "相手の残りHPが多いほど威力が高くなる。威力1ー120。",
+      "source": "moves"
+    },
+    "curse": {
+      "name_ja": "のろい",
+      "description_ja": "ゴーストタイプなら、自分のHPを最大HPの1/2減らし相手をのろい状態にする。それ以外なら、自分の素早さを1段階下げて攻撃防御を1段階上げる。",
+      "source": "moves"
+    },
+    "darkestlariat": {
+      "name_ja": "ＤＤラリアット",
+      "description_ja": "相手の能力変化を無視してダメージを与える。",
+      "source": "moves"
+    },
+    "darkpulse": {
+      "name_ja": "あくのはどう",
+      "description_ja": "20%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "dazzlinggleam": {
+      "name_ja": "マジカルシャイン",
+      "description_ja": "相手全体を攻撃する。",
+      "source": "showdown"
+    },
+    "decorate": {
+      "name_ja": "デコレーション",
+      "description_ja": "相手の攻撃特攻を2段階上げる。",
+      "source": "moves"
+    },
+    "defog": {
+      "name_ja": "きりばらい",
+      "description_ja": "相手の回避率を1段階下げる。リフレクターまきびししんぴのまもりフィールド等を解除する。",
+      "source": "moves"
+    },
+    "destinybond": {
+      "name_ja": "みちづれ",
+      "description_ja": "自分はみちづれ状態になる。連続で使うと失敗する。",
+      "source": "moves"
+    },
+    "detect": {
+      "name_ja": "みきり",
+      "description_ja": "使ったターン中相手の技から身を守る。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "dig": {
+      "name_ja": "あなをほる",
+      "description_ja": "使ったターンで地中状態になり次のターンで攻撃する。",
+      "source": "moves"
+    },
+    "direclaw": {
+      "name_ja": "フェイタルクロー",
+      "description_ja": "30%の確率で相手をどくまひねむり状態のいずれかにする。",
+      "source": "moves"
+    },
+    "disable": {
+      "name_ja": "かなしばり",
+      "description_ja": "4ターンの間相手をわざふうじ状態にする。",
+      "source": "moves"
+    },
+    "disarmingvoice": {
+      "name_ja": "チャームボイス",
+      "description_ja": "相手全体を攻撃する。音の技。命中判定を行わない。",
+      "source": "showdown"
+    },
+    "discharge": {
+      "name_ja": "ほうでん",
+      "description_ja": "30%の確率で相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "dive": {
+      "name_ja": "ダイビング",
+      "description_ja": "使ったターンで水中状態になり次のターンで攻撃する。",
+      "source": "moves"
+    },
+    "doodle": {
+      "name_ja": "うつしえ",
+      "description_ja": "自分と味方の特性を相手の特性と同じにする。",
+      "source": "moves"
+    },
+    "doubleedge": {
+      "name_ja": "すてみタックル",
+      "description_ja": "与えたダメージの1/3を自分も受ける。",
+      "source": "moves"
+    },
+    "doublehit": {
+      "name_ja": "ダブルアタック",
+      "description_ja": "2回連続で攻撃する。",
+      "source": "moves"
+    },
+    "doubleshock": {
+      "name_ja": "でんこうそうげき",
+      "description_ja": "自分のでんきタイプがなくなる。自分がでんきタイプではない場合失敗する。",
+      "source": "moves"
+    },
+    "doubleteam": {
+      "name_ja": "かげぶんしん",
+      "description_ja": "自分の回避率を1段階上げる。",
+      "source": "moves"
+    },
+    "dracometeor": {
+      "name_ja": "りゅうせいぐん",
+      "description_ja": "自分の特攻を2段階下げる。",
+      "source": "moves"
+    },
+    "dragoncheer": {
+      "name_ja": "ドラゴンエール",
+      "description_ja": "味方をきゅうしょアップ状態にする。ドラゴンタイプなら+2それ以外のタイプなら+1。",
+      "source": "moves"
+    },
+    "dragonclaw": {
+      "name_ja": "ドラゴンクロー",
+      "description_ja": "ドラゴンタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "dragondance": {
+      "name_ja": "りゅうのまい",
+      "description_ja": "自分の攻撃素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "dragondarts": {
+      "name_ja": "ドラゴンアロー",
+      "description_ja": "2回連続で攻撃する。相手が2匹いる場合はそれぞれに1回ずつ攻撃する。",
+      "source": "moves"
+    },
+    "dragonenergy": {
+      "name_ja": "ドラゴンエナジー",
+      "description_ja": "自分の残りHPが少ないほど威力が下がる。威力1ー150。",
+      "source": "moves"
+    },
+    "dragonpulse": {
+      "name_ja": "りゅうのはどう",
+      "description_ja": "ドラゴンタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "dragonrush": {
+      "name_ja": "ドラゴンダイブ",
+      "description_ja": "20%の確率で相手をひるませる。ちいさくなる状態の相手には威力が2倍になり必ず命中する。",
+      "source": "moves"
+    },
+    "dragontail": {
+      "name_ja": "ドラゴンテール",
+      "description_ja": "相手に控えがいる場合相手をランダムに交代させる。",
+      "source": "moves"
+    },
+    "drainingkiss": {
+      "name_ja": "ドレインキッス",
+      "description_ja": "相手に与えたダメージの3/4自分のHPを回復する。",
+      "source": "moves"
+    },
+    "drainpunch": {
+      "name_ja": "ドレインパンチ",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。",
+      "source": "moves"
+    },
+    "drillpeck": {
+      "name_ja": "ドリルくちばし",
+      "description_ja": "ひこうタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "drillrun": {
+      "name_ja": "ドリルライナー",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "drumbeating": {
+      "name_ja": "ドラムアタック",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "dualwingbeat": {
+      "name_ja": "ダブルウイング",
+      "description_ja": "2回連続で攻撃する。",
+      "source": "moves"
+    },
+    "dynamicpunch": {
+      "name_ja": "ばくれつパンチ",
+      "description_ja": "相手をこんらん状態にする。",
+      "source": "moves"
+    },
+    "earthpower": {
+      "name_ja": "だいちのちから",
+      "description_ja": "10%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "earthquake": {
+      "name_ja": "じしん",
+      "description_ja": "地中状態の相手には威力が2倍になる。グラスフィールド状態の時威力が1/2になる。",
+      "source": "moves"
+    },
+    "eerieimpulse": {
+      "name_ja": "かいでんぱ",
+      "description_ja": "相手の特攻を2段階下げる。",
+      "source": "moves"
+    },
+    "eeriespell": {
+      "name_ja": "ぶきみなじゅもん",
+      "description_ja": "相手が最後に使用した技のPPを3減らす。",
+      "source": "moves"
+    },
+    "electricterrain": {
+      "name_ja": "エレキフィールド",
+      "description_ja": "5ターンの間全体の場をエレキフィールド状態にする。",
+      "source": "moves"
+    },
+    "electrify": {
+      "name_ja": "そうでん",
+      "description_ja": "相手が技を出す前にこの技が命中するとそのターン相手の技はでんきタイプになる。",
+      "source": "moves"
+    },
+    "electroball": {
+      "name_ja": "エレキボール",
+      "description_ja": "自分の素早さが相手より高いほど威力が上がる。威力40ー150。",
+      "source": "moves"
+    },
+    "electroshot": {
+      "name_ja": "エレクトロビーム",
+      "description_ja": "使ったターンで溜め状態になり次のターンで攻撃する。あめ状態の場合は溜め状態にならずすぐに攻撃できる。使ったターンに自分の特攻を1段階上げる。",
+      "source": "moves"
+    },
+    "electroweb": {
+      "name_ja": "エレキネット",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "encore": {
+      "name_ja": "アンコール",
+      "description_ja": "相手をアンコール状態にする。",
+      "source": "moves"
+    },
+    "endeavor": {
+      "name_ja": "がむしゃら",
+      "description_ja": "相手の残りHPから自分の残りHPを引いた数値のダメージを与える。相手のHPが自分のHP以下なら失敗する。",
+      "source": "moves"
+    },
+    "endure": {
+      "name_ja": "こらえる",
+      "description_ja": "使ったターン中はひんしになる技のダメージを受けるとHPを1残して耐える。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "energyball": {
+      "name_ja": "エナジーボール",
+      "description_ja": "10%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "entrainment": {
+      "name_ja": "なかまづくり",
+      "description_ja": "相手の特性を自分と同じ特性にする。",
+      "source": "moves"
+    },
+    "eruption": {
+      "name_ja": "ふんか",
+      "description_ja": "自分の残りHPが少ないほど威力が下がる。威力1ー150。",
+      "source": "moves"
+    },
+    "expandingforce": {
+      "name_ja": "ワイドフォース",
+      "description_ja": "サイコフィールド状態の効果を受けている場合威力が1.5倍になり相手全体を攻撃する。",
+      "source": "moves"
+    },
+    "explosion": {
+      "name_ja": "だいばくはつ",
+      "description_ja": "使うと自分はひんしになる。",
+      "source": "moves"
+    },
+    "extrasensory": {
+      "name_ja": "じんつうりき",
+      "description_ja": "10%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "extremespeed": {
+      "name_ja": "しんそく",
+      "description_ja": "優先度+2で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "facade": {
+      "name_ja": "からげんき",
+      "description_ja": "自分がどくもうどくまひやけど状態のいずれかの場合威力が2倍になる。やけど状態による物理技のダメージが半減される効果は無視する。",
+      "source": "moves"
+    },
+    "fairylock": {
+      "name_ja": "フェアリーロック",
+      "description_ja": "場の全員をフェアリーロック状態にする。",
+      "source": "moves"
+    },
+    "fakeout": {
+      "name_ja": "ねこだまし",
+      "description_ja": "相手をひるませる。登場して最初に出す技でない場合失敗する。",
+      "source": "moves"
+    },
+    "faketears": {
+      "name_ja": "うそなき",
+      "description_ja": "相手の特防を2段階下げる。",
+      "source": "moves"
+    },
+    "featherdance": {
+      "name_ja": "フェザーダンス",
+      "description_ja": "相手の攻撃を2段階下げる。",
+      "source": "moves"
+    },
+    "feint": {
+      "name_ja": "フェイント",
+      "description_ja": "まもるみきり等の効果を解除して攻撃する。",
+      "source": "moves"
+    },
+    "fellstinger": {
+      "name_ja": "とどめばり",
+      "description_ja": "この技で相手を倒すと攻撃が3段階上がる。",
+      "source": "moves"
+    },
+    "ficklebeam": {
+      "name_ja": "きまぐレーザー",
+      "description_ja": "30%の確率で威力が2倍になる。",
+      "source": "moves"
+    },
+    "fierydance": {
+      "name_ja": "ほのおのまい",
+      "description_ja": "50%の確率で自分の特攻を1段階上げる。",
+      "source": "moves"
+    },
+    "finalgambit": {
+      "name_ja": "いのちがけ",
+      "description_ja": "自分はひんしになりその時に残っていたHP分のダメージを与える。",
+      "source": "moves"
+    },
+    "fireblast": {
+      "name_ja": "だいもんじ",
+      "description_ja": "10%の確率で相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "firefang": {
+      "name_ja": "ほのおのキバ",
+      "description_ja": "10%の確率で相手をやけど状態にする。10%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "firelash": {
+      "name_ja": "ほのおのムチ",
+      "description_ja": "相手の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "firepunch": {
+      "name_ja": "ほのおのパンチ",
+      "description_ja": "10%の確率で相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "firespin": {
+      "name_ja": "ほのおのうず",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "firstimpression": {
+      "name_ja": "であいがしら",
+      "description_ja": "登場して最初に出す技でない場合失敗する。",
+      "source": "moves"
+    },
+    "fissure": {
+      "name_ja": "じわれ",
+      "description_ja": "相手をひんしにする。命中率30%固定。",
+      "source": "moves"
+    },
+    "flail": {
+      "name_ja": "じたばた",
+      "description_ja": "自分の残りHPが少ないほど威力が上がる。威力20ー200。",
+      "source": "moves"
+    },
+    "flamecharge": {
+      "name_ja": "ニトロチャージ",
+      "description_ja": "自分の素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "flamethrower": {
+      "name_ja": "かえんほうしゃ",
+      "description_ja": "10%の確率で相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "flareblitz": {
+      "name_ja": "フレアドライブ",
+      "description_ja": "与えたダメージの1/3を自分も受ける。10%の確率で相手をやけど状態にする。使うと自分のこおり状態を治す。",
+      "source": "moves"
+    },
+    "flashcannon": {
+      "name_ja": "ラスターカノン",
+      "description_ja": "10%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "flatter": {
+      "name_ja": "おだてる",
+      "description_ja": "相手の特攻を1段階上げこんらん状態にする。",
+      "source": "moves"
+    },
+    "fling": {
+      "name_ja": "なげつける",
+      "description_ja": "持っている道具によって威力と効果が変わる。使うと道具はなくなる。",
+      "source": "moves"
+    },
+    "flipturn": {
+      "name_ja": "クイックターン",
+      "description_ja": "攻撃した後手持ちの他のポケモンと交代する。",
+      "source": "moves"
+    },
+    "flowertrick": {
+      "name_ja": "トリックフラワー",
+      "description_ja": "相手に必ず命中する。必ず急所に当たる。",
+      "source": "moves"
+    },
+    "fly": {
+      "name_ja": "そらをとぶ",
+      "description_ja": "使ったターンで空中状態になり次のターンで攻撃する。",
+      "source": "moves"
+    },
+    "flyingpress": {
+      "name_ja": "フライングプレス",
+      "description_ja": "この技のタイプとひこうタイプの2つの相性を組み合わせてダメージが決まる。ちいさくなる状態の相手には威力が2倍になり必ず命中する。",
+      "source": "moves"
+    },
+    "focusblast": {
+      "name_ja": "きあいだま",
+      "description_ja": "10%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "focusenergy": {
+      "name_ja": "きあいだめ",
+      "description_ja": "自分はきゅうしょアップ状態+2になる。",
+      "source": "moves"
+    },
+    "focuspunch": {
+      "name_ja": "きあいパンチ",
+      "description_ja": "自分が技を使うターンで先に相手からの技のダメージを受けると失敗する。",
+      "source": "moves"
+    },
+    "followme": {
+      "name_ja": "このゆびとまれ",
+      "description_ja": "相手の技を全て自分が受ける。相手を選ぶ技にしか効果はない。",
+      "source": "moves"
+    },
+    "forestscurse": {
+      "name_ja": "もりののろい",
+      "description_ja": "相手をもりののろい状態にする。",
+      "source": "moves"
+    },
+    "foulplay": {
+      "name_ja": "イカサマ",
+      "description_ja": "自分の攻撃ではなく相手の攻撃の数値でダメージが決まる。",
+      "source": "moves"
+    },
+    "freezedry": {
+      "name_ja": "フリーズドライ",
+      "description_ja": "みずタイプの相手にも効果バツグンとなる。",
+      "source": "moves"
+    },
+    "frenzyplant": {
+      "name_ja": "ハードプラント",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "frostbreath": {
+      "name_ja": "こおりのいぶき",
+      "description_ja": "必ず急所に当たる。",
+      "source": "moves"
+    },
+    "futuresight": {
+      "name_ja": "みらいよち",
+      "description_ja": "相手がいる場所をみらいにこうげき状態にする。",
+      "source": "moves"
+    },
+    "gastroacid": {
+      "name_ja": "いえき",
+      "description_ja": "相手をとくせいなし状態にする。",
+      "source": "moves"
+    },
+    "gigadrain": {
+      "name_ja": "ギガドレイン",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。",
+      "source": "moves"
+    },
+    "gigaimpact": {
+      "name_ja": "ギガインパクト",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "gigatonhammer": {
+      "name_ja": "デカハンマー",
+      "description_ja": "この技は2回連続で出すことはできない。",
+      "source": "moves"
+    },
+    "glaiverush": {
+      "name_ja": "きょけんとつげき",
+      "description_ja": "次に自分が行動するまで自分は無防備状態になる。",
+      "source": "moves"
+    },
+    "glare": {
+      "name_ja": "へびにらみ",
+      "description_ja": "相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "grassknot": {
+      "name_ja": "くさむすび",
+      "description_ja": "相手が重いほど威力が上がる。威力20ー120。",
+      "source": "moves"
+    },
+    "grassyglide": {
+      "name_ja": "グラススライダー",
+      "description_ja": "グラスフィールド状態の効果を受けている場合優先度+1になる。",
+      "source": "moves"
+    },
+    "grassyterrain": {
+      "name_ja": "グラスフィールド",
+      "description_ja": "5ターンの間全体の場をグラスフィールド状態にする。",
+      "source": "moves"
+    },
+    "gravapple": {
+      "name_ja": "Ｇのちから",
+      "description_ja": "相手の防御を1段階下げる。じゅうりょく状態の場合威力が1.5倍になる。",
+      "source": "moves"
+    },
+    "gravity": {
+      "name_ja": "じゅうりょく",
+      "description_ja": "5ターンの間全体の場をじゅうりょく状態にする。",
+      "source": "moves"
+    },
+    "growth": {
+      "name_ja": "せいちょう",
+      "description_ja": "自分の攻撃特攻を1段階上げる。にほんばれ状態の場合2段階上げる。",
+      "source": "moves"
+    },
+    "guardsplit": {
+      "name_ja": "ガードシェア",
+      "description_ja": "自分と相手の防御の数値と特防の数値を足して互いに1/2ずつに分ける。",
+      "source": "moves"
+    },
+    "guardswap": {
+      "name_ja": "ガードスワップ",
+      "description_ja": "自分の防御特防の能力変化を相手の防御特防の能力変化と入れ替える。",
+      "source": "moves"
+    },
+    "guillotine": {
+      "name_ja": "ハサミギロチン",
+      "description_ja": "相手をひんしにする。命中率30%固定。",
+      "source": "moves"
+    },
+    "gunkshot": {
+      "name_ja": "ダストシュート",
+      "description_ja": "30%の確率で相手をどく状態にする。",
+      "source": "moves"
+    },
+    "gyroball": {
+      "name_ja": "ジャイロボール",
+      "description_ja": "自分の素早さが相手より低いほど威力が大きくなる。威力1ー150。",
+      "source": "moves"
+    },
+    "hammerarm": {
+      "name_ja": "アームハンマー",
+      "description_ja": "自分の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "hardpress": {
+      "name_ja": "ハードプレス",
+      "description_ja": "相手の残りHPが多いほど威力が高くなる。威力1ー100。",
+      "source": "moves"
+    },
+    "haze": {
+      "name_ja": "くろいきり",
+      "description_ja": "全体の場の能力変化をなくす。",
+      "source": "moves"
+    },
+    "headlongrush": {
+      "name_ja": "ぶちかまし",
+      "description_ja": "自分の防御特防を1段階下げる。",
+      "source": "moves"
+    },
+    "headsmash": {
+      "name_ja": "もろはのずつき",
+      "description_ja": "与えたダメージの1/2を自分も受ける。",
+      "source": "moves"
+    },
+    "healbell": {
+      "name_ja": "いやしのすず",
+      "description_ja": "自分と味方と手持ちのポケモン全員の状態異常を回復する。",
+      "source": "moves"
+    },
+    "healingwish": {
+      "name_ja": "いやしのねがい",
+      "description_ja": "自分はひんしになるが次にこちらが出すポケモンのHPを全回復し状態異常を回復する。",
+      "source": "moves"
+    },
+    "healpulse": {
+      "name_ja": "いやしのはどう",
+      "description_ja": "相手のHPを最大HPの1/2回復する。",
+      "source": "moves"
+    },
+    "heatcrash": {
+      "name_ja": "ヒートスタンプ",
+      "description_ja": "自分が相手より重いほど威力が上がる。威力40ー120。ちいさくなる状態の相手には威力が2倍になり必ず命中する。",
+      "source": "moves"
+    },
+    "heatwave": {
+      "name_ja": "ねっぷう",
+      "description_ja": "10%の確率で相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "heavyslam": {
+      "name_ja": "ヘビーボンバー",
+      "description_ja": "自分が相手より重いほど威力が上がる。威力40ー120。ちいさくなる状態の相手には威力が2倍になり必ず命中する。",
+      "source": "moves"
+    },
+    "helpinghand": {
+      "name_ja": "てだすけ",
+      "description_ja": "使ったターン中味方の技の威力を1.5倍する。",
+      "source": "moves"
+    },
+    "hex": {
+      "name_ja": "たたりめ",
+      "description_ja": "相手が状態異常だと威力が2倍になる。",
+      "source": "moves"
+    },
+    "highhorsepower": {
+      "name_ja": "１０まんばりき",
+      "description_ja": "じめんタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "highjumpkick": {
+      "name_ja": "とびひざげり",
+      "description_ja": "外れるか失敗すると自分の最大HPの1/2のダメージを受ける。",
+      "source": "moves"
+    },
+    "honeclaws": {
+      "name_ja": "つめとぎ",
+      "description_ja": "自分の攻撃と命中率を1段階ずつ上げる。",
+      "source": "showdown"
+    },
+    "horndrill": {
+      "name_ja": "つのドリル",
+      "description_ja": "相手をひんしにする。命中率30%固定。",
+      "source": "moves"
+    },
+    "hornleech": {
+      "name_ja": "ウッドホーン",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。",
+      "source": "moves"
+    },
+    "howl": {
+      "name_ja": "とおぼえ",
+      "description_ja": "自分と味方の攻撃を1段階上げる。",
+      "source": "moves"
+    },
+    "hurricane": {
+      "name_ja": "ぼうふう",
+      "description_ja": "30%の確率で相手をこんらん状態にする。あめ状態の場合相手に必ず命中する。にほんばれ状態の場合命中率は50%になる。空中状態の相手にも当たる。",
+      "source": "moves"
+    },
+    "hydrocannon": {
+      "name_ja": "ハイドロカノン",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "hydropump": {
+      "name_ja": "ハイドロポンプ",
+      "description_ja": "みずタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "hyperbeam": {
+      "name_ja": "はかいこうせん",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "hypervoice": {
+      "name_ja": "ハイパーボイス",
+      "description_ja": "相手全体を攻撃する。音の技。",
+      "source": "showdown"
+    },
+    "hypnosis": {
+      "name_ja": "さいみんじゅつ",
+      "description_ja": "相手をねむり状態にする。",
+      "source": "moves"
+    },
+    "icebeam": {
+      "name_ja": "れいとうビーム",
+      "description_ja": "10%の確率で相手をこおり状態にする。",
+      "source": "moves"
+    },
+    "icefang": {
+      "name_ja": "こおりのキバ",
+      "description_ja": "10%の確率で相手をこおり状態にする。10%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "icehammer": {
+      "name_ja": "アイスハンマー",
+      "description_ja": "自分の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "icepunch": {
+      "name_ja": "れいとうパンチ",
+      "description_ja": "10%の確率で相手をこおり状態にする。",
+      "source": "moves"
+    },
+    "iceshard": {
+      "name_ja": "こおりのつぶて",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "icespinner": {
+      "name_ja": "アイススピナー",
+      "description_ja": "フィールドを解除する。",
+      "source": "moves"
+    },
+    "iciclecrash": {
+      "name_ja": "つららおとし",
+      "description_ja": "30%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "iciclespear": {
+      "name_ja": "つららばり",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "icywind": {
+      "name_ja": "こごえるかぜ",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "imprison": {
+      "name_ja": "ふういん",
+      "description_ja": "自分はふういん状態になる。",
+      "source": "moves"
+    },
+    "infernalparade": {
+      "name_ja": "ひゃっきやこう",
+      "description_ja": "30%の確率で相手をやけど状態にする。相手が状態異常だと威力が2倍になる。",
+      "source": "moves"
+    },
+    "inferno": {
+      "name_ja": "れんごく",
+      "description_ja": "相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "infestation": {
+      "name_ja": "まとわりつく",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "ingrain": {
+      "name_ja": "ねをはる",
+      "description_ja": "自分はねをはる状態になる。",
+      "source": "moves"
+    },
+    "instruct": {
+      "name_ja": "さいはい",
+      "description_ja": "相手が直前に使った技をもう1度使わせる。",
+      "source": "moves"
+    },
+    "irondefense": {
+      "name_ja": "てっぺき",
+      "description_ja": "自分の防御を2段階上げる。",
+      "source": "moves"
+    },
+    "ironhead": {
+      "name_ja": "アイアンヘッド",
+      "description_ja": "20%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "irontail": {
+      "name_ja": "アイアンテール",
+      "description_ja": "30%の確率で相手の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "jawlock": {
+      "name_ja": "くらいつく",
+      "description_ja": "相手と自分をくらいつく状態にする。",
+      "source": "moves"
+    },
+    "jetpunch": {
+      "name_ja": "ジェットパンチ",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "kingsshield": {
+      "name_ja": "キングシールド",
+      "description_ja": "使ったターン中相手の攻撃から身を守り接触技をしてきた相手の攻撃を1段階下げる。シールドフォルムにフォルムチェンジする。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "knockoff": {
+      "name_ja": "はたきおとす",
+      "description_ja": "相手が道具を持っていると威力が1.5倍になる。相手の道具を失わせる。",
+      "source": "moves"
+    },
+    "kowtowcleave": {
+      "name_ja": "ドゲザン",
+      "description_ja": "相手に必ず命中する。",
+      "source": "moves"
+    },
+    "lashout": {
+      "name_ja": "うっぷんばらし",
+      "description_ja": "使ったターンに自分の能力が下がっている場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "lastresort": {
+      "name_ja": "とっておき",
+      "description_ja": "他に覚えている技を全て使っていない場合失敗する。",
+      "source": "moves"
+    },
+    "lastrespects": {
+      "name_ja": "おはかまいり",
+      "description_ja": "手持ちのポケモンが1匹ひんしになるたび威力が50上がる。",
+      "source": "moves"
+    },
+    "lavaplume": {
+      "name_ja": "ふんえん",
+      "description_ja": "30%の確率で相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "leafblade": {
+      "name_ja": "リーフブレード",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "leafstorm": {
+      "name_ja": "リーフストーム",
+      "description_ja": "自分の特攻を2段階下げる。",
+      "source": "moves"
+    },
+    "leechlife": {
+      "name_ja": "きゅうけつ",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。",
+      "source": "moves"
+    },
+    "leechseed": {
+      "name_ja": "やどりぎのタネ",
+      "description_ja": "相手をやどりぎのタネ状態にする。",
+      "source": "moves"
+    },
+    "lifedew": {
+      "name_ja": "いのちのしずく",
+      "description_ja": "自分と味方のHPをそれぞれの最大HPの1/4回復する。",
+      "source": "moves"
+    },
+    "lightofruin": {
+      "name_ja": "はめつのひかり",
+      "description_ja": "与えたダメージの1/2を自分も受ける。",
+      "source": "moves"
+    },
+    "lightscreen": {
+      "name_ja": "ひかりのかべ",
+      "description_ja": "5ターンの間味方の場をひかりのかべ状態にする。",
+      "source": "moves"
+    },
+    "liquidation": {
+      "name_ja": "アクアブレイク",
+      "description_ja": "20%の確率で相手の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "lockon": {
+      "name_ja": "ロックオン",
+      "description_ja": "自分はロックオン状態になる。",
+      "source": "moves"
+    },
+    "lowkick": {
+      "name_ja": "けたぐり",
+      "description_ja": "相手が重いほど威力が上がる。威力20ー120。",
+      "source": "moves"
+    },
+    "lowsweep": {
+      "name_ja": "ローキック",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "luminacrash": {
+      "name_ja": "ルミナコリジョン",
+      "description_ja": "相手の特防を2段階下げる。",
+      "source": "moves"
+    },
+    "lunge": {
+      "name_ja": "とびかかる",
+      "description_ja": "相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "lusterpurge": {
+      "name_ja": "ラスターパージ",
+      "description_ja": "50%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "machpunch": {
+      "name_ja": "マッハパンチ",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "magicalleaf": {
+      "name_ja": "マジカルリーフ",
+      "description_ja": "命中判定を行わずに攻撃する。",
+      "source": "showdown"
+    },
+    "magicpowder": {
+      "name_ja": "まほうのこな",
+      "description_ja": "相手のタイプをエスパータイプに変える。くさタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "magicroom": {
+      "name_ja": "マジックルーム",
+      "description_ja": "5ターンの間全体の場をマジックルーム状態にする。",
+      "source": "moves"
+    },
+    "magmastorm": {
+      "name_ja": "マグマストーム",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "magneticflux": {
+      "name_ja": "じばそうさ",
+      "description_ja": "特性がプラスマイナスである自分と味方の防御特防を1段階上げる。",
+      "source": "moves"
+    },
+    "magnetrise": {
+      "name_ja": "でんじふゆう",
+      "description_ja": "自分はでんじふゆう状態になる。",
+      "source": "moves"
+    },
+    "makeitrain": {
+      "name_ja": "ゴールドラッシュ",
+      "description_ja": "自分の特攻を2段階下げる。",
+      "source": "moves"
+    },
+    "matchagotcha": {
+      "name_ja": "シャカシャカほう",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。20%の確率で相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "meanlook": {
+      "name_ja": "くろいまなざし",
+      "description_ja": "相手をにげられない状態にする。",
+      "source": "moves"
+    },
+    "megahorn": {
+      "name_ja": "メガホーン",
+      "description_ja": "むしタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "megakick": {
+      "name_ja": "メガトンキック",
+      "description_ja": "ノーマルタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "memento": {
+      "name_ja": "おきみやげ",
+      "description_ja": "自分はひんしになるが相手の攻撃特攻を2段階下げる。",
+      "source": "moves"
+    },
+    "metalburst": {
+      "name_ja": "メタルバースト",
+      "description_ja": "使ったターンに相手から受けた技のダメージを1.5倍にして返す。",
+      "source": "moves"
+    },
+    "metalsound": {
+      "name_ja": "きんぞくおん",
+      "description_ja": "相手の特防を2段階下げる。",
+      "source": "moves"
+    },
+    "meteorassault": {
+      "name_ja": "スターアサルト",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "meteorbeam": {
+      "name_ja": "メテオビーム",
+      "description_ja": "使ったターンで溜め状態になり次のターンで攻撃する。使ったターンに自分の特攻を1段階上げる。",
+      "source": "moves"
+    },
+    "meteormash": {
+      "name_ja": "コメットパンチ",
+      "description_ja": "20%の確率で自分の攻撃を1段階上げる。",
+      "source": "moves"
+    },
+    "milkdrink": {
+      "name_ja": "ミルクのみ",
+      "description_ja": "自分か味方のHPを最大HPの1/2回復する。",
+      "source": "moves"
+    },
+    "minimize": {
+      "name_ja": "ちいさくなる",
+      "description_ja": "自分の回避率を2段階上げる。自分はちいさくなる状態になる。",
+      "source": "moves"
+    },
+    "mirrorcoat": {
+      "name_ja": "ミラーコート",
+      "description_ja": "使ったターンに相手から受けた特殊技のダメージを2倍にして返す。",
+      "source": "moves"
+    },
+    "mistball": {
+      "name_ja": "ミストボール",
+      "description_ja": "50%の確率で相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "mistyexplosion": {
+      "name_ja": "ミストバースト",
+      "description_ja": "使うと自分はひんしになる。ミストフィールド状態の効果を受けている場合威力が1.5倍になる。",
+      "source": "moves"
+    },
+    "mistyterrain": {
+      "name_ja": "ミストフィールド",
+      "description_ja": "5ターンの間全体の場をミストフィールド状態にする。",
+      "source": "moves"
+    },
+    "moonblast": {
+      "name_ja": "ムーンフォース",
+      "description_ja": "10%の確率で相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "moonlight": {
+      "name_ja": "つきのひかり",
+      "description_ja": "自分のHPを最大HPの1/2回復する。にほんばれ状態の場合は2/3回復する。それ以外の天気の場合は1/4回復する。",
+      "source": "moves"
+    },
+    "morningsun": {
+      "name_ja": "あさのひざし",
+      "description_ja": "自分のHPを最大HPの1/2回復する。にほんばれ状態の場合は2/3回復する。それ以外の天気の場合は1/4回復する。",
+      "source": "moves"
+    },
+    "mortalspin": {
+      "name_ja": "キラースピン",
+      "description_ja": "自分にかかっているバインドやどりぎのタネ状態と味方の場にかかっているまきびしどくびしねばねばネットステルスロック状態を解除する。相手をどく状態にする。",
+      "source": "moves"
+    },
+    "mountaingale": {
+      "name_ja": "ひょうざんおろし",
+      "description_ja": "30%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "muddywater": {
+      "name_ja": "だくりゅう",
+      "description_ja": "30%の確率で相手の命中率を1段階下げる。",
+      "source": "moves"
+    },
+    "mudshot": {
+      "name_ja": "マッドショット",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "mudslap": {
+      "name_ja": "どろかけ",
+      "description_ja": "相手の命中率を1段階下げる。",
+      "source": "moves"
+    },
+    "mysticalfire": {
+      "name_ja": "マジカルフレイム",
+      "description_ja": "相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "nastyplot": {
+      "name_ja": "わるだくみ",
+      "description_ja": "自分の特攻を2段階上げる。",
+      "source": "moves"
+    },
+    "nightdaze": {
+      "name_ja": "ナイトバースト",
+      "description_ja": "40%の確率で相手の命中率を1段階下げる。",
+      "source": "moves"
+    },
+    "nightshade": {
+      "name_ja": "ナイトヘッド",
+      "description_ja": "相手のHPに50ダメージを与える。",
+      "source": "moves"
+    },
+    "nightslash": {
+      "name_ja": "つじぎり",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "nobleroar": {
+      "name_ja": "おたけび",
+      "description_ja": "相手の攻撃特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "noretreat": {
+      "name_ja": "はいすいのじん",
+      "description_ja": "自分の攻撃防御特攻特防素早さを1段階上げる。自分はにげられない状態になる。登場するたび1回だけ使える。2回目以降は失敗する。",
+      "source": "moves"
+    },
+    "nuzzle": {
+      "name_ja": "ほっぺすりすり",
+      "description_ja": "相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "octolock": {
+      "name_ja": "たこがため",
+      "description_ja": "相手をにげられない状態とたこがため状態にする。",
+      "source": "moves"
+    },
+    "orderup": {
+      "name_ja": "いっちょうあがり",
+      "description_ja": "自分の攻撃防御素早さのいずれかを1段階上げる。上がる能力は飲み込んだシャリタツのフォルムによって変わる。",
+      "source": "moves"
+    },
+    "outrage": {
+      "name_ja": "げきりん",
+      "description_ja": "自分はあばれ状態になる。",
+      "source": "moves"
+    },
+    "overdrive": {
+      "name_ja": "オーバードライブ",
+      "description_ja": "相手全体を攻撃する。音の技。",
+      "source": "showdown"
+    },
+    "overheat": {
+      "name_ja": "オーバーヒート",
+      "description_ja": "自分の特攻を2段階下げる。",
+      "source": "moves"
+    },
+    "painsplit": {
+      "name_ja": "いたみわけ",
+      "description_ja": "自分と相手の残りHPを足して互いに1/2ずつに分ける。",
+      "source": "moves"
+    },
+    "paraboliccharge": {
+      "name_ja": "パラボラチャージ",
+      "description_ja": "相手に与えたダメージの1/2自分のHPを回復する。",
+      "source": "moves"
+    },
+    "partingshot": {
+      "name_ja": "すてゼリフ",
+      "description_ja": "相手の攻撃特攻を1段階下げ自分は手持ちの他のポケモンと交代する。",
+      "source": "moves"
+    },
+    "payback": {
+      "name_ja": "しっぺがえし",
+      "description_ja": "相手より後に攻撃すると威力が2倍になる。",
+      "source": "moves"
+    },
+    "perishsong": {
+      "name_ja": "ほろびのうた",
+      "description_ja": "場の全員をほろび状態にする。",
+      "source": "moves"
+    },
+    "petalblizzard": {
+      "name_ja": "はなふぶき",
+      "description_ja": "自分以外の周囲のポケモンをまとめて攻撃する。",
+      "source": "showdown"
+    },
+    "petaldance": {
+      "name_ja": "はなびらのまい",
+      "description_ja": "自分はあばれ状態になる。",
+      "source": "moves"
+    },
+    "phantomforce": {
+      "name_ja": "ゴーストダイブ",
+      "description_ja": "使ったターンで潜伏状態になり次のターンで攻撃する。まもるみきり等の効果を解除して攻撃する。",
+      "source": "moves"
+    },
+    "pinmissile": {
+      "name_ja": "ミサイルばり",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "playrough": {
+      "name_ja": "じゃれつく",
+      "description_ja": "10%の確率で相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "pluck": {
+      "name_ja": "ついばむ",
+      "description_ja": "相手がきのみを持っていればそのきのみを代わりに食べ自分がその効果を受ける。",
+      "source": "moves"
+    },
+    "poisonfang": {
+      "name_ja": "どくどくのキバ",
+      "description_ja": "50%の確率で相手をもうどく状態にする。",
+      "source": "moves"
+    },
+    "poisonjab": {
+      "name_ja": "どくづき",
+      "description_ja": "30%の確率で相手をどく状態にする。",
+      "source": "moves"
+    },
+    "poisonpowder": {
+      "name_ja": "どくのこな",
+      "description_ja": "相手をどく状態にする。くさタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "pollenpuff": {
+      "name_ja": "かふんだんご",
+      "description_ja": "味方に使うとダメージを与えずその味方のHPを味方の最大HPの1/2回復する。",
+      "source": "moves"
+    },
+    "poltergeist": {
+      "name_ja": "ポルターガイスト",
+      "description_ja": "相手が道具を持っていない場合失敗する。",
+      "source": "moves"
+    },
+    "populationbomb": {
+      "name_ja": "ネズミざん",
+      "description_ja": "1ー10回連続で攻撃する。途中で外れると攻撃は終わる。",
+      "source": "moves"
+    },
+    "pounce": {
+      "name_ja": "とびつく",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "powergem": {
+      "name_ja": "パワージェム",
+      "description_ja": "いわタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "powersplit": {
+      "name_ja": "パワーシェア",
+      "description_ja": "自分と相手の攻撃の数値と特攻の数値を足して互いに1/2ずつに分ける。",
+      "source": "moves"
+    },
+    "powerswap": {
+      "name_ja": "パワースワップ",
+      "description_ja": "自分の攻撃特攻の能力変化を相手の攻撃特攻の能力変化と入れ替える。",
+      "source": "moves"
+    },
+    "powertrick": {
+      "name_ja": "パワートリック",
+      "description_ja": "自分は攻防反転状態になる。",
+      "source": "moves"
+    },
+    "powertrip": {
+      "name_ja": "つけあがる",
+      "description_ja": "自分の能力変化が1段階上がるごとにこの技の威力は20上がる。",
+      "source": "moves"
+    },
+    "powerwhip": {
+      "name_ja": "パワーウィップ",
+      "description_ja": "くさタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "protect": {
+      "name_ja": "まもる",
+      "description_ja": "使ったターン中相手の技から身を守る。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "psychic": {
+      "name_ja": "サイコキネシス",
+      "description_ja": "10%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "psychicfangs": {
+      "name_ja": "サイコファング",
+      "description_ja": "相手の場のひかりのかべリフレクターオーロラベール状態を解除して攻撃する。",
+      "source": "moves"
+    },
+    "psychicnoise": {
+      "name_ja": "サイコノイズ",
+      "description_ja": "2ターンの間相手をかいふくふうじ状態にする。",
+      "source": "moves"
+    },
+    "psychicterrain": {
+      "name_ja": "サイコフィールド",
+      "description_ja": "5ターンの間全体の場をサイコフィールド状態にする。",
+      "source": "moves"
+    },
+    "psychocut": {
+      "name_ja": "サイコカッター",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "psychup": {
+      "name_ja": "じこあんじ",
+      "description_ja": "相手にかかっている能力変化を自分にもかける。",
+      "source": "moves"
+    },
+    "psyshieldbash": {
+      "name_ja": "バリアーラッシュ",
+      "description_ja": "自分の防御を1段階上げる。",
+      "source": "moves"
+    },
+    "psyshock": {
+      "name_ja": "サイコショック",
+      "description_ja": "この技は特殊技だが相手の防御でダメージを計算する。",
+      "source": "moves"
+    },
+    "pyroball": {
+      "name_ja": "かえんボール",
+      "description_ja": "10%の確率で相手をやけど状態にする。使うと自分のこおり状態をなおす。",
+      "source": "moves"
+    },
+    "quash": {
+      "name_ja": "さきおくり",
+      "description_ja": "相手の行動の順番をそのターンの最後にする。",
+      "source": "moves"
+    },
+    "quickattack": {
+      "name_ja": "でんこうせっか",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "quickguard": {
+      "name_ja": "ファストガード",
+      "description_ja": "使ったターン中自分と味方を先制技から守る。",
+      "source": "moves"
+    },
+    "quiverdance": {
+      "name_ja": "ちょうのまい",
+      "description_ja": "自分の特攻特防素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "ragefist": {
+      "name_ja": "ふんどのこぶし",
+      "description_ja": "技のダメージを受けるたび威力が50上がる。最大威力350。手持ちに戻ると威力は元に戻る。",
+      "source": "moves"
+    },
+    "ragepowder": {
+      "name_ja": "いかりのこな",
+      "description_ja": "相手の技を全て自分が受ける。相手を選ぶ技にしか効果はない。くさタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "ragingbull": {
+      "name_ja": "レイジングブル",
+      "description_ja": "自分のフォルムによって技のタイプが変わる。相手の場のひかりのかべリフレクターオーロラベール状態を解除して攻撃する。",
+      "source": "moves"
+    },
+    "ragingfury": {
+      "name_ja": "だいふんげき",
+      "description_ja": "自分はあばれ状態になる。",
+      "source": "moves"
+    },
+    "raindance": {
+      "name_ja": "あまごい",
+      "description_ja": "5ターンの間あめ状態にする。",
+      "source": "moves"
+    },
+    "rapidspin": {
+      "name_ja": "こうそくスピン",
+      "description_ja": "自分にかかっているバインドやどりぎのタネ状態と味方の場にかかっているまきびしどくびしねばねばネットステルスロック状態を解除する。自分の素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "razorshell": {
+      "name_ja": "シェルブレード",
+      "description_ja": "50%の確率で相手の防御を1段階下げる。",
+      "source": "moves"
+    },
+    "recover": {
+      "name_ja": "じこさいせい",
+      "description_ja": "自分のHPを最大HPの1/2回復する。",
+      "source": "moves"
+    },
+    "recycle": {
+      "name_ja": "リサイクル",
+      "description_ja": "自分が最後に消費した道具を元に戻し再び持つ。",
+      "source": "moves"
+    },
+    "reflect": {
+      "name_ja": "リフレクター",
+      "description_ja": "5ターンの間味方の場をリフレクター状態にする。",
+      "source": "moves"
+    },
+    "reflecttype": {
+      "name_ja": "ミラータイプ",
+      "description_ja": "自分のタイプを相手のタイプと同じにする。",
+      "source": "moves"
+    },
+    "rest": {
+      "name_ja": "ねむる",
+      "description_ja": "自分のHPを全回復し状態異常も回復する。2ターンの間ねむり状態になる。HPが満タンだと失敗する。",
+      "source": "moves"
+    },
+    "reversal": {
+      "name_ja": "きしかいせい",
+      "description_ja": "自分の残りHPが少ないほど威力が上がる。威力20ー200。",
+      "source": "moves"
+    },
+    "revivalblessing": {
+      "name_ja": "さいきのいのり",
+      "description_ja": "手持ちのひんしのポケモンを最大HPの1/2の状態で復活させる。",
+      "source": "moves"
+    },
+    "risingvoltage": {
+      "name_ja": "ライジングボルト",
+      "description_ja": "相手がエレキフィールド状態の効果を受けている場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "roar": {
+      "name_ja": "ほえる",
+      "description_ja": "相手に控えがいる場合相手をランダムに交代させる。",
+      "source": "moves"
+    },
+    "rockblast": {
+      "name_ja": "ロックブラスト",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "rockpolish": {
+      "name_ja": "ロックカット",
+      "description_ja": "自分の素早さを2段階上げる。",
+      "source": "moves"
+    },
+    "rockslide": {
+      "name_ja": "いわなだれ",
+      "description_ja": "20%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "rocktomb": {
+      "name_ja": "がんせきふうじ",
+      "description_ja": "相手の素早さを1段階下げる。",
+      "source": "moves"
+    },
+    "rockwrecker": {
+      "name_ja": "がんせきほう",
+      "description_ja": "使った次のターン自分は反動状態になる。",
+      "source": "moves"
+    },
+    "roleplay": {
+      "name_ja": "なりきり",
+      "description_ja": "自分の特性を相手と同じ特性に変える。",
+      "source": "moves"
+    },
+    "roost": {
+      "name_ja": "はねやすめ",
+      "description_ja": "自分のHPを最大HPの1/2回復する。ひこうタイプが使うとそのターン中ひこうタイプでなくなる。",
+      "source": "moves"
+    },
+    "round": {
+      "name_ja": "りんしょう",
+      "description_ja": "同じターンに複数のポケモンがこの技を使うと1匹目が使ったすぐ後に2匹目以降が使う。2匹目以降の威力は2倍になる。",
+      "source": "moves"
+    },
+    "sacredsword": {
+      "name_ja": "せいなるつるぎ",
+      "description_ja": "相手の能力変化を無視してダメージを与える。",
+      "source": "moves"
+    },
+    "safeguard": {
+      "name_ja": "しんぴのまもり",
+      "description_ja": "5ターンの間味方の場をしんぴのまもり状態にする。",
+      "source": "moves"
+    },
+    "saltcure": {
+      "name_ja": "しおづけ",
+      "description_ja": "相手をしおづけ状態にする。",
+      "source": "moves"
+    },
+    "sandstorm": {
+      "name_ja": "すなあらし",
+      "description_ja": "5ターンの間すなあらし状態にする。",
+      "source": "moves"
+    },
+    "sandtomb": {
+      "name_ja": "すなじごく",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "scald": {
+      "name_ja": "ねっとう",
+      "description_ja": "30%の確率で相手をやけど状態にする。相手のこおり状態を治す。使うと自分のこおり状態を治す。",
+      "source": "moves"
+    },
+    "scaleshot": {
+      "name_ja": "スケイルショット",
+      "description_ja": "2ー5回連続で攻撃する。自分の防御を1段階下げ素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "scaryface": {
+      "name_ja": "こわいかお",
+      "description_ja": "相手の素早さを2段階下げる。",
+      "source": "moves"
+    },
+    "scorchingsands": {
+      "name_ja": "ねっさのだいち",
+      "description_ja": "30%の確率で相手をやけど状態にする。相手のこおり状態を治す。使うと自分のこおり状態を治す。",
+      "source": "moves"
+    },
+    "screech": {
+      "name_ja": "いやなおと",
+      "description_ja": "相手の防御を2段階下げる。",
+      "source": "moves"
+    },
+    "seedbomb": {
+      "name_ja": "タネばくだん",
+      "description_ja": "くさタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "seismictoss": {
+      "name_ja": "ちきゅうなげ",
+      "description_ja": "相手のHPに50ダメージを与える。",
+      "source": "moves"
+    },
+    "selfdestruct": {
+      "name_ja": "じばく",
+      "description_ja": "使うと自分はひんしになる。",
+      "source": "moves"
+    },
+    "shadowball": {
+      "name_ja": "シャドーボール",
+      "description_ja": "20%の確率で相手の特防を1段階下げる。",
+      "source": "moves"
+    },
+    "shadowclaw": {
+      "name_ja": "シャドークロー",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "shadowpunch": {
+      "name_ja": "シャドーパンチ",
+      "description_ja": "相手に必ず命中する。",
+      "source": "moves"
+    },
+    "shadowsneak": {
+      "name_ja": "かげうち",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "shedtail": {
+      "name_ja": "しっぽきり",
+      "description_ja": "自分のHPを最大HPの1/2減らしみがわりを出す。その後手持ちの他のポケモンと交代する。みがわりは自分の代わりに技を受ける。最大HPの1/4分のダメージを受けると消える。",
+      "source": "moves"
+    },
+    "sheercold": {
+      "name_ja": "ぜったいれいど",
+      "description_ja": "相手をひんしにする。命中率30%固定。こおりタイプの相手には当たらない。こおりタイプ以外が使うと命中率が20%になる。",
+      "source": "moves"
+    },
+    "shellsidearm": {
+      "name_ja": "シェルアームズ",
+      "description_ja": "20%の確率で相手をどく状態にする。物理技である方がダメージが大きい場合は物理技になる。",
+      "source": "moves"
+    },
+    "shellsmash": {
+      "name_ja": "からをやぶる",
+      "description_ja": "自分の防御特防を1段階下げて攻撃特攻素早さを2段階上げる。",
+      "source": "moves"
+    },
+    "shelter": {
+      "name_ja": "たてこもる",
+      "description_ja": "自分の防御を2段階上げる。",
+      "source": "moves"
+    },
+    "shiftgear": {
+      "name_ja": "ギアチェンジ",
+      "description_ja": "自分の攻撃を1段階上げて素早さを2段階上げる。",
+      "source": "moves"
+    },
+    "simplebeam": {
+      "name_ja": "シンプルビーム",
+      "description_ja": "相手の特性をたんじゅんにする。",
+      "source": "moves"
+    },
+    "sing": {
+      "name_ja": "うたう",
+      "description_ja": "相手をねむり状態にする。",
+      "source": "moves"
+    },
+    "skillswap": {
+      "name_ja": "スキルスワップ",
+      "description_ja": "自分と相手の特性を入れ替える。",
+      "source": "moves"
+    },
+    "skittersmack": {
+      "name_ja": "はいよるいちげき",
+      "description_ja": "相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "skyattack": {
+      "name_ja": "ゴッドバード",
+      "description_ja": "使ったターンで溜め状態になり次のターンで攻撃する。30%の確率で相手をひるませる。きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "slackoff": {
+      "name_ja": "なまける",
+      "description_ja": "自分のHPを最大HPの1/2回復する。",
+      "source": "moves"
+    },
+    "slash": {
+      "name_ja": "きりさく",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "sleeppowder": {
+      "name_ja": "ねむりごな",
+      "description_ja": "相手をねむり状態にする。くさタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "sleeptalk": {
+      "name_ja": "ねごと",
+      "description_ja": "自分がねむり状態の場合使うことができる。自分が覚えている他の技の中からいずれかの技を使う。",
+      "source": "moves"
+    },
+    "sludgebomb": {
+      "name_ja": "ヘドロばくだん",
+      "description_ja": "30%の確率で相手をどく状態にする。",
+      "source": "moves"
+    },
+    "sludgewave": {
+      "name_ja": "ヘドロウェーブ",
+      "description_ja": "10%の確率で相手をどく状態にする。",
+      "source": "moves"
+    },
+    "smackdown": {
+      "name_ja": "うちおとす",
+      "description_ja": "地面にいない相手を着地状態にする。空中状態の相手にも当たる。",
+      "source": "moves"
+    },
+    "smartstrike": {
+      "name_ja": "スマートホーン",
+      "description_ja": "相手に必ず命中する。",
+      "source": "moves"
+    },
+    "snaptrap": {
+      "name_ja": "トラバサミ",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "snarl": {
+      "name_ja": "バークアウト",
+      "description_ja": "相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "snipeshot": {
+      "name_ja": "ねらいうち",
+      "description_ja": "技を引き受ける特性や技の影響を無視する。きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "snore": {
+      "name_ja": "いびき",
+      "description_ja": "自分がねむり状態の場合使うことができる。30%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "snowscape": {
+      "name_ja": "ゆきげしき",
+      "description_ja": "5ターンの間ゆき状態にする。",
+      "source": "moves"
+    },
+    "soak": {
+      "name_ja": "みずびたし",
+      "description_ja": "相手のタイプをみずタイプに変える。",
+      "source": "moves"
+    },
+    "solarbeam": {
+      "name_ja": "ソーラービーム",
+      "description_ja": "使ったターンで溜め状態になり次のターンで攻撃する。にほんばれ状態の場合は溜め状態にならずすぐに攻撃できる。他の天気の場合は威力が1/2になる。",
+      "source": "moves"
+    },
+    "solarblade": {
+      "name_ja": "ソーラーブレード",
+      "description_ja": "使ったターンで溜め状態になり次のターンで攻撃する。にほんばれ状態の場合は溜め状態にならずすぐに攻撃できる。他の天気の場合は威力が1/2になる。",
+      "source": "moves"
+    },
+    "sparklingaria": {
+      "name_ja": "うたかたのアリア",
+      "description_ja": "相手のやけど状態を治す。",
+      "source": "moves"
+    },
+    "speedswap": {
+      "name_ja": "スピードスワップ",
+      "description_ja": "自分と相手の素早さを入れ替える。",
+      "source": "moves"
+    },
+    "spicyextract": {
+      "name_ja": "ハバネロエキス",
+      "description_ja": "相手の防御を2段階下げて攻撃を2段階上げる。",
+      "source": "moves"
+    },
+    "spikes": {
+      "name_ja": "まきびし",
+      "description_ja": "相手の場をまきびし状態にする。",
+      "source": "moves"
+    },
+    "spikyshield": {
+      "name_ja": "ニードルガード",
+      "description_ja": "使ったターン中相手の技から身を守り接触技をしてきた相手の最大HPの1/8のダメージを与える。連続で使うと成功率が前に使った時の1/3になる。",
+      "source": "moves"
+    },
+    "spiritbreak": {
+      "name_ja": "ソウルクラッシュ",
+      "description_ja": "相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "spiritshackle": {
+      "name_ja": "かげぬい",
+      "description_ja": "相手をにげられない状態にする。",
+      "source": "moves"
+    },
+    "spite": {
+      "name_ja": "うらみ",
+      "description_ja": "相手が最後に使用した技のPPを4減らす。",
+      "source": "moves"
+    },
+    "spitup": {
+      "name_ja": "はきだす",
+      "description_ja": "たくわえる状態の数値が多いほど威力が上がる。威力100ー300。たくわえる状態ではない場合この技は失敗する。",
+      "source": "moves"
+    },
+    "splash": {
+      "name_ja": "はねる",
+      "description_ja": "使用しても何も起こらない。",
+      "source": "showdown"
+    },
+    "stealthrock": {
+      "name_ja": "ステルスロック",
+      "description_ja": "相手の場をステルスロック状態にする。",
+      "source": "moves"
+    },
+    "steelbeam": {
+      "name_ja": "てっていこうせん",
+      "description_ja": "攻撃した後自分の最大HPの1/2のダメージを受ける。",
+      "source": "moves"
+    },
+    "steelroller": {
+      "name_ja": "アイアンローラー",
+      "description_ja": "場にフィールドがない場合失敗する。フィールドを解除する。",
+      "source": "moves"
+    },
+    "steelwing": {
+      "name_ja": "はがねのつばさ",
+      "description_ja": "10%の確率で自分の防御を1段階上げる。",
+      "source": "moves"
+    },
+    "stickyweb": {
+      "name_ja": "ねばねばネット",
+      "description_ja": "相手の場をねばねばネット状態にする。",
+      "source": "moves"
+    },
+    "stockpile": {
+      "name_ja": "たくわえる",
+      "description_ja": "自分の防御特防を1段階上げる。たくわえる状態を1増やす。最大3回までたくわえられる。",
+      "source": "moves"
+    },
+    "stompingtantrum": {
+      "name_ja": "じだんだ",
+      "description_ja": "前のターン自分が動けなかったり技を外したり失敗していた場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "stoneaxe": {
+      "name_ja": "がんせきアックス",
+      "description_ja": "相手の場をステルスロック状態にする。",
+      "source": "moves"
+    },
+    "stoneedge": {
+      "name_ja": "ストーンエッジ",
+      "description_ja": "きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "storedpower": {
+      "name_ja": "アシストパワー",
+      "description_ja": "自分の能力変化が1段階上がるごとにこの技の威力は20上がる。",
+      "source": "moves"
+    },
+    "stormthrow": {
+      "name_ja": "やまあらし",
+      "description_ja": "必ず急所に当たる。",
+      "source": "moves"
+    },
+    "strengthsap": {
+      "name_ja": "ちからをすいとる",
+      "description_ja": "相手の攻撃の数値分自分のHPを回復する。相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "stringshot": {
+      "name_ja": "いとをはく",
+      "description_ja": "相手の素早さを2段階下げる。",
+      "source": "moves"
+    },
+    "strugglebug": {
+      "name_ja": "むしのていこう",
+      "description_ja": "相手の特攻を1段階下げる。",
+      "source": "moves"
+    },
+    "stuffcheeks": {
+      "name_ja": "ほおばる",
+      "description_ja": "持っているきのみを食べる。自分の防御を2段階上げる。きのみを持っていないとこの技は使えない。",
+      "source": "moves"
+    },
+    "stunspore": {
+      "name_ja": "しびれごな",
+      "description_ja": "相手をまひ状態にする。くさタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "substitute": {
+      "name_ja": "みがわり",
+      "description_ja": "自分のHPを最大HPの1/4減らしみがわりを出す。みがわりは自分の代わりに技を受ける。最大HPの1/4分のダメージを受けると消える。音の技はみがわりを無視して受ける。",
+      "source": "moves"
+    },
+    "suckerpunch": {
+      "name_ja": "ふいうち",
+      "description_ja": "相手が攻撃を選んでおりかつこの技を使ったターン中まだ攻撃をしていない時でないと失敗する。",
+      "source": "moves"
+    },
+    "sunnyday": {
+      "name_ja": "にほんばれ",
+      "description_ja": "5ターンの間にほんばれ状態にする。",
+      "source": "moves"
+    },
+    "supercellslam": {
+      "name_ja": "サンダーダイブ",
+      "description_ja": "外れるか失敗すると自分の最大HPの1/2のダメージを受ける。ちいさくなる状態の相手には威力が2倍になり必ず命中する。",
+      "source": "moves"
+    },
+    "superfang": {
+      "name_ja": "いかりのまえば",
+      "description_ja": "相手の残りHPの1/2のダメージを与える。残り1の場合は1ダメージを与える。",
+      "source": "moves"
+    },
+    "superpower": {
+      "name_ja": "ばかぢから",
+      "description_ja": "自分の攻撃防御を1段階下げる。",
+      "source": "moves"
+    },
+    "surf": {
+      "name_ja": "なみのり",
+      "description_ja": "水中状態の相手には威力が2倍になる。",
+      "source": "moves"
+    },
+    "swagger": {
+      "name_ja": "いばる",
+      "description_ja": "相手の攻撃を2段階上げこんらん状態にする。",
+      "source": "moves"
+    },
+    "swallow": {
+      "name_ja": "のみこむ",
+      "description_ja": "たくわえる状態の数値が多いとHPを多く回復する。1回だと最大HPの1/4回復する。2回だと最大HPの1/2回復する。3回だと全回復する。たくわえる状態ではない場合この技は失敗する。",
+      "source": "moves"
+    },
+    "sweetkiss": {
+      "name_ja": "てんしのキッス",
+      "description_ja": "相手をこんらん状態にする。",
+      "source": "moves"
+    },
+    "sweetscent": {
+      "name_ja": "あまいかおり",
+      "description_ja": "相手の回避率を2段階下げる。",
+      "source": "moves"
+    },
+    "switcheroo": {
+      "name_ja": "すりかえ",
+      "description_ja": "相手と自分の持っている道具を入れ替える。",
+      "source": "moves"
+    },
+    "swordsdance": {
+      "name_ja": "つるぎのまい",
+      "description_ja": "自分の攻撃を2段階上げる。",
+      "source": "moves"
+    },
+    "synthesis": {
+      "name_ja": "こうごうせい",
+      "description_ja": "自分のHPを最大HPの1/2回復する。にほんばれ状態の場合は2/3回復する。それ以外の天気の場合は1/4回復する。",
+      "source": "moves"
+    },
+    "syrupbomb": {
+      "name_ja": "みずあめボム",
+      "description_ja": "3ターンの間相手をあめまみれ状態にする。",
+      "source": "moves"
+    },
+    "tailslap": {
+      "name_ja": "スイープビンタ",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "tailwind": {
+      "name_ja": "おいかぜ",
+      "description_ja": "4ターンの間味方の場をおいかぜ状態にする。",
+      "source": "moves"
+    },
+    "taunt": {
+      "name_ja": "ちょうはつ",
+      "description_ja": "相手をちょうはつ状態にする。",
+      "source": "moves"
+    },
+    "tearfullook": {
+      "name_ja": "なみだめ",
+      "description_ja": "相手の攻撃特攻を1段階下げる。相手の回避率まもる等を無視して当たる。",
+      "source": "moves"
+    },
+    "teatime": {
+      "name_ja": "おちゃかい",
+      "description_ja": "場の全員はそれぞれ持っているきのみを食べて使う。",
+      "source": "moves"
+    },
+    "teeterdance": {
+      "name_ja": "フラフラダンス",
+      "description_ja": "自分以外の場の全員をこんらん状態にする。",
+      "source": "moves"
+    },
+    "temperflare": {
+      "name_ja": "やけっぱち",
+      "description_ja": "前のターン自分が動けなかったり技を外したり失敗していた場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "terrainpulse": {
+      "name_ja": "だいちのはどう",
+      "description_ja": "自分がフィールドの効果を受けている場合威力が2倍になる。フィールドの種類によってタイプが変わる。",
+      "source": "moves"
+    },
+    "thief": {
+      "name_ja": "どろぼう",
+      "description_ja": "自分が道具を持っていない場合相手の道具を奪う。",
+      "source": "moves"
+    },
+    "thrash": {
+      "name_ja": "あばれる",
+      "description_ja": "自分はあばれ状態になる。",
+      "source": "moves"
+    },
+    "throatchop": {
+      "name_ja": "じごくづき",
+      "description_ja": "相手をじごくづき状態にする。",
+      "source": "moves"
+    },
+    "thunder": {
+      "name_ja": "かみなり",
+      "description_ja": "30%の確率で相手をまひ状態にする。あめ状態の場合相手に必ず命中する。にほんばれ状態の場合命中率は50%になる。空中状態の相手にも当たる。",
+      "source": "moves"
+    },
+    "thunderbolt": {
+      "name_ja": "１０まんボルト",
+      "description_ja": "10%の確率で相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "thundercage": {
+      "name_ja": "サンダープリズン",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "thunderfang": {
+      "name_ja": "かみなりのキバ",
+      "description_ja": "10%の確率で相手をまひ状態にする。10%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "thunderpunch": {
+      "name_ja": "かみなりパンチ",
+      "description_ja": "10%の確率で相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "thundershock": {
+      "name_ja": "でんきショック",
+      "description_ja": "10%の確率で相手をまひにする。",
+      "source": "showdown"
+    },
+    "thunderwave": {
+      "name_ja": "でんじは",
+      "description_ja": "相手をまひ状態にする。じめんタイプのポケモンには効かない。",
+      "source": "moves"
+    },
+    "tickle": {
+      "name_ja": "くすぐる",
+      "description_ja": "相手の攻撃防御を1段階下げる。",
+      "source": "moves"
+    },
+    "tidyup": {
+      "name_ja": "おかたづけ",
+      "description_ja": "全体の場のねばねばネットステルスロックみがわりまきびしどくびし状態を解除する。自分の攻撃素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "topsyturvy": {
+      "name_ja": "ひっくりかえす",
+      "description_ja": "相手の能力変化を全て逆にする。",
+      "source": "moves"
+    },
+    "torchsong": {
+      "name_ja": "フレアソング",
+      "description_ja": "自分の特攻を1段階上げる。",
+      "source": "moves"
+    },
+    "torment": {
+      "name_ja": "いちゃもん",
+      "description_ja": "相手を連続不可状態にする。",
+      "source": "moves"
+    },
+    "toxic": {
+      "name_ja": "どくどく",
+      "description_ja": "相手をもうどく状態にする。どくタイプが使うと相手に必ず命中する。",
+      "source": "moves"
+    },
+    "toxicspikes": {
+      "name_ja": "どくびし",
+      "description_ja": "相手の場をどくびし状態にする。",
+      "source": "moves"
+    },
+    "toxicthread": {
+      "name_ja": "どくのいと",
+      "description_ja": "相手の素早さを2段階下げる。相手をどく状態にする。",
+      "source": "moves"
+    },
+    "trailblaze": {
+      "name_ja": "くさわけ",
+      "description_ja": "自分の素早さを1段階上げる。",
+      "source": "moves"
+    },
+    "transform": {
+      "name_ja": "へんしん",
+      "description_ja": "相手と同じポケモンに変身する。HP以外のステータスも同じになる。",
+      "source": "moves"
+    },
+    "triattack": {
+      "name_ja": "トライアタック",
+      "description_ja": "20%の確率で相手をまひやけどこおり状態のいずれかにする。",
+      "source": "moves"
+    },
+    "trick": {
+      "name_ja": "トリック",
+      "description_ja": "相手と自分の持っている道具を入れ替える。",
+      "source": "moves"
+    },
+    "trickortreat": {
+      "name_ja": "ハロウィン",
+      "description_ja": "相手をハロウィン状態にする。",
+      "source": "moves"
+    },
+    "trickroom": {
+      "name_ja": "トリックルーム",
+      "description_ja": "5ターンの間全体の場をトリックルーム状態にする。",
+      "source": "moves"
+    },
+    "triplearrows": {
+      "name_ja": "３ぼんのや",
+      "description_ja": "50%の確率で相手の防御を1段階下げる。30%の確率で相手をひるませる。きゅうしょアップ+1で攻撃する。",
+      "source": "moves"
+    },
+    "tripleaxel": {
+      "name_ja": "トリプルアクセル",
+      "description_ja": "1回目は威力202回目は威力403回目は威力60の3回連続攻撃。途中で外れると攻撃は終わる。",
+      "source": "moves"
+    },
+    "tropkick": {
+      "name_ja": "トロピカルキック",
+      "description_ja": "相手の攻撃を1段階下げる。",
+      "source": "moves"
+    },
+    "twinbeam": {
+      "name_ja": "ツインビーム",
+      "description_ja": "2回連続で攻撃する。",
+      "source": "moves"
+    },
+    "upperhand": {
+      "name_ja": "はやてがえし",
+      "description_ja": "相手をひるませる。相手が先制できる攻撃を選んでおりかつこの技を使ったターン中まだ攻撃をしていない時でないと失敗する。",
+      "source": "moves"
+    },
+    "uproar": {
+      "name_ja": "さわぐ",
+      "description_ja": "自分はさわぐ状態になる。",
+      "source": "moves"
+    },
+    "uturn": {
+      "name_ja": "とんぼがえり",
+      "description_ja": "攻撃した後手持ちの他のポケモンと交代する。",
+      "source": "moves"
+    },
+    "vacuumwave": {
+      "name_ja": "しんくうは",
+      "description_ja": "優先度+1で相手より先に攻撃しやすい。",
+      "source": "showdown"
+    },
+    "venoshock": {
+      "name_ja": "ベノムショック",
+      "description_ja": "相手がどくもうどく状態の場合威力が2倍になる。",
+      "source": "moves"
+    },
+    "voltswitch": {
+      "name_ja": "ボルトチェンジ",
+      "description_ja": "攻撃した後手持ちの他のポケモンと交代する。",
+      "source": "moves"
+    },
+    "volttackle": {
+      "name_ja": "ボルテッカー",
+      "description_ja": "与えたダメージの1/3を自分も受ける。10%の確率で相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "waterfall": {
+      "name_ja": "たきのぼり",
+      "description_ja": "20%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "waterpulse": {
+      "name_ja": "みずのはどう",
+      "description_ja": "20%の確率で相手をこんらん状態にする。",
+      "source": "moves"
+    },
+    "watershuriken": {
+      "name_ja": "みずしゅりけん",
+      "description_ja": "2ー5回連続で攻撃する。",
+      "source": "moves"
+    },
+    "waterspout": {
+      "name_ja": "しおふき",
+      "description_ja": "自分の残りHPが少ないほど威力が下がる。威力1ー150。",
+      "source": "moves"
+    },
+    "wavecrash": {
+      "name_ja": "ウェーブタックル",
+      "description_ja": "与えたダメージの1/3を自分も受ける。",
+      "source": "moves"
+    },
+    "weatherball": {
+      "name_ja": "ウェザーボール",
+      "description_ja": "天気が変わっていると威力が2倍になりタイプも変わる。にほんばれ状態:ほのおあめ状態:みずゆき状態:こおりすなあらし状態:いわ",
+      "source": "moves"
+    },
+    "whirlpool": {
+      "name_ja": "うずしお",
+      "description_ja": "相手をバインド状態にする。水中状態の相手には威力が2倍になる。",
+      "source": "moves"
+    },
+    "whirlwind": {
+      "name_ja": "ふきとばし",
+      "description_ja": "相手に控えがいる場合相手をランダムに交代させる。",
+      "source": "moves"
+    },
+    "wideguard": {
+      "name_ja": "ワイドガード",
+      "description_ja": "使ったターン中味方全員に当たる技から身を守る。",
+      "source": "moves"
+    },
+    "wildcharge": {
+      "name_ja": "ワイルドボルト",
+      "description_ja": "与えたダメージの1/4を自分も受ける。",
+      "source": "moves"
+    },
+    "willowisp": {
+      "name_ja": "おにび",
+      "description_ja": "相手をやけど状態にする。",
+      "source": "moves"
+    },
+    "wish": {
+      "name_ja": "ねがいごと",
+      "description_ja": "自分がいる場所をねがいごと状態にする。",
+      "source": "moves"
+    },
+    "wonderroom": {
+      "name_ja": "ワンダールーム",
+      "description_ja": "5ターンの間全体の場をワンダールーム状態にする。",
+      "source": "moves"
+    },
+    "woodhammer": {
+      "name_ja": "ウッドハンマー",
+      "description_ja": "与えたダメージの1/3を自分も受ける。",
+      "source": "moves"
+    },
+    "worryseed": {
+      "name_ja": "なやみのタネ",
+      "description_ja": "相手の特性をふみんにする。",
+      "source": "moves"
+    },
+    "wrap": {
+      "name_ja": "まきつく",
+      "description_ja": "相手をバインド状態にする。",
+      "source": "moves"
+    },
+    "xscissor": {
+      "name_ja": "シザークロス",
+      "description_ja": "むしタイプの技で相手1体を攻撃する。",
+      "source": "showdown"
+    },
+    "yawn": {
+      "name_ja": "あくび",
+      "description_ja": "相手をねむけ状態にする。相手に必ず命中する。",
+      "source": "moves"
+    },
+    "zapcannon": {
+      "name_ja": "でんじほう",
+      "description_ja": "相手をまひ状態にする。",
+      "source": "moves"
+    },
+    "zenheadbutt": {
+      "name_ja": "しねんのずつき",
+      "description_ja": "20%の確率で相手をひるませる。",
+      "source": "moves"
+    },
+    "zingzap": {
+      "name_ja": "びりびりちくちく",
+      "description_ja": "30%の確率で相手をひるませる。",
+      "source": "moves"
+    }
+  },
+  "abilities": {
+    "Adaptability": {
+      "name_ja": "てきおうりょく",
+      "description_ja": "自分と同じタイプの技の威力が1.5倍ではなく2倍になる。",
+      "source": "abilities"
+    },
+    "Aerilate": {
+      "name_ja": "スカイスキン",
+      "description_ja": "ノーマルタイプの技がひこうタイプになり威力が1.2倍になる。",
+      "source": "abilities"
+    },
+    "Aftermath": {
+      "name_ja": "ゆうばく",
+      "description_ja": "接触技を受けてひんしになると相手の最大HPの1/4のダメージを与える。",
+      "source": "abilities"
+    },
+    "Analytic": {
+      "name_ja": "アナライズ",
+      "description_ja": "ターンの最後に技を出すと技の威力が1.3倍になる。",
+      "source": "abilities"
+    },
+    "Anger Point": {
+      "name_ja": "いかりのつぼ",
+      "description_ja": "相手の攻撃が急所に当たると自分の攻撃が6段階目まで上がる。",
+      "source": "abilities"
+    },
+    "Anticipation": {
+      "name_ja": "きけんよち",
+      "description_ja": "登場した時相手が自分への効果バツグンや一撃必殺の技を持っているとそのことを察知できる。",
+      "source": "abilities"
+    },
+    "Armor Tail": {
+      "name_ja": "テイルアーマー",
+      "description_ja": "自分と味方に対し相手は先制技を使えない。",
+      "source": "abilities"
+    },
+    "Aroma Veil": {
+      "name_ja": "アロマベール",
+      "description_ja": "自分と味方はメロメロちょうはつ連続不可わざふうじかいふくふうじアンコール状態にならない。",
+      "source": "abilities"
+    },
+    "Aura Guard": {
+      "name_ja": "はどうのぼうご",
+      "description_ja": "接触技で受けるダメージが半減する。",
+      "source": "abilities"
+    },
+    "Battle Armor": {
+      "name_ja": "カブトアーマー",
+      "description_ja": "相手の攻撃が急所に当たらない。",
+      "source": "abilities"
+    },
+    "Battle Bond": {
+      "name_ja": "きずなへんげ",
+      "description_ja": "攻撃で相手を倒すと攻撃特攻素早さが1段階上がる。1回の戦闘で1度しか発動しない。",
+      "source": "abilities"
+    },
+    "Berserk": {
+      "name_ja": "ぎゃくじょう",
+      "description_ja": "相手の攻撃でHPが1/2以下になると特攻が1段階上がる。",
+      "source": "abilities"
+    },
+    "Big Pecks": {
+      "name_ja": "はとむね",
+      "description_ja": "相手の技や特性で防御を下げられない。",
+      "source": "abilities"
+    },
+    "Blaze": {
+      "name_ja": "もうか",
+      "description_ja": "HPが最大HPの1/3以下になるとほのおタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Bulletproof": {
+      "name_ja": "ぼうだん",
+      "description_ja": "弾の技が効かない。",
+      "source": "abilities"
+    },
+    "Cheek Pouch": {
+      "name_ja": "ほおぶくろ",
+      "description_ja": "きのみを食べるとその効果に加えて最大HPの1/3回復する。",
+      "source": "abilities"
+    },
+    "Chlorophyll": {
+      "name_ja": "ようりょくそ",
+      "description_ja": "にほんばれ状態の時素早さが2倍になる。",
+      "source": "abilities"
+    },
+    "Clear Body": {
+      "name_ja": "クリアボディ",
+      "description_ja": "相手の技や特性で能力を下げられない。",
+      "source": "abilities"
+    },
+    "Cloud Nine": {
+      "name_ja": "ノーてんき",
+      "description_ja": "あらゆる天気の影響をなくす。",
+      "source": "abilities"
+    },
+    "Color Change": {
+      "name_ja": "へんしょく",
+      "description_ja": "自分のタイプをダメージを受けた技のタイプと同じにする。",
+      "source": "abilities"
+    },
+    "Commander": {
+      "name_ja": "しれいとう",
+      "description_ja": "登場した時味方がヘイラッシャだとその口の中に入り攻撃防御特攻特防素早さを2段階上げる。",
+      "source": "abilities"
+    },
+    "Competitive": {
+      "name_ja": "かちき",
+      "description_ja": "相手に能力を下げられると特攻が2段階上がる。",
+      "source": "abilities"
+    },
+    "Compound Eyes": {
+      "name_ja": "ふくがん",
+      "description_ja": "技の命中率が1.3倍になる。",
+      "source": "abilities"
+    },
+    "Contrary": {
+      "name_ja": "あまのじゃく",
+      "description_ja": "能力の変化が逆転し上がる時には下がり下がる時には上がる。",
+      "source": "abilities"
+    },
+    "Corrosion": {
+      "name_ja": "ふしょく",
+      "description_ja": "はがねタイプどくタイプもどくもうどく状態にすることができる。",
+      "source": "abilities"
+    },
+    "Costar": {
+      "name_ja": "きょうえん",
+      "description_ja": "登場した時味方にかかっている能力変化を自分にもかける。",
+      "source": "abilities"
+    },
+    "Cud Chew": {
+      "name_ja": "はんすう",
+      "description_ja": "きのみを食べた次のターン終わりにまた同じきのみを1度だけ食べる。",
+      "source": "abilities"
+    },
+    "Curious Medicine": {
+      "name_ja": "きみょうなくすり",
+      "description_ja": "登場した時に味方の能力変化を元に戻す。",
+      "source": "abilities"
+    },
+    "Cursed Body": {
+      "name_ja": "のろわれボディ",
+      "description_ja": "技のダメージを受けると30%の確率で4ターンの間相手をわざふうじ状態にする。",
+      "source": "abilities"
+    },
+    "Cute Charm": {
+      "name_ja": "メロメロボディ",
+      "description_ja": "異性から接触技を受けると30%の確率で相手をメロメロ状態にする。",
+      "source": "abilities"
+    },
+    "Damp": {
+      "name_ja": "しめりけ",
+      "description_ja": "全員爆発の技が使用できず爆発する特性も発動しない。",
+      "source": "abilities"
+    },
+    "Defiant": {
+      "name_ja": "まけんき",
+      "description_ja": "相手に能力を下げられると攻撃が2段階上がる。",
+      "source": "abilities"
+    },
+    "Disguise": {
+      "name_ja": "ばけのかわ",
+      "description_ja": "ばけたすがたの時に技のダメージを受けるとダメージの代わりに最大HPの1/8を消費しばれたすがたへと変わる。",
+      "source": "abilities"
+    },
+    "Download": {
+      "name_ja": "ダウンロード",
+      "description_ja": "相手の防御と特防の数値を比べて防御が高い場合は自分の特攻を特防が高い場合は自分の攻撃を1段階上げる。",
+      "source": "abilities"
+    },
+    "Dragon's Maw": {
+      "name_ja": "りゅうのあぎと",
+      "description_ja": "ドラゴンタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Dragonize": {
+      "name_ja": "ドラゴンスキン",
+      "description_ja": "ノーマルタイプの技がドラゴンタイプになり威力が1.2倍になる。",
+      "source": "abilities"
+    },
+    "Drizzle": {
+      "name_ja": "あめふらし",
+      "description_ja": "登場した時から5ターンの間あめ状態にする。",
+      "source": "abilities"
+    },
+    "Drought": {
+      "name_ja": "ひでり",
+      "description_ja": "登場した時から5ターンの間にほんばれ状態にする。",
+      "source": "abilities"
+    },
+    "Dry Skin": {
+      "name_ja": "かんそうはだ",
+      "description_ja": "みずタイプの技が効かず最大HPの1/4回復するほのおタイプの技の受けるダメージが1.25倍になるあめ状態の時ターン終わりに最大HPの1/8回復するがにほんばれ状態の時ターン終わりに最大HPの1/8減る。",
+      "source": "abilities"
+    },
+    "Early Bird": {
+      "name_ja": "はやおき",
+      "description_ja": "ねむり状態になっても2倍の早さで目覚める。",
+      "source": "abilities"
+    },
+    "Earth Eater": {
+      "name_ja": "どしょく",
+      "description_ja": "じめんタイプの技が効かず最大HPの1/4回復する。",
+      "source": "abilities"
+    },
+    "Eelevate": {
+      "name_ja": "うなぎのぼり",
+      "description_ja": "地面にいないことになりじめんタイプの技まきびしどくびしねばねばネット状態が効かない。攻撃で相手を倒すと自分の最も高い能力が1段階上がる。",
+      "source": "abilities"
+    },
+    "Effect Spore": {
+      "name_ja": "ほうし",
+      "description_ja": "接触技を受けると30%の確率で相手をどくまひねむり状態のいずれかにする。くさタイプのポケモンには効かない。",
+      "source": "abilities"
+    },
+    "Electric Surge": {
+      "name_ja": "エレキメイカー",
+      "description_ja": "登場した時から5ターンの間全体の場をエレキフィールド状態にする。",
+      "source": "abilities"
+    },
+    "Electromorphosis": {
+      "name_ja": "でんきにかえる",
+      "description_ja": "技のダメージを受けるとでんき威力アップ状態になる。",
+      "source": "abilities"
+    },
+    "Emergency Exit": {
+      "name_ja": "ききかいひ",
+      "description_ja": "HPが1/2以下になると手持ちに戻る。",
+      "source": "abilities"
+    },
+    "Fairy Aura": {
+      "name_ja": "フェアリーオーラ",
+      "description_ja": "全員のフェアリータイプの技の威力が1.33倍になる。",
+      "source": "abilities"
+    },
+    "Filter": {
+      "name_ja": "フィルター",
+      "description_ja": "効果バツグンの技で受けるダメージを3/4にする。",
+      "source": "abilities"
+    },
+    "Fire Mane": {
+      "name_ja": "ほのおのたてがみ",
+      "description_ja": "ほのおタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Flame Body": {
+      "name_ja": "ほのおのからだ",
+      "description_ja": "接触技を受けると30%の確率で相手をやけど状態にする。",
+      "source": "abilities"
+    },
+    "Flash Fire": {
+      "name_ja": "もらいび",
+      "description_ja": "ほのおタイプの技が効かず自分はほのお威力アップ状態になる。",
+      "source": "abilities"
+    },
+    "Flower Veil": {
+      "name_ja": "フラワーベール",
+      "description_ja": "味方のくさタイプのポケモンは能力が下がらず状態異常にもならない。",
+      "source": "abilities"
+    },
+    "Fluffy": {
+      "name_ja": "もふもふ",
+      "description_ja": "接触技で受けるダメージが半減する。ほのおタイプの技で受けるダメージは2倍になる。",
+      "source": "abilities"
+    },
+    "Forecast": {
+      "name_ja": "てんきや",
+      "description_ja": "天気の影響を受けてみずタイプほのおタイプこおりタイプのどれかに変わる。",
+      "source": "abilities"
+    },
+    "Forewarn": {
+      "name_ja": "よちむ",
+      "description_ja": "登場した時相手の技の中から威力の高い技を1つ読み取る。",
+      "source": "abilities"
+    },
+    "Friend Guard": {
+      "name_ja": "フレンドガード",
+      "description_ja": "味方が受けるダメージを3/4にする。",
+      "source": "abilities"
+    },
+    "Frisk": {
+      "name_ja": "おみとおし",
+      "description_ja": "登場した時相手が持っている道具を知ることができる。",
+      "source": "abilities"
+    },
+    "Fur Coat": {
+      "name_ja": "ファーコート",
+      "description_ja": "物理技で受けるダメージが半減する。",
+      "source": "abilities"
+    },
+    "Gale Wings": {
+      "name_ja": "はやてのつばさ",
+      "description_ja": "HPが満タンの時ひこうタイプの技の優先度が1段階上がる。",
+      "source": "abilities"
+    },
+    "Gluttony": {
+      "name_ja": "くいしんぼう",
+      "description_ja": "HPが1/4以下の時に食べるきのみをHPが1/2以下の時に食べてしまう。",
+      "source": "abilities"
+    },
+    "Good as Gold": {
+      "name_ja": "おうごんのからだ",
+      "description_ja": "相手からの変化技が効かない。",
+      "source": "abilities"
+    },
+    "Gooey": {
+      "name_ja": "ぬめぬめ",
+      "description_ja": "接触技を受けると相手の素早さを1段階下げる。",
+      "source": "abilities"
+    },
+    "Grass Pelt": {
+      "name_ja": "くさのけがわ",
+      "description_ja": "グラスフィールド状態の時防御が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Grassy Surge": {
+      "name_ja": "グラスメイカー",
+      "description_ja": "登場した時から5ターンの間全体の場をグラスフィールド状態にする。",
+      "source": "abilities"
+    },
+    "Guard Dog": {
+      "name_ja": "ばんけん",
+      "description_ja": "いかくが効かず攻撃が1段階上がる。相手の入れ替えさせる技や道具が効かない。",
+      "source": "abilities"
+    },
+    "Guts": {
+      "name_ja": "こんじょう",
+      "description_ja": "状態異常の時攻撃が1.5倍になる。やけど状態による物理技のダメージが半減される効果は無視する。",
+      "source": "abilities"
+    },
+    "Harvest": {
+      "name_ja": "しゅうかく",
+      "description_ja": "使ったきのみをターン終わりに50%の確率で作りだす。にほんばれ状態の時必ず作りだす。",
+      "source": "abilities"
+    },
+    "Healer": {
+      "name_ja": "いやしのこころ",
+      "description_ja": "ターン終わりに状態異常の味方を50%の確率で治す。",
+      "source": "abilities"
+    },
+    "Heatproof": {
+      "name_ja": "たいねつ",
+      "description_ja": "ほのおタイプの技で受けるダメージが半減する。やけど状態で受けるダメージも半減する。",
+      "source": "abilities"
+    },
+    "Heavy Metal": {
+      "name_ja": "ヘヴィメタル",
+      "description_ja": "自分の重さが2倍になる。",
+      "source": "abilities"
+    },
+    "Hospitality": {
+      "name_ja": "おもてなし",
+      "description_ja": "登場した時味方のHPをその味方の最大HPの1/4回復する。",
+      "source": "abilities"
+    },
+    "Huge Power": {
+      "name_ja": "ちからもち",
+      "description_ja": "物理技の威力が2倍になる。",
+      "source": "abilities"
+    },
+    "Hunger Switch": {
+      "name_ja": "はらぺこスイッチ",
+      "description_ja": "ターン終わりにまんぷくもようはらぺこもようと交互に姿を変える。",
+      "source": "abilities"
+    },
+    "Hustle": {
+      "name_ja": "はりきり",
+      "description_ja": "物理技を使用する時自分の攻撃が1.5倍になるが命中率が0.8倍になる。",
+      "source": "abilities"
+    },
+    "Hydration": {
+      "name_ja": "うるおいボディ",
+      "description_ja": "あめ状態の時ターン終わりに状態異常が治る。",
+      "source": "abilities"
+    },
+    "Hyper Cutter": {
+      "name_ja": "かいりきバサミ",
+      "description_ja": "相手の技や特性で攻撃を下げられない。",
+      "source": "abilities"
+    },
+    "Ice Body": {
+      "name_ja": "アイスボディ",
+      "description_ja": "ゆき状態の時ターン終わりに最大HPの1/16回復する。",
+      "source": "abilities"
+    },
+    "Illuminate": {
+      "name_ja": "はっこう",
+      "description_ja": "相手の回避率の変化を無視し命中率も下げられない。",
+      "source": "abilities"
+    },
+    "Illusion": {
+      "name_ja": "イリュージョン",
+      "description_ja": "手持ちの1番後ろのポケモンの姿で現れる。技のダメージを受けると元に戻る。",
+      "source": "abilities"
+    },
+    "Immunity": {
+      "name_ja": "めんえき",
+      "description_ja": "どくもうどく状態にならない。",
+      "source": "abilities"
+    },
+    "Imposter": {
+      "name_ja": "かわりもの",
+      "description_ja": "目の前のポケモンに変身する。HP以外のステータスも同じになる。",
+      "source": "abilities"
+    },
+    "Infiltrator": {
+      "name_ja": "すりぬけ",
+      "description_ja": "相手のひかりのかべリフレクターオーロラベールしんぴのまもりみがわりを無視して技を使うことができる。",
+      "source": "abilities"
+    },
+    "Innards Out": {
+      "name_ja": "とびだすなかみ",
+      "description_ja": "ひんしになる技のダメージを受けると相手から受けたそのダメージを返す。",
+      "source": "abilities"
+    },
+    "Inner Focus": {
+      "name_ja": "せいしんりょく",
+      "description_ja": "相手の攻撃にひるまずいかくも効かない。",
+      "source": "abilities"
+    },
+    "Insomnia": {
+      "name_ja": "ふみん",
+      "description_ja": "ねむりねむけ状態にならない。",
+      "source": "abilities"
+    },
+    "Intimidate": {
+      "name_ja": "いかく",
+      "description_ja": "登場した時相手の攻撃を1段階下げる。",
+      "source": "abilities"
+    },
+    "Iron Fist": {
+      "name_ja": "てつのこぶし",
+      "description_ja": "パンチの技の威力が1.2倍になる。",
+      "source": "abilities"
+    },
+    "Justified": {
+      "name_ja": "せいぎのこころ",
+      "description_ja": "あくタイプの技のダメージを受けると攻撃が1段階上がる。",
+      "source": "abilities"
+    },
+    "Keen Eye": {
+      "name_ja": "するどいめ",
+      "description_ja": "相手の回避率の変化を無視し命中率も下げられない。",
+      "source": "abilities"
+    },
+    "Klutz": {
+      "name_ja": "ぶきよう",
+      "description_ja": "このポケモンが持っている道具は効果を発揮しない。",
+      "source": "abilities"
+    },
+    "Leaf Guard": {
+      "name_ja": "リーフガード",
+      "description_ja": "にほんばれ状態の時状態異常にならない。",
+      "source": "abilities"
+    },
+    "Levitate": {
+      "name_ja": "ふゆう",
+      "description_ja": "地面にいないことになりじめんタイプの技まきびしどくびしねばねばネット状態が効かない。",
+      "source": "abilities"
+    },
+    "Libero": {
+      "name_ja": "リベロ",
+      "description_ja": "登場するたび1回だけ自分が出す技と同じタイプに変化する。",
+      "source": "abilities"
+    },
+    "Light Metal": {
+      "name_ja": "ライトメタル",
+      "description_ja": "自分の重さが1/2になる。",
+      "source": "abilities"
+    },
+    "Lightning Rod": {
+      "name_ja": "ひらいしん",
+      "description_ja": "でんきタイプの技を自分によせつける。その技は効かずに特攻が1段階上がる。",
+      "source": "abilities"
+    },
+    "Limber": {
+      "name_ja": "じゅうなん",
+      "description_ja": "まひ状態にならない。",
+      "source": "abilities"
+    },
+    "Liquid Ooze": {
+      "name_ja": "ヘドロえき",
+      "description_ja": "HPを吸い取る技を受けた時相手を回復させずその分のダメージを与える。",
+      "source": "abilities"
+    },
+    "Liquid Voice": {
+      "name_ja": "うるおいボイス",
+      "description_ja": "音の技がみずタイプになる。",
+      "source": "abilities"
+    },
+    "Long Reach": {
+      "name_ja": "えんかく",
+      "description_ja": "使う技が接触技ではなくなる。",
+      "source": "abilities"
+    },
+    "Magic Bounce": {
+      "name_ja": "マジックミラー",
+      "description_ja": "相手の変化技を受けずに相手に跳ね返す。",
+      "source": "abilities"
+    },
+    "Magic Guard": {
+      "name_ja": "マジックガード",
+      "description_ja": "攻撃以外ではダメージが効かない。",
+      "source": "abilities"
+    },
+    "Magician": {
+      "name_ja": "マジシャン",
+      "description_ja": "自分が道具を持っていない時技でダメージを与えた相手の道具を奪う。",
+      "source": "abilities"
+    },
+    "Magma Armor": {
+      "name_ja": "マグマのよろい",
+      "description_ja": "こおり状態にならない。",
+      "source": "abilities"
+    },
+    "Marvel Scale": {
+      "name_ja": "ふしぎなうろこ",
+      "description_ja": "状態異常の時防御が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Mega Launcher": {
+      "name_ja": "メガランチャー",
+      "description_ja": "波動の技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Mega Sol": {
+      "name_ja": "メガソーラー",
+      "description_ja": "天気がにほんばれ状態でなくてもにほんばれ状態として技を使うことができる。",
+      "source": "abilities"
+    },
+    "Merciless": {
+      "name_ja": "ひとでなし",
+      "description_ja": "どくもうどく状態の相手を攻撃すると必ず急所に当たる。",
+      "source": "abilities"
+    },
+    "Mimicry": {
+      "name_ja": "ぎたい",
+      "description_ja": "フィールドによってタイプが変わる。",
+      "source": "abilities"
+    },
+    "Minus": {
+      "name_ja": "マイナス",
+      "description_ja": "プラスかマイナスの特性を持つ味方が場にいると自分の特攻が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Mirror Armor": {
+      "name_ja": "ミラーアーマー",
+      "description_ja": "自分が受ける能力を下げる効果を受けずに相手に跳ね返す。",
+      "source": "abilities"
+    },
+    "Mold Breaker": {
+      "name_ja": "かたやぶり",
+      "description_ja": "相手の特性に関係なく技を出すことができる。例外となる特性もある。",
+      "source": "abilities"
+    },
+    "Moody": {
+      "name_ja": "ムラっけ",
+      "description_ja": "ターン終わりに能力のどれかが2段階上がり別のどれかが1段階下がる。",
+      "source": "abilities"
+    },
+    "Motor Drive": {
+      "name_ja": "でんきエンジン",
+      "description_ja": "でんきタイプの技が効かず素早さが1段階上がる。",
+      "source": "abilities"
+    },
+    "Moxie": {
+      "name_ja": "じしんかじょう",
+      "description_ja": "攻撃で相手を倒すと攻撃が1段階上がる。",
+      "source": "abilities"
+    },
+    "Multiscale": {
+      "name_ja": "マルチスケイル",
+      "description_ja": "HPが満タンの時に受けるダメージが半減する。",
+      "source": "abilities"
+    },
+    "Mummy": {
+      "name_ja": "ミイラ",
+      "description_ja": "接触技を受けると相手の特性をミイラにする。",
+      "source": "abilities"
+    },
+    "Natural Cure": {
+      "name_ja": "しぜんかいふく",
+      "description_ja": "手持ちに戻ると状態異常が治る。",
+      "source": "abilities"
+    },
+    "No Guard": {
+      "name_ja": "ノーガード",
+      "description_ja": "お互いの技の命中率が100%になる。",
+      "source": "abilities"
+    },
+    "Oblivious": {
+      "name_ja": "どんかん",
+      "description_ja": "メロメロちょうはつ状態にならずいかくも効かない。",
+      "source": "abilities"
+    },
+    "Opportunist": {
+      "name_ja": "びんじょう",
+      "description_ja": "相手の能力が上がった時自分も同じように能力が上がる。",
+      "source": "abilities"
+    },
+    "Overcoat": {
+      "name_ja": "ぼうじん",
+      "description_ja": "すなあらし状態で受けるダメージが効かない。粉の技特性も効かない。",
+      "source": "abilities"
+    },
+    "Overgrow": {
+      "name_ja": "しんりょく",
+      "description_ja": "HPが最大HPの1/3以下になるとくさタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Own Tempo": {
+      "name_ja": "マイペース",
+      "description_ja": "こんらん状態にならずいかくも効かない。",
+      "source": "abilities"
+    },
+    "Parental Bond": {
+      "name_ja": "おやこあい",
+      "description_ja": "親と子で2回攻撃できる。子の攻撃の威力は親の0.25倍である。",
+      "source": "abilities"
+    },
+    "Pickpocket": {
+      "name_ja": "わるいてぐせ",
+      "description_ja": "自分が道具を持っていない時接触技を受けると相手の道具を盗んでしまう。",
+      "source": "abilities"
+    },
+    "Pickup": {
+      "name_ja": "ものひろい",
+      "description_ja": "自分が道具を持っていない時自分以外のポケモンが消費した道具をターン終わりに拾ってくる。",
+      "source": "abilities"
+    },
+    "Piercing Drill": {
+      "name_ja": "かんつうドリル",
+      "description_ja": "接触技を使う時相手の守りの効果を無視して本来の1/4のダメージを与える。相手の守りの効果以外は発動される。",
+      "source": "abilities"
+    },
+    "Pixilate": {
+      "name_ja": "フェアリースキン",
+      "description_ja": "ノーマルタイプの技がフェアリータイプになり威力が1.2倍になる。",
+      "source": "abilities"
+    },
+    "Plus": {
+      "name_ja": "プラス",
+      "description_ja": "プラスかマイナスの特性を持つ味方が場にいると自分の特攻が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Poison Heal": {
+      "name_ja": "ポイズンヒール",
+      "description_ja": "どくもうどく状態になるとターン終わりにHPが減らずに最大HPの1/8回復する。",
+      "source": "abilities"
+    },
+    "Poison Point": {
+      "name_ja": "どくのトゲ",
+      "description_ja": "接触技を受けると30%の確率で相手をどく状態にする。",
+      "source": "abilities"
+    },
+    "Poison Touch": {
+      "name_ja": "どくしゅ",
+      "description_ja": "相手に接触技を当てると30%の確率でどく状態にする。",
+      "source": "abilities"
+    },
+    "Prankster": {
+      "name_ja": "いたずらごころ",
+      "description_ja": "変化技の優先度が1段階上がる。代わりにあくタイプのポケモンには変化技が効かなくなる。",
+      "source": "abilities"
+    },
+    "Pressure": {
+      "name_ja": "プレッシャー",
+      "description_ja": "自分に対し相手の使う技のPPを1多く減らす。",
+      "source": "abilities"
+    },
+    "Protean": {
+      "name_ja": "へんげんじざい",
+      "description_ja": "登場するたび1回だけ自分が出す技と同じタイプに変化する。",
+      "source": "abilities"
+    },
+    "Psychic Surge": {
+      "name_ja": "サイコメイカー",
+      "description_ja": "登場した時から5ターンの間全体の場をサイコフィールド状態にする。",
+      "source": "abilities"
+    },
+    "Punk Rock": {
+      "name_ja": "パンクロック",
+      "description_ja": "音の技の威力が1.3倍になり音の技で受けるダメージが半減する。",
+      "source": "abilities"
+    },
+    "Pure Power": {
+      "name_ja": "ヨガパワー",
+      "description_ja": "物理技の威力が2倍になる。",
+      "source": "abilities"
+    },
+    "Purifying Salt": {
+      "name_ja": "きよめのしお",
+      "description_ja": "状態異常にならない。ゴーストタイプの技で受けるダメージが半減する。",
+      "source": "abilities"
+    },
+    "Queenly Majesty": {
+      "name_ja": "じょおうのいげん",
+      "description_ja": "自分と味方に対し相手は先制技を使えない。",
+      "source": "abilities"
+    },
+    "Quick Draw": {
+      "name_ja": "クイックドロウ",
+      "description_ja": "30%の確率で同じ優先度の技の中で最初に行動する。",
+      "source": "abilities"
+    },
+    "Quick Feet": {
+      "name_ja": "はやあし",
+      "description_ja": "状態異常になると素早さが1.5倍になる。まひ状態の素早さが遅くなる効果も無視する。",
+      "source": "abilities"
+    },
+    "Rain Dish": {
+      "name_ja": "あめうけざら",
+      "description_ja": "あめ状態の時ターン終わりに最大HPの1/16回復する。",
+      "source": "abilities"
+    },
+    "Rattled": {
+      "name_ja": "びびり",
+      "description_ja": "あくゴーストむしタイプの技のダメージやいかくを受けた時素早さが1段階上がる。",
+      "source": "abilities"
+    },
+    "Receiver": {
+      "name_ja": "レシーバー",
+      "description_ja": "場にいる味方が倒されるとその味方と同じ特性になる。",
+      "source": "abilities"
+    },
+    "Reckless": {
+      "name_ja": "すてみ",
+      "description_ja": "自分もダメージを受けるか外れた時にダメージを受ける技の威力が1.2倍になる。",
+      "source": "abilities"
+    },
+    "Refrigerate": {
+      "name_ja": "フリーズスキン",
+      "description_ja": "ノーマルタイプの技がこおりタイプになり威力が1.2倍になる。",
+      "source": "abilities"
+    },
+    "Regenerator": {
+      "name_ja": "さいせいりょく",
+      "description_ja": "手持ちに戻ると最大HPの1/3回復する。",
+      "source": "abilities"
+    },
+    "Ripen": {
+      "name_ja": "じゅくせい",
+      "description_ja": "食べるきのみの効果が2倍になる。",
+      "source": "abilities"
+    },
+    "Rivalry": {
+      "name_ja": "とうそうしん",
+      "description_ja": "相手と性別が同じ時技の威力が1.25倍に違うと0.75倍になる。性別が不明の場合は通常の威力になる。",
+      "source": "abilities"
+    },
+    "Rock Head": {
+      "name_ja": "いしあたま",
+      "description_ja": "自分もダメージを受ける技を出してもHPが減らない。",
+      "source": "abilities"
+    },
+    "Rough Skin": {
+      "name_ja": "さめはだ",
+      "description_ja": "接触技を受けると相手の最大HPの1/8のダメージを与える。",
+      "source": "abilities"
+    },
+    "Run Away": {
+      "name_ja": "にげあし",
+      "description_ja": "交代を邪魔する効果を無視して手持ちの他のポケモンと交代することができる。",
+      "source": "abilities"
+    },
+    "Sand Force": {
+      "name_ja": "すなのちから",
+      "description_ja": "すなあらし状態の時いわじめんはがねタイプの技の威力が1.3倍になる。",
+      "source": "abilities"
+    },
+    "Sand Rush": {
+      "name_ja": "すなかき",
+      "description_ja": "すなあらし状態の時素早さが2倍になる。",
+      "source": "abilities"
+    },
+    "Sand Spit": {
+      "name_ja": "すなはき",
+      "description_ja": "技のダメージを受けた時から5ターンの間すなあらし状態にする。",
+      "source": "abilities"
+    },
+    "Sand Stream": {
+      "name_ja": "すなおこし",
+      "description_ja": "登場した時から5ターンの間すなあらし状態にする。",
+      "source": "abilities"
+    },
+    "Sand Veil": {
+      "name_ja": "すながくれ",
+      "description_ja": "すなあらし状態の時回避率が1.25倍になる。すなあらし状態で受けるダメージが効かない。",
+      "source": "abilities"
+    },
+    "Sap Sipper": {
+      "name_ja": "そうしょく",
+      "description_ja": "くさタイプの技が効かず攻撃が1段階上がる。",
+      "source": "abilities"
+    },
+    "Scrappy": {
+      "name_ja": "きもったま",
+      "description_ja": "ノーマルタイプかくとうタイプの技をゴーストタイプに当てることができる。いかくも効かない。",
+      "source": "abilities"
+    },
+    "Screen Cleaner": {
+      "name_ja": "バリアフリー",
+      "description_ja": "登場した時にひかりのかべリフレクターオーロラベール状態を解除する。",
+      "source": "abilities"
+    },
+    "Seed Sower": {
+      "name_ja": "こぼれダネ",
+      "description_ja": "技のダメージを受けた時から5ターンの間全体の場をグラスフィールド状態にする。",
+      "source": "abilities"
+    },
+    "Shadow Tag": {
+      "name_ja": "かげふみ",
+      "description_ja": "相手は交代することができなくなる。ゴーストタイプのポケモンには効かない。",
+      "source": "abilities"
+    },
+    "Sharpness": {
+      "name_ja": "きれあじ",
+      "description_ja": "切る技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Shed Skin": {
+      "name_ja": "だっぴ",
+      "description_ja": "ターン終わりに30%の確率で状態異常が治る。",
+      "source": "abilities"
+    },
+    "Sheer Force": {
+      "name_ja": "ちからずく",
+      "description_ja": "攻撃の追加効果はなくなるが1.3倍の威力で技を出すことができる。",
+      "source": "abilities"
+    },
+    "Shell Armor": {
+      "name_ja": "シェルアーマー",
+      "description_ja": "相手の攻撃が急所に当たらない。",
+      "source": "abilities"
+    },
+    "Shield Dust": {
+      "name_ja": "りんぷん",
+      "description_ja": "攻撃の追加効果が効かない。",
+      "source": "abilities"
+    },
+    "Skill Link": {
+      "name_ja": "スキルリンク",
+      "description_ja": "連続技を使うと最高回数まで出せる。",
+      "source": "abilities"
+    },
+    "Slow Start": {
+      "name_ja": "スロースタート",
+      "description_ja": "登場した時から5ターンの間攻撃素早さが1/2になる。",
+      "source": "abilities"
+    },
+    "Slush Rush": {
+      "name_ja": "ゆきかき",
+      "description_ja": "ゆき状態の時素早さが2倍になる。",
+      "source": "abilities"
+    },
+    "Sniper": {
+      "name_ja": "スナイパー",
+      "description_ja": "急所に当てた時の威力が1.5倍ではなく2.25倍になる。",
+      "source": "abilities"
+    },
+    "Snow Cloak": {
+      "name_ja": "ゆきがくれ",
+      "description_ja": "ゆき状態の時回避率が1.25倍になる。",
+      "source": "abilities"
+    },
+    "Snow Warning": {
+      "name_ja": "ゆきふらし",
+      "description_ja": "登場した時から5ターンの間ゆき状態にする。",
+      "source": "abilities"
+    },
+    "Solar Power": {
+      "name_ja": "サンパワー",
+      "description_ja": "にほんばれ状態だと特攻が1.5倍になるがターン終わりに最大HPの1/8減る。",
+      "source": "abilities"
+    },
+    "Solid Rock": {
+      "name_ja": "ハードロック",
+      "description_ja": "効果バツグンの技で受けるダメージを3/4にする。",
+      "source": "abilities"
+    },
+    "Soundproof": {
+      "name_ja": "ぼうおん",
+      "description_ja": "音の技が効かない。",
+      "source": "abilities"
+    },
+    "Special Order": {
+      "name_ja": "とくじょう",
+      "description_ja": "登場した時特攻が1段階上がる。",
+      "source": "abilities"
+    },
+    "Speed Boost": {
+      "name_ja": "かそく",
+      "description_ja": "ターン終わりに素早さが1段階上がる。交代で出てきたターンはすばやさが上がらない。",
+      "source": "abilities"
+    },
+    "Spicy Spray": {
+      "name_ja": "とびだすハバネロ",
+      "description_ja": "技のダメージを受けると相手をやけど状態にする。",
+      "source": "abilities"
+    },
+    "Stakeout": {
+      "name_ja": "はりこみ",
+      "description_ja": "交代で出てきた相手に攻撃する時技の威力が2倍になる。",
+      "source": "abilities"
+    },
+    "Stall": {
+      "name_ja": "あとだし",
+      "description_ja": "同じ優先度の技の中で最後に行動する。",
+      "source": "abilities"
+    },
+    "Stalwart": {
+      "name_ja": "すじがねいり",
+      "description_ja": "技を引き受ける特性や技の影響を無視する。相手のみがわりを無視して技を使うことができる。",
+      "source": "abilities"
+    },
+    "Stamina": {
+      "name_ja": "じきゅうりょく",
+      "description_ja": "技のダメージを受けると防御が1段階上がる。",
+      "source": "abilities"
+    },
+    "Stance Change": {
+      "name_ja": "バトルスイッチ",
+      "description_ja": "攻撃を出すとブレードフォルムに技のキングシールドを出すとシールドフォルムに変化する。",
+      "source": "abilities"
+    },
+    "Static": {
+      "name_ja": "せいでんき",
+      "description_ja": "接触技を受けると30%の確率で相手をまひ状態にする。",
+      "source": "abilities"
+    },
+    "Steadfast": {
+      "name_ja": "ふくつのこころ",
+      "description_ja": "ひるむと素早さが1段階上がる。",
+      "source": "abilities"
+    },
+    "Steely Spirit": {
+      "name_ja": "はがねのせいしん",
+      "description_ja": "自分と味方のはがねタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Stench": {
+      "name_ja": "あくしゅう",
+      "description_ja": "技でダメージを与えた時10%の確率で相手をひるませる。",
+      "source": "abilities"
+    },
+    "Sticky Hold": {
+      "name_ja": "ねんちゃく",
+      "description_ja": "持っている道具を相手に奪われず失わない。",
+      "source": "abilities"
+    },
+    "Storm Drain": {
+      "name_ja": "よびみず",
+      "description_ja": "みずタイプの技を自分によせつける。その技は効かずに特攻が1段階上がる。",
+      "source": "abilities"
+    },
+    "Strong Jaw": {
+      "name_ja": "がんじょうあご",
+      "description_ja": "噛む技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Sturdy": {
+      "name_ja": "がんじょう",
+      "description_ja": "HP満タンの時一撃でひんしになる技のダメージを受けるとHPを1残して耐える。一撃必殺技も効かない。",
+      "source": "abilities"
+    },
+    "Suction Cups": {
+      "name_ja": "きゅうばん",
+      "description_ja": "相手の入れ替えさせる技や道具が効かない。",
+      "source": "abilities"
+    },
+    "Super Luck": {
+      "name_ja": "きょううん",
+      "description_ja": "きゅうしょアップ+1になる。",
+      "source": "abilities"
+    },
+    "Supersweet Syrup": {
+      "name_ja": "かんろなミツ",
+      "description_ja": "登場した時相手の回避率を1段階下げる。1回の戦闘で1度しか発動しない。",
+      "source": "abilities"
+    },
+    "Supreme Overlord": {
+      "name_ja": "そうだいしょう",
+      "description_ja": "登場した時その戦闘で倒された手持ちのポケモン1匹につき技の威力が10%上がる。最大で50%まで上がる。",
+      "source": "abilities"
+    },
+    "Surge Surfer": {
+      "name_ja": "サーフテール",
+      "description_ja": "エレキフィールド状態の時に素早さが2倍になる。",
+      "source": "abilities"
+    },
+    "Swarm": {
+      "name_ja": "むしのしらせ",
+      "description_ja": "HPが最大HPの1/3以下になるとむしタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Sweet Veil": {
+      "name_ja": "スイートベール",
+      "description_ja": "自分と味方はねむりねむけ状態にならない。",
+      "source": "abilities"
+    },
+    "Swift Swim": {
+      "name_ja": "すいすい",
+      "description_ja": "あめ状態の時素早さが2倍になる。",
+      "source": "abilities"
+    },
+    "Symbiosis": {
+      "name_ja": "きょうせい",
+      "description_ja": "味方が道具を消費すると自分の持っている道具を味方に渡す。",
+      "source": "abilities"
+    },
+    "Synchronize": {
+      "name_ja": "シンクロ",
+      "description_ja": "相手の技や特性によってどくもうどくまひやけど状態になると相手も同じ状態にする。",
+      "source": "abilities"
+    },
+    "Tangled Feet": {
+      "name_ja": "ちどりあし",
+      "description_ja": "こんらん状態の時回避率が2倍になる。",
+      "source": "abilities"
+    },
+    "Technician": {
+      "name_ja": "テクニシャン",
+      "description_ja": "威力が60以下の技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Telepathy": {
+      "name_ja": "テレパシー",
+      "description_ja": "味方からの攻撃を回避する。",
+      "source": "abilities"
+    },
+    "Thermal Exchange": {
+      "name_ja": "ねつこうかん",
+      "description_ja": "ほのおタイプの技のダメージを受けると攻撃が1段階上がる。やけど状態にならない。",
+      "source": "abilities"
+    },
+    "Thick Fat": {
+      "name_ja": "あついしぼう",
+      "description_ja": "ほのおタイプこおりタイプの技で受けるダメージが半減する。",
+      "source": "abilities"
+    },
+    "Torrent": {
+      "name_ja": "げきりゅう",
+      "description_ja": "HPが最大HPの1/3以下になるとみずタイプの技の威力が1.5倍になる。",
+      "source": "abilities"
+    },
+    "Tough Claws": {
+      "name_ja": "かたいツメ",
+      "description_ja": "接触技の威力が1.3倍になる。",
+      "source": "abilities"
+    },
+    "Toxic Boost": {
+      "name_ja": "どくぼうそう",
+      "description_ja": "どくもうどく状態の時物理技の威力が2倍になる。",
+      "source": "abilities"
+    },
+    "Toxic Debris": {
+      "name_ja": "どくげしょう",
+      "description_ja": "物理技のダメージを受けると相手の場をどくびし状態にする。",
+      "source": "abilities"
+    },
+    "Trace": {
+      "name_ja": "トレース",
+      "description_ja": "登場した時相手の特性と同じ特性になる。",
+      "source": "abilities"
+    },
+    "Transistor": {
+      "name_ja": "トランジスタ",
+      "description_ja": "でんきタイプの技の威力が1.3倍になる。",
+      "source": "abilities"
+    },
+    "Unaware": {
+      "name_ja": "てんねん",
+      "description_ja": "相手の能力の変化を無視して攻撃できる。相手の能力の変化を無視して攻撃を受ける。素早さは無視できない。",
+      "source": "abilities"
+    },
+    "Unburden": {
+      "name_ja": "かるわざ",
+      "description_ja": "持っていた道具がなくなると素早さが2倍になる。手持ちに戻ると2倍になった素早さは元に戻る。",
+      "source": "abilities"
+    },
+    "Unnerve": {
+      "name_ja": "きんちょうかん",
+      "description_ja": "相手のきのみを食べられなくさせる。",
+      "source": "abilities"
+    },
+    "Unseen Fist": {
+      "name_ja": "ふかしのこぶし",
+      "description_ja": "接触技を使う時相手の守りの効果を無視して本来の1/4のダメージを与える。相手の守りの効果以外は発動される。",
+      "source": "abilities"
+    },
+    "Vital Spirit": {
+      "name_ja": "やるき",
+      "description_ja": "ねむりねむけ状態にならない。",
+      "source": "abilities"
+    },
+    "Volt Absorb": {
+      "name_ja": "ちくでん",
+      "description_ja": "でんきタイプの技が効かず最大HPの1/4回復する。",
+      "source": "abilities"
+    },
+    "Wandering Spirit": {
+      "name_ja": "さまようたましい",
+      "description_ja": "接触技を受けると相手と特性を入れ替える。",
+      "source": "abilities"
+    },
+    "Water Absorb": {
+      "name_ja": "ちょすい",
+      "description_ja": "みずタイプの技が効かず最大HPの1/4回復する。",
+      "source": "abilities"
+    },
+    "Water Bubble": {
+      "name_ja": "すいほう",
+      "description_ja": "ほのおタイプの技で受けるダメージが半減する。みずタイプの技の威力が2倍になる。やけど状態にならない。",
+      "source": "abilities"
+    },
+    "Water Compaction": {
+      "name_ja": "みずがため",
+      "description_ja": "みずタイプの技のダメージを受けると防御が2段階上がる。",
+      "source": "abilities"
+    },
+    "Water Veil": {
+      "name_ja": "みずのベール",
+      "description_ja": "やけど状態にならない。",
+      "source": "abilities"
+    },
+    "Weak Armor": {
+      "name_ja": "くだけるよろい",
+      "description_ja": "物理技のダメージを受けると防御が1段階下がり素早さが2段階上がる。",
+      "source": "abilities"
+    },
+    "White Smoke": {
+      "name_ja": "しろいけむり",
+      "description_ja": "相手の技や特性で能力を下げられない。",
+      "source": "abilities"
+    },
+    "Zero to Hero": {
+      "name_ja": "マイティチェンジ",
+      "description_ja": "手持ちに戻るとマイティフォルムに変化する。",
+      "source": "abilities"
+    }
+  },
+  "items": {
+    "focussash": {
+      "name_ja": "きあいのタスキ",
+      "description_ja": "HP満タンの時一撃でひんしになる技のダメージを受けるとHPを1残して耐える。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "focusband": {
+      "name_ja": "きあいのハチマキ",
+      "description_ja": "ひんしになる技のダメージを受けると10%の確率でHPを1残して耐える。",
+      "source": "items"
+    },
+    "lifeorb": {
+      "name_ja": "いのちのたま",
+      "description_ja": "技の威力が1.3倍になるが攻撃が成功するたび最大HPの1/10減る。",
+      "source": "items"
+    },
+    "choicescarf": {
+      "name_ja": "こだわりスカーフ",
+      "description_ja": "素早さが1.5倍になるが1度技を出すと交代するまでその技しか出せなくなる。",
+      "source": "items"
+    },
+    "leftovers": {
+      "name_ja": "たべのこし",
+      "description_ja": "ターン終わりに最大HPの1/16回復する。",
+      "source": "items"
+    },
+    "sitrusberry": {
+      "name_ja": "オボンのみ",
+      "description_ja": "残りHPが最大HPの1/2以下になった時最大HPの1/4回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "rockyhelmet": {
+      "name_ja": "ゴツゴツメット",
+      "description_ja": "接触技を受けると相手の最大HPの1/6のダメージを与える。",
+      "source": "items"
+    },
+    "shellbell": {
+      "name_ja": "かいがらのすず",
+      "description_ja": "技でダメージを与えた時そのダメージの1/8自分のHPを回復する。",
+      "source": "items"
+    },
+    "bigroot": {
+      "name_ja": "おおきなねっこ",
+      "description_ja": "HPを吸い取る技で回復する量が1.3倍になる。ねをはるちからをすいとる等も1.3倍になる。",
+      "source": "items"
+    },
+    "muscleband": {
+      "name_ja": "ちからのハチマキ",
+      "description_ja": "物理技の威力が1.1倍になる。",
+      "source": "items"
+    },
+    "wiseglasses": {
+      "name_ja": "ものしりメガネ",
+      "description_ja": "特殊技の威力が1.1倍になる。",
+      "source": "items"
+    },
+    "expertbelt": {
+      "name_ja": "たつじんのおび",
+      "description_ja": "使った技が効果バツグンの時威力が1.2倍になる。",
+      "source": "items"
+    },
+    "metronome": {
+      "name_ja": "メトロノーム",
+      "description_ja": "同じ技を連続で使った場合威力が上がる。2回目で1.2倍3回目で1.4倍と上がり最大で2倍まで上がる。やめると元に戻る。",
+      "source": "items"
+    },
+    "scopelens": {
+      "name_ja": "ピントレンズ",
+      "description_ja": "きゅうしょアップ+1になる。",
+      "source": "items"
+    },
+    "widelens": {
+      "name_ja": "こうかくレンズ",
+      "description_ja": "技の命中率が1.1倍になる。",
+      "source": "items"
+    },
+    "zoomlens": {
+      "name_ja": "フォーカスレンズ",
+      "description_ja": "相手よりも行動順が遅い時技の命中率が1.2倍になる。",
+      "source": "items"
+    },
+    "quickclaw": {
+      "name_ja": "せんせいのツメ",
+      "description_ja": "20%の確率で同じ優先度の技の中で最初に行動する。",
+      "source": "items"
+    },
+    "kingsrock": {
+      "name_ja": "おうじゃのしるし",
+      "description_ja": "技でダメージを与えた時10%の確率で相手をひるませる。",
+      "source": "items"
+    },
+    "brightpowder": {
+      "name_ja": "ひかりのこな",
+      "description_ja": "自分に対し相手の使う技の命中率が0.9倍になる。",
+      "source": "items"
+    },
+    "whiteherb": {
+      "name_ja": "しろいハーブ",
+      "description_ja": "能力が下がった時元に戻す。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "mentalherb": {
+      "name_ja": "メンタルハーブ",
+      "description_ja": "メロメロちょうはつ連続不可わざふうじかいふくふうじアンコール状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "lightclay": {
+      "name_ja": "ひかりのねんど",
+      "description_ja": "ひかりのかべリフレクターオーロラベールを使った時継続時間が3ターン長くなる。(合計8ターン)",
+      "source": "items"
+    },
+    "shedshell": {
+      "name_ja": "きれいなぬけがら",
+      "description_ja": "交代を邪魔する効果を無視して手持ちの他のポケモンと交代することができる。",
+      "source": "items"
+    },
+    "ironball": {
+      "name_ja": "くろいてっきゅう",
+      "description_ja": "素早さが1/2になる。地面にいないポケモンは地面にいることになりじめんタイプの技まきびしどくびしねばねばネット状態が効くようになる。",
+      "source": "items"
+    },
+    "airballoon": {
+      "name_ja": "ふうせん",
+      "description_ja": "地面にいないことになりじめんタイプの技まきびしどくびしねばねばネット状態が効かない。技のダメージを受けるとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "redcard": {
+      "name_ja": "レッドカード",
+      "description_ja": "技でダメージを与えてきた相手を交代させる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "ejectbutton": {
+      "name_ja": "だっしゅつボタン",
+      "description_ja": "技でダメージを受けた時手持ちに戻る。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "bindingband": {
+      "name_ja": "しめつけバンド",
+      "description_ja": "バインド状態で与えるダメージが相手の最大HPの1/8ではなく1/6になる。",
+      "source": "items"
+    },
+    "electricseed": {
+      "name_ja": "エレキシード",
+      "description_ja": "エレキフィールド状態の時に防御が1段階上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "psychicseed": {
+      "name_ja": "サイコシード",
+      "description_ja": "サイコフィールド状態の時に特防が1段階上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "mistyseed": {
+      "name_ja": "ミストシード",
+      "description_ja": "ミストフィールド状態の時に特防が1段階上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "grassyseed": {
+      "name_ja": "グラスシード",
+      "description_ja": "グラスフィールド状態の時に防御が1段階上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "heatrock": {
+      "name_ja": "あついいわ",
+      "description_ja": "技や特性でにほんばれ状態にした時継続時間が3ターン長くなる。(合計8ターン)",
+      "source": "items"
+    },
+    "damprock": {
+      "name_ja": "しめったいわ",
+      "description_ja": "技や特性であめ状態にした時継続時間が3ターン長くなる。(合計8ターン)",
+      "source": "items"
+    },
+    "smoothrock": {
+      "name_ja": "さらさらいわ",
+      "description_ja": "技や特性ですなあらし状態にした時継続時間が3ターン長くなる。(合計8ターン)",
+      "source": "items"
+    },
+    "icyrock": {
+      "name_ja": "つめたいいわ",
+      "description_ja": "技や特性でゆき状態にした時継続時間が3ターン長くなる。(合計8ターン)",
+      "source": "items"
+    },
+    "terrainextender": {
+      "name_ja": "グランドコート",
+      "description_ja": "技や特性でフィールドを張った時継続時間が3ターン長くなる。(合計8ターン)",
+      "source": "items"
+    },
+    "lightball": {
+      "name_ja": "でんきだま",
+      "description_ja": "ピカチュウの攻撃特攻が2倍になる。",
+      "source": "items"
+    },
+    "leek": {
+      "name_ja": "ながねぎ",
+      "description_ja": "カモネギネギガナイトがきゅうしょアップ+2になる。",
+      "source": "items"
+    },
+    "silkscarf": {
+      "name_ja": "シルクのスカーフ",
+      "description_ja": "ノーマルタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "charcoal": {
+      "name_ja": "もくたん",
+      "description_ja": "ほのおタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "mysticwater": {
+      "name_ja": "しんぴのしずく",
+      "description_ja": "みずタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "magnet": {
+      "name_ja": "じしゃく",
+      "description_ja": "でんきタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "miracleseed": {
+      "name_ja": "きせきのタネ",
+      "description_ja": "くさタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "nevermeltice": {
+      "name_ja": "とけないこおり",
+      "description_ja": "こおりタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "blackbelt": {
+      "name_ja": "くろおび",
+      "description_ja": "かくとうタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "poisonbarb": {
+      "name_ja": "どくバリ",
+      "description_ja": "どくタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "softsand": {
+      "name_ja": "やわらかいすな",
+      "description_ja": "じめんタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "sharpbeak": {
+      "name_ja": "するどいくちばし",
+      "description_ja": "ひこうタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "twistedspoon": {
+      "name_ja": "まがったスプーン",
+      "description_ja": "エスパータイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "silverpowder": {
+      "name_ja": "ぎんのこな",
+      "description_ja": "むしタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "hardstone": {
+      "name_ja": "かたいいし",
+      "description_ja": "いわタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "spelltag": {
+      "name_ja": "のろいのおふだ",
+      "description_ja": "ゴーストタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "dragonfang": {
+      "name_ja": "りゅうのキバ",
+      "description_ja": "ドラゴンタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "blackglasses": {
+      "name_ja": "くろいメガネ",
+      "description_ja": "あくタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "metalcoat": {
+      "name_ja": "メタルコート",
+      "description_ja": "はがねタイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "fairyfeather": {
+      "name_ja": "ようせいのハネ",
+      "description_ja": "フェアリータイプの技の威力が1.2倍になる。",
+      "source": "items"
+    },
+    "normalgem": {
+      "name_ja": "ノーマルジュエル",
+      "description_ja": "ノーマルタイプの技の威力が1.3倍になる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "lumberry": {
+      "name_ja": "ラムのみ",
+      "description_ja": "全ての状態異常こんらん状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "cheriberry": {
+      "name_ja": "クラボのみ",
+      "description_ja": "まひ状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "chestoberry": {
+      "name_ja": "カゴのみ",
+      "description_ja": "ねむり状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "pechaberry": {
+      "name_ja": "モモンのみ",
+      "description_ja": "どくもうどく状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "rawstberry": {
+      "name_ja": "チーゴのみ",
+      "description_ja": "やけど状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "aspearberry": {
+      "name_ja": "ナナシのみ",
+      "description_ja": "こおり状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "persimberry": {
+      "name_ja": "キーのみ",
+      "description_ja": "こんらん状態を回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "leppaberry": {
+      "name_ja": "ヒメリのみ",
+      "description_ja": "PPが0になった技のPPを10回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "oranberry": {
+      "name_ja": "オレンのみ",
+      "description_ja": "残りHPが最大HPの1/2以下になった時10回復する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "occaberry": {
+      "name_ja": "オッカのみ",
+      "description_ja": "効果バツグンのほのおタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "passhoberry": {
+      "name_ja": "イトケのみ",
+      "description_ja": "効果バツグンのみずタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "wacanberry": {
+      "name_ja": "ソクノのみ",
+      "description_ja": "効果バツグンのでんきタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "rindoberry": {
+      "name_ja": "リンドのみ",
+      "description_ja": "効果バツグンのくさタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "yacheberry": {
+      "name_ja": "ヤチェのみ",
+      "description_ja": "効果バツグンのこおりタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "chopleberry": {
+      "name_ja": "ヨプのみ",
+      "description_ja": "効果バツグンのかくとうタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "kebiaberry": {
+      "name_ja": "ビアーのみ",
+      "description_ja": "効果バツグンのどくタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "shucaberry": {
+      "name_ja": "シュカのみ",
+      "description_ja": "効果バツグンのじめんタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "cobaberry": {
+      "name_ja": "バコウのみ",
+      "description_ja": "効果バツグンのひこうタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "payapaberry": {
+      "name_ja": "ウタンのみ",
+      "description_ja": "効果バツグンのエスパータイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "tangaberry": {
+      "name_ja": "タンガのみ",
+      "description_ja": "効果バツグンのむしタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "chartiberry": {
+      "name_ja": "ヨロギのみ",
+      "description_ja": "効果バツグンのいわタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "kasibberry": {
+      "name_ja": "カシブのみ",
+      "description_ja": "効果バツグンのゴーストタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "habanberry": {
+      "name_ja": "ハバンのみ",
+      "description_ja": "効果バツグンのドラゴンタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "colburberry": {
+      "name_ja": "ナモのみ",
+      "description_ja": "効果バツグンのあくタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "babiriberry": {
+      "name_ja": "リリバのみ",
+      "description_ja": "効果バツグンのはがねタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "roseliberry": {
+      "name_ja": "ロゼルのみ",
+      "description_ja": "効果バツグンのフェアリータイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "chilanberry": {
+      "name_ja": "ホズのみ",
+      "description_ja": "ノーマルタイプの技を受けた時ダメージが半減する。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "venusaurite": {
+      "name_ja": "フシギバナイト",
+      "description_ja": "フシギバナがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "charizarditex": {
+      "name_ja": "リザードナイトX",
+      "description_ja": "リザードンがメガシンカすることができる持ち物。(メガリザードンX)",
+      "source": "items"
+    },
+    "charizarditey": {
+      "name_ja": "リザードナイトY",
+      "description_ja": "リザードンがメガシンカすることができる持ち物。(メガリザードンY)",
+      "source": "items"
+    },
+    "blastoisinite": {
+      "name_ja": "カメックスナイト",
+      "description_ja": "カメックスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "beedrillite": {
+      "name_ja": "スピアナイト",
+      "description_ja": "スピアーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "pidgeotite": {
+      "name_ja": "ピジョットナイト",
+      "description_ja": "ピジョットがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "raichunitex": {
+      "name_ja": "ライチュウナイトX",
+      "description_ja": "ライチュウがメガシンカすることができる持ち物。アローラのすがたには効果がない。(メガライチュウX)",
+      "source": "items"
+    },
+    "raichunitey": {
+      "name_ja": "ライチュウナイトY",
+      "description_ja": "ライチュウがメガシンカすることができる持ち物。アローラのすがたには効果がない。(メガライチュウY)",
+      "source": "items"
+    },
+    "clefablite": {
+      "name_ja": "ピクシナイト",
+      "description_ja": "ピクシーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "alakazite": {
+      "name_ja": "フーディナイト",
+      "description_ja": "フーディンがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "victreebelite": {
+      "name_ja": "ウツボットナイト",
+      "description_ja": "ウツボットがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "slowbronite": {
+      "name_ja": "ヤドランナイト",
+      "description_ja": "ヤドランがメガシンカすることができる持ち物。ガラルのすがたには効果がない。",
+      "source": "items"
+    },
+    "gengarite": {
+      "name_ja": "ゲンガナイト",
+      "description_ja": "ゲンガーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "kangaskhanite": {
+      "name_ja": "ガルーラナイト",
+      "description_ja": "ガルーラがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "starminite": {
+      "name_ja": "スターミナイト",
+      "description_ja": "スターミーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "pinsirite": {
+      "name_ja": "カイロスナイト",
+      "description_ja": "カイロスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "gyaradosite": {
+      "name_ja": "ギャラドスナイト",
+      "description_ja": "ギャラドスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "aerodactylite": {
+      "name_ja": "プテラナイト",
+      "description_ja": "プテラがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "dragoninite": {
+      "name_ja": "カイリュナイト",
+      "description_ja": "カイリューがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "meganiumite": {
+      "name_ja": "メガニウムナイト",
+      "description_ja": "メガニウムがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "feraligite": {
+      "name_ja": "オーダイルナイト",
+      "description_ja": "オーダイルがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "ampharosite": {
+      "name_ja": "デンリュウナイト",
+      "description_ja": "デンリュウがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "steelixite": {
+      "name_ja": "ハガネールナイト",
+      "description_ja": "ハガネールがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "scizorite": {
+      "name_ja": "ハッサムナイト",
+      "description_ja": "ハッサムがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "heracronite": {
+      "name_ja": "ヘラクロスナイト",
+      "description_ja": "ヘラクロスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "skarmorite": {
+      "name_ja": "エアームドナイト",
+      "description_ja": "エアームドがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "houndoominite": {
+      "name_ja": "ヘルガナイト",
+      "description_ja": "ヘルガーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "tyranitarite": {
+      "name_ja": "バンギラスナイト",
+      "description_ja": "バンギラスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "sceptilite": {
+      "name_ja": "ジュカインナイト",
+      "description_ja": "ジュカインがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "blazikenite": {
+      "name_ja": "バシャーモナイト",
+      "description_ja": "バシャーモがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "swampertite": {
+      "name_ja": "ラグラージナイト",
+      "description_ja": "ラグラージがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "gardevoirite": {
+      "name_ja": "サーナイトナイト",
+      "description_ja": "サーナイトがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "sablenite": {
+      "name_ja": "ヤミラミナイト",
+      "description_ja": "ヤミラミがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "mawilite": {
+      "name_ja": "クチートナイト",
+      "description_ja": "クチートがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "aggronite": {
+      "name_ja": "ボスゴドラナイト",
+      "description_ja": "ボスゴドラがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "medichamite": {
+      "name_ja": "チャーレムナイト",
+      "description_ja": "チャーレムがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "manectite": {
+      "name_ja": "ライボルトナイト",
+      "description_ja": "ライボルトがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "sharpedonite": {
+      "name_ja": "サメハダナイト",
+      "description_ja": "サメハダーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "cameruptite": {
+      "name_ja": "バクーダナイト",
+      "description_ja": "バクーダがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "altarianite": {
+      "name_ja": "チルタリスナイト",
+      "description_ja": "チルタリスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "banettite": {
+      "name_ja": "ジュペッタナイト",
+      "description_ja": "ジュペッタがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "absolite": {
+      "name_ja": "アブソルナイト",
+      "description_ja": "アブソルがメガシンカすることができる持ち物。(メガアブソル)",
+      "source": "items"
+    },
+    "absolitez": {
+      "name_ja": "アブソルナイトZ",
+      "description_ja": "アブソルがメガシンカすることができる持ち物。(メガアブソルZ)",
+      "source": "items"
+    },
+    "glalitite": {
+      "name_ja": "オニゴーリナイト",
+      "description_ja": "オニゴーリがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "salamencite": {
+      "name_ja": "ボーマンダナイト",
+      "description_ja": "ボーマンダがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "metagrossite": {
+      "name_ja": "メタグロスナイト",
+      "description_ja": "メタグロスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "staraptite": {
+      "name_ja": "ムクホークナイト",
+      "description_ja": "ムクホークがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "lopunnite": {
+      "name_ja": "ミミロップナイト",
+      "description_ja": "ミミロップがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "garchompite": {
+      "name_ja": "ガブリアスナイト",
+      "description_ja": "ガブリアスがメガシンカすることができる持ち物。(メガガブリアス)",
+      "source": "items"
+    },
+    "garchompitez": {
+      "name_ja": "ガブリアスナイトZ",
+      "description_ja": "ガブリアスがメガシンカすることができる持ち物。(メガガブリアスZ)",
+      "source": "items"
+    },
+    "lucarionite": {
+      "name_ja": "ルカリオナイト",
+      "description_ja": "ルカリオがメガシンカすることができる持ち物。(メガルカリオ)",
+      "source": "items"
+    },
+    "lucarionitez": {
+      "name_ja": "ルカリオナイトZ",
+      "description_ja": "ルカリオがメガシンカすることができる持ち物。(メガルカリオZ)",
+      "source": "items"
+    },
+    "abomasite": {
+      "name_ja": "ユキノオナイト",
+      "description_ja": "ユキノオーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "galladite": {
+      "name_ja": "エルレイドナイト",
+      "description_ja": "エルレイドがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "froslassite": {
+      "name_ja": "ユキメノコナイト",
+      "description_ja": "ユキメノコがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "emboarite": {
+      "name_ja": "エンブオナイト",
+      "description_ja": "エンブオーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "excadrite": {
+      "name_ja": "ドリュウズナイト",
+      "description_ja": "ドリュウズがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "audinite": {
+      "name_ja": "タブンネナイト",
+      "description_ja": "タブンネがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "scolipite": {
+      "name_ja": "ペンドラナイト",
+      "description_ja": "ペンドラーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "scraftinite": {
+      "name_ja": "ズルズキナイト",
+      "description_ja": "ズルズキンがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "eelektrossite": {
+      "name_ja": "シビルドナイト",
+      "description_ja": "シビルドンがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "chandelurite": {
+      "name_ja": "シャンデラナイト",
+      "description_ja": "シャンデラがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "golurkite": {
+      "name_ja": "ゴルーグナイト",
+      "description_ja": "ゴルーグがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "chesnaughtite": {
+      "name_ja": "ブリガロナイト",
+      "description_ja": "ブリガロンがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "delphoxite": {
+      "name_ja": "マフォクシナイト",
+      "description_ja": "マフォクシーがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "greninjite": {
+      "name_ja": "ゲッコウガナイト",
+      "description_ja": "ゲッコウガがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "pyroarite": {
+      "name_ja": "カエンジシナイト",
+      "description_ja": "カエンジシがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "floettite": {
+      "name_ja": "フラエッテナイト",
+      "description_ja": "フラエッテえいえんのはながメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "meowsticite": {
+      "name_ja": "ニャオニクスナイト",
+      "description_ja": "ニャオニクスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "malamarite": {
+      "name_ja": "カラマネナイト",
+      "description_ja": "カラマネロがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "barbaracite": {
+      "name_ja": "ガメノデスナイト",
+      "description_ja": "ガメノデスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "dragalgite": {
+      "name_ja": "ドラミドナイト",
+      "description_ja": "ドラミドロがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "hawluchanite": {
+      "name_ja": "ルチャブルナイト",
+      "description_ja": "ルチャブルがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "crabominite": {
+      "name_ja": "ケケンカニナイト",
+      "description_ja": "ケケンカニがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "golisopite": {
+      "name_ja": "グソクムシャナイト",
+      "description_ja": "グソクムシャがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "falinksite": {
+      "name_ja": "タイレーツナイト",
+      "description_ja": "タイレーツがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "scovillainite": {
+      "name_ja": "スコヴィラナイト",
+      "description_ja": "スコヴィランがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "glimmoranite": {
+      "name_ja": "キラフロルナイト",
+      "description_ja": "キラフロルがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "baxcalibrite": {
+      "name_ja": "セグレイブナイト",
+      "description_ja": "セグレイブがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "choiceband": {
+      "name_ja": "こだわりハチマキ",
+      "description_ja": "攻撃が1.5倍になるが1度技を出すと交代するまでその技しか出せなくなる。",
+      "source": "items"
+    },
+    "choicespecs": {
+      "name_ja": "こだわりメガネ",
+      "description_ja": "特攻が1.5倍になるが1度技を出すと交代するまでその技しか出せなくなる。",
+      "source": "items"
+    },
+    "assaultvest": {
+      "name_ja": "とつげきチョッキ",
+      "description_ja": "特防が1.5倍になるが変化技が出せなくなる。",
+      "source": "items"
+    },
+    "weaknesspolicy": {
+      "name_ja": "じゃくてんほけん",
+      "description_ja": "効果バツグンの技を受けた時攻撃特攻が2段階上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "toxicorb": {
+      "name_ja": "どくどくだま",
+      "description_ja": "ターン終わりにもうどく状態になる。",
+      "source": "items"
+    },
+    "flameorb": {
+      "name_ja": "かえんだま",
+      "description_ja": "ターン終わりにやけど状態になる。",
+      "source": "items"
+    },
+    "adrenalineorb": {
+      "name_ja": "ビビリだま",
+      "description_ja": "いかくを受けた時素早さが1段階上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "mirrorherb": {
+      "name_ja": "ものまねハーブ",
+      "description_ja": "相手の能力が上がった時自分も同じように能力が上がる。1度使うとその対戦中は無くなる。",
+      "source": "items"
+    },
+    "latiasite": {
+      "name_ja": "ラティアスナイト",
+      "description_ja": "ラティアスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "latiosite": {
+      "name_ja": "ラティオスナイト",
+      "description_ja": "ラティオスがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "heatranite": {
+      "name_ja": "ヒードラナイト",
+      "description_ja": "ヒードランがメガシンカすることができる持ち物。",
+      "source": "items"
+    },
+    "tatsugirinite": {
+      "name_ja": "シャリタツナイト",
+      "description_ja": "シャリタツがメガシンカすることができる持ち物。",
+      "source": "items"
+    }
+  }
+}

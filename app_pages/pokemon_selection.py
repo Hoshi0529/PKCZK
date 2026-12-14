@@ -8,6 +8,7 @@ from ui.chat_session import (
     open_conversation,
     require_conversation_store,
 )
+from ui.tooltips import mount_tooltips, pokemon_tip
 from ui.layout import configure_page
 from ui.pokemon_catalog import POKEMON, pokemon_image_url, pokemon_selection_conflicts
 from ui.sidebar import render_sidebar
@@ -64,7 +65,7 @@ def _render_slot(slot: str, saved: str, other: str) -> str:
             )
             badges = type_badges(profile["type"])
             preview = (
-                f'<h2>{escape(selected)}</h2>'
+                f'<h2>{pokemon_tip(selected, profile)}</h2>'
                 f'<div class="selection-types">{badges}</div>'
                 f'<div class="selection-art">{artwork}</div>'
             )
@@ -135,6 +136,7 @@ def _render_selection_workspace(store: ConversationStore) -> None:
 def render() -> None:
     configure_page("推しポケラボ | ポケモン選択", "pokemon.css")
     store = require_conversation_store()
+    mount_tooltips()
     render_sidebar(store)
     _render_selection_workspace(store)
 
