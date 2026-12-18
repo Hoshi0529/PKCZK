@@ -79,15 +79,16 @@
 [class*="_stat_points_minus_"] [data-testid="stButton"] > button,
 [class*="_stat_points_plus_"] [data-testid="stButton"] > button {
     width: 48px !important;
-    height: 28px;
-    min-height: 28px;
+    height: 48px;
+    min-height: 48px;
     margin: 0 auto;
     padding: 0;
-    border: 1px solid #e2ece5 !important;
-    border-radius: 7px;
-    background: #eaf3ed !important;
-    color: #789584 !important;
-    font-size: 17px;
+    border: none !important;
+    border-radius: 0;
+    background: transparent !important;
+    color: #154f3c !important;
+    font-size: 48px;
+    font-weight: 750;
     line-height: 1;
 }
 
