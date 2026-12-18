@@ -1,3 +1,6 @@
+import base64
+from pathlib import Path
+
 import streamlit as st
 
 from back.auth import (
@@ -7,19 +10,24 @@ from back.auth import (
     get_account_session,
     validate_account_input,
 )
-from back.pokemon import fetch_pokemon_artwork
 from ui.layout import configure_page
 
 
-FALLBACK_ARTWORK = {
-    "pikachu": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
-    "garchomp": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png",
+LOGIN_ARTWORK_FILES = {
+    "pikachu": "pikachu.png",
+    "chandelure": "chandelure.png",
 }
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def get_pokemon_artwork() -> tuple[dict[str, str], list[str]]:
-    return fetch_pokemon_artwork()
+def get_pokemon_artwork() -> dict[str, str]:
+    asset_dir = Path(__file__).resolve().parents[1] / "ui" / "assets" / "pokemon" / "login"
+    return {
+        pokemon: "data:image/png;base64," + base64.b64encode(
+            (asset_dir / filename).read_bytes()
+        ).decode("ascii")
+        for pokemon, filename in LOGIN_ARTWORK_FILES.items()
+    }
 
 
 def _open_after_authentication() -> None:
@@ -43,21 +51,10 @@ def render() -> None:
     left, right = st.columns([0.88, 1.12], gap=None)
 
     with left:
-        try:
-            with st.spinner("ポケモンの画像を読み込んでいます..."):
-                api_artwork, errors = get_pokemon_artwork()
-        except RuntimeError as error:
-            api_artwork = {}
-            errors = [str(error)]
-
-        pokemon_artwork = FALLBACK_ARTWORK | api_artwork
-        if errors:
-            st.warning(
-                f"PokeAPIで取得できない画像には予備画像を使用します。{' / '.join(errors)}"
-            )
+        pokemon_artwork = get_pokemon_artwork()
         artwork_html = "".join(
             f'<img src="{pokemon_artwork[name]}" alt="{label}">'
-            for name, label in (("pikachu", "ピカチュウ"), ("garchomp", "ガブリアス"))
+            for name, label in (("pikachu", "ピカチュウ"), ("chandelure", "シャンデラ"))
             if name in pokemon_artwork
         )
 
