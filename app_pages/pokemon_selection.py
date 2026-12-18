@@ -80,7 +80,7 @@ def _render_slot(slot: str, saved: str, other: str) -> str:
 def _render_selection_workspace(store: ConversationStore) -> None:
     st.markdown(
         '<h1 class="page-title">相談する相棒を選ぼう。</h1>'
-        '<p class="page-description">名前を入力して検索できます。まず1匹、必要なら2匹目も選べます。</p>',
+        '<p class="page-description">名前を入力して検索できます。1匹から最大6匹まで選択可能です。</p>',
         unsafe_allow_html=True,
     )
     first = _saved_selection("first")

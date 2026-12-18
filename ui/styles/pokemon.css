@@ -78,12 +78,15 @@
 
 [class*="_stat_points_minus_"] [data-testid="stButton"] > button,
 [class*="_stat_points_plus_"] [data-testid="stButton"] > button {
-    min-height: 32px;
+    width: 48px !important;
+    height: 28px;
+    min-height: 28px;
+    margin: 0 auto;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 1px solid #e2ece5 !important;
     border-radius: 7px;
-    background: #f7f9f7;
-    color: var(--green);
+    background: #eaf3ed !important;
+    color: #789584 !important;
     font-size: 17px;
     line-height: 1;
 }
@@ -503,7 +506,14 @@
     padding: 7px 0;
     color: #8b9790;
     font-size: 16px;
+    text-align: center;
     white-space: nowrap;
+}
+
+/* Thicken the visible Streamlit slider track. */
+.stSlider .react-aria-SliderTrack > div:first-child,
+.stSlider [class*="efbyxod5"] {
+    height: 8px !important;
 }
 
 .base-stat b {
