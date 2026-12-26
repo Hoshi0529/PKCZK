@@ -27,6 +27,8 @@ from langsmith import traceable
 from typing_extensions import NotRequired, TypedDict
 
 from back.battle_rag import BATTLE_RULES_TOOL, BattleSearchError, render_answer, search_request
+from back.build_analysis import generate, as_text
+from back.context_manager import compress, reanalysis
 from back.conversations import ConversationError, ConversationStore
 from back.entity_references import (
     ENTITY_PROMPT, EntityTextStream, entity_id, entity_name, localize_entities,
@@ -108,6 +110,8 @@ class ChatState(TypedDict):
     move_ranking: NotRequired[tuple[str, int, bool]]
     opening_data: NotRequired[dict]
     opening_candidates: NotRequired[str]
+    analysis: NotRequired[dict]
+    reanalyze: NotRequired[bool]
 
 
 class ReplyPokemon(TypedDict):
@@ -120,6 +124,7 @@ class ReplyPokemon(TypedDict):
     ability_id: NotRequired[str]
     item: NotRequired[str]
     item_id: NotRequired[str]
+    stat_points: NotRequired[dict[str, int]]
     actual_stats: NotRequired[dict[str, int]]
 
 
@@ -149,7 +154,7 @@ def _with_usage(outputs: dict, usage: CompletionUsage | None) -> dict:
 
 
 @contextmanager
-def _groq_client(*, max_retries: int = 0) -> Iterator[Groq]:
+def _groq_client(*, max_retries: int = 0, timeout: float = 30.0) -> Iterator[Groq]:
     settings = dotenv_values(ENV_PATH, encoding="utf-8-sig", interpolate=False)
     api_key = (
         os.getenv("GROQ_API_KEY")
@@ -162,7 +167,7 @@ def _groq_client(*, max_retries: int = 0) -> Iterator[Groq]:
         raise ChatError("既存の back/.env に GROQ_KEY または GROQ_API_KEY を設定してください。")
 
     try:
-        with Groq(api_key=api_key, timeout=30.0, max_retries=max_retries) as client:
+        with Groq(api_key=api_key, timeout=timeout, max_retries=max_retries) as client:
             yield client
     except AuthenticationError:
         raise ChatError("Groq の API キーを確認してください。") from None
@@ -191,7 +196,7 @@ def _request_completion(
     usage = None
     finish_reason = None
     options = {"reasoning_effort": reasoning_effort} if reasoning_effort else {}
-    with _groq_client(max_retries=max_retries) as client:
+    with _groq_client(max_retries=max_retries, timeout=90 if max_completion_tokens > 4096 else 30) as client:
         with client.chat.completions.create(
             model=MODEL, messages=messages, max_completion_tokens=max_completion_tokens,temperature=0.3,
             stream=True, **options,
@@ -237,7 +242,7 @@ def _request_tool_decision(
         tools.append(PCBD_TOOL)
     routing_messages: list[ChatCompletionMessageParam] = [
         {"role": "system", "content": prompt},
-        *messages,
+        *[{"role": m["role"], "content": m["content"][-480:]} for m in messages[-3:] if m["role"] != "system"],
     ]
     with _groq_client() as client:
         response = client.chat.completions.create(
@@ -440,7 +445,17 @@ def _prepare_opening(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
     if not pokemon or not has_build(pokemon[0]):
         name = pokemon[0]["name"] if pokemon else "相談したいポケモン"
         return {"answer": f"{name}の型が未設定です。技・特性・持ち物・Lv.50の実数値を設定して相談できます。どんな型で使いたいですか？"}
+    get_stream_writer()({"progress": "ポケモンの情報を取得しています…"})
     return {"opening_data": collect_opening_data(pokemon)}
+
+
+def _generate_analysis(state: ChatState) -> dict:
+    question = state["messages"][-1]["content"] if state.get("reanalyze") else ""
+    analysis = generate(state["opening_data"], question, _request_completion,
+                        lambda text: get_stream_writer()({"progress": text}))
+    if analysis is None:
+        raise ChatError("分析内容を確認できませんでした。もう一度お試しください。")
+    return {"analysis": analysis, "answer": as_text(analysis)}
 
 
 def _propose_opening_candidates(state: ChatState) -> dict:
@@ -478,7 +493,7 @@ def _verify_opening_candidates(state: ChatState) -> dict:
 
 def _load_history(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
     history = runtime.context["store"].messages(state["conversation_id"])
-    system_prompt = SYSTEM_PROMPT + "\n" + pokemon_roster_prompt()
+    system_prompt = SYSTEM_PROMPT
     question = next((
         message.get("content", "") for message in history
         if str(message["id"]) == state["question_id"] and message.get("role") == "user"
@@ -511,22 +526,28 @@ def _load_history(state: ChatState, runtime: Runtime[ReplyContext]) -> dict:
             chat_messages.append({"role": "user", "content": OPENING_PROMPT})
             return {"messages": chat_messages}
         if history[0]["role"] == "assistant":
-            return {"answer": history[0]["content"]}
+            return {"answer": history[0]["content"], "analysis": history[0].get("analysis_data")}
         raise ConversationError("会話が更新されました。履歴を開き直してください。")
     for index, message in enumerate(history):
         role = message.get("role")
-        content = message.get("content")
-        if role == "user":
-            chat_messages.append({"role": "user", "content": content})
-        elif role == "assistant":
-            chat_messages.append({"role": "assistant", "content": content})
         if str(message["id"]) != question_id or role != "user":
             continue
         if index == len(history) - 1:
-            return {"messages": chat_messages}
+            store = runtime.context["store"]
+            saved = store.get(state["conversation_id"]) if index >= 7 and hasattr(store, "save_summary") else {}
+            saved = saved or {}
+            position = saved.get("summary_position")
+            bounded = compress(history, saved.get("context_summary"), position if position is not None else -1)
+            if index >= 7:
+                chat_messages.append({"role": "user", "content": "過去の要約（最新の希望と現在の設定を優先）"
+                                      + json.dumps(bounded["summary"], ensure_ascii=False)})
+                end = history[-8].get("position")
+                if "summary_position" in saved and end is not None and (position is None or end > position):
+                    store.save_summary(state["conversation_id"], bounded["summary"], end)
+            return {"messages": chat_messages + bounded["recent"], "reanalyze": reanalysis(question)}
         following = history[index + 1]
         if following["role"] == "assistant":
-            return {"messages": chat_messages, "answer": following["content"]}
+            return {"messages": chat_messages, "answer": following["content"], "analysis": following.get("analysis_data")}
         raise ConversationError("会話が更新されました。履歴を開き直してください。")
     raise ConversationError("回答する質問が見つかりません。")
 
@@ -536,6 +557,9 @@ def _save_answer(state: ChatState, runtime: Runtime[ReplyContext]) -> dict[str, 
     conversation_id = state["conversation_id"]
     answer = localize_entities(state["answer"] or "")
     question_id = state["question_id"]
+    if analysis := state.get("analysis"):
+        answer = store.save_analysis(conversation_id, question_id, answer, analysis)
+        return {"answer": answer, "analysis": analysis if answer == state["answer"] else None}
     if question_id is None:
         answer = store.save_opening(conversation_id, answer)
     else:
@@ -546,13 +570,21 @@ def _save_answer(state: ChatState, runtime: Runtime[ReplyContext]) -> dict[str, 
 def _route_history(state: ChatState) -> str:
     if state["answer"] is not None:
         return END
-    if state["question_id"] is None:
+    if state["question_id"] is None or state.get("reanalyze"):
         return "prepare_opening"
     return "decide_tools"
 
 
+def _route_opening(state: ChatState, runtime: Runtime[ReplyContext]):
+    if state["answer"] is not None:
+        return "save_answer"
+    return "generate_analysis" if hasattr(runtime.context["store"], "save_analysis") else "propose_opening_candidates"
+
+
 workflow = StateGraph(ChatState, context_schema=ReplyContext)
 workflow.add_node("load_history", _load_history)
+workflow.add_node("generate_analysis", _generate_analysis)
+workflow.add_edge("generate_analysis", "save_answer")
 workflow.add_node("decide_tools", _decide_tools)
 workflow.add_node("retrieve_battle_data", _retrieve_battle_data)
 workflow.add_node("generate_answer", _generate_answer)
@@ -564,8 +596,7 @@ workflow.add_edge(START, "load_history")
 workflow.add_conditional_edges("load_history", _route_history, [END, "prepare_opening", "decide_tools"])
 workflow.add_conditional_edges(
     "prepare_opening",
-    lambda state: "save_answer" if state["answer"] is not None else "propose_opening_candidates",
-    ["save_answer", "propose_opening_candidates"],
+    _route_opening, ["save_answer", "generate_analysis", "propose_opening_candidates"],
 )
 workflow.add_edge("propose_opening_candidates", "verify_opening_candidates")
 workflow.add_edge("verify_opening_candidates", "generate_answer")
@@ -594,6 +625,8 @@ def stream_reply(
     question_id: str | None,
     *,
     pokemon: list[ReplyPokemon] | None = None,
+    on_analysis: Callable | None = None,
+    on_progress: Callable | None = None,
 ) -> Generator[str, None, str]:
     """Stream and save the reply. A missing question ID requests an opening."""
     streamed = False
@@ -607,6 +640,15 @@ def stream_reply(
         )
         with closing(events):
             for mode, data in events:
+                if mode == "custom" and isinstance(data, dict):
+                    if on_progress:
+                        on_progress(data["progress"])
+                    continue
+                if mode == "updates" and on_analysis:
+                    result = data.get("save_answer") or data.get("load_history") or {}
+                    if result.get("analysis"):
+                        on_analysis(result["analysis"])
+                        streamed = True
                 if mode == "custom":
                     streamed = True
                     yield data

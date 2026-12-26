@@ -11,6 +11,7 @@ from httpx import HTTPError
 from postgrest.exceptions import APIError
 import psycopg
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 from supabase import Client
 
 from back.auth import ENV_PATH
@@ -150,7 +151,37 @@ class ConversationStore:
                 )
             return question
 
-    def save_opening(self, conversation_id: str, answer: str) -> str:
+    def save_analysis(self, conversation_id, question_id, answer, analysis):
+        if question_id is None:
+            return self.save_opening(conversation_id, answer, analysis)
+        return self.save_answer(conversation_id, question_id, answer, analysis)
+
+    @staticmethod
+    def _insert_reply(conn, conversation_id, answer, position, analysis):
+        if analysis and conn.execute(
+            "select 1 from information_schema.columns where table_schema='public' "
+            "and table_name='messages' and column_name='analysis_data'"
+        ).fetchone():
+            conn.execute(
+                "insert into public.messages (conversation_id, role, content, position, analysis_data) "
+                "values (%s, 'assistant', %s, %s, %s)",
+                (conversation_id, answer, position, Jsonb(analysis)),
+            )
+        else:
+            conn.execute(
+                "insert into public.messages (conversation_id, role, content, position) "
+                "values (%s, 'assistant', %s, %s)", (conversation_id, answer, position),
+            )
+
+    def save_summary(self, conversation_id, summary, position):
+        with self._locked_conversation(conversation_id) as conn:
+            conn.execute(
+                "update public.conversations set context_summary=%s, summary_position=%s "
+                "where id=%s and (summary_position is null or summary_position < %s)",
+                (Jsonb(summary), position, conversation_id, position),
+            )
+
+    def save_opening(self, conversation_id: str, answer: str, analysis: dict | None = None) -> str:
         with self._locked_conversation(conversation_id) as conn:
             first = conn.execute(
                 "select role, content from public.messages where conversation_id = %s "
@@ -161,14 +192,10 @@ class ConversationStore:
                 if first["role"] == "assistant":
                     return first["content"]
                 raise ConversationError("会話が更新されました。履歴を開き直してください。")
-            conn.execute(
-                "insert into public.messages (conversation_id, role, content, position) "
-                "values (%s, 'assistant', %s, 0)",
-                (conversation_id, answer),
-            )
+            self._insert_reply(conn, conversation_id, answer, 0, analysis)
             return answer
 
-    def save_answer(self, conversation_id: str, question_id: str, answer: str) -> str:
+    def save_answer(self, conversation_id: str, question_id: str, answer: str, analysis: dict | None = None) -> str:
         with self._locked_conversation(conversation_id) as conn:
             question = conn.execute(
                 "select position from public.messages where conversation_id = %s and id = %s and role = 'user'",
@@ -186,8 +213,5 @@ class ConversationStore:
                 if next_message["role"] == "assistant":
                     return next_message["content"]
                 raise ConversationError("会話が更新されました。履歴を開き直してください。")
-            conn.execute(
-                "insert into public.messages (conversation_id, role, content, position) values (%s, 'assistant', %s, %s)",
-                (conversation_id, answer, position),
-            )
+            self._insert_reply(conn, conversation_id, answer, position, analysis)
             return answer

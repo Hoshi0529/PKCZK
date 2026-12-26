@@ -7,3 +7,4 @@ langgraph==1.2.20
 langsmith==0.14.17
 psycopg[binary]==3.3.8
 sentence-transformers==5.2.2
+pydantic==2.14.2

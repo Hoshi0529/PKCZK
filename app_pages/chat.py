@@ -9,11 +9,12 @@ from back.conversations import ConversationError, ConversationStore, conversatio
 from back.groq_chat import ChatError, ReplyPokemon, stream_reply
 from back.move_stats import move_showdown_id
 from back.pokemon_metadata import fetch_species_metadata
+from ui.analysis_cards import analysis_html
 from ui.battle_data import SHOWDOWN_IDS
 from ui.chat_card_panel import mount_chat_card_panel
 from ui.chat_session import require_conversation_store
 from ui.item_icons import item_icon_data_url
-from ui.tooltips import answer_html, entity_tip, mount_tooltips, pokemon_tip
+from ui.tooltips import entity_tip, mount_tooltips, pokemon_tip
 from ui.layout import configure_page
 from ui.pokemon_catalog import (
     ABILITY_SHOWDOWN_IDS,
@@ -224,6 +225,8 @@ def _reply_pokemon(names: list[str], builds: PokemonBuildMap) -> list[ReplyPokem
             info["item"] = item
             if item_id := ITEM_SHOWDOWN_IDS.get(item):
                 info["item_id"] = item_id
+        if "stat_points" in build:
+            info["stat_points"] = dict(build["stat_points"])
         if stats := build.get("actual_stats"):
             info["actual_stats"] = dict(stats)
         pokemon.append(info)
@@ -237,18 +240,24 @@ def _render_reply(
     pokemon: list[ReplyPokemon],
 ) -> None:
     saved_answer = None
+    analyses = []
 
     def chunks():
         nonlocal saved_answer
-        saved_answer = yield from stream_reply(store, conversation_id, question_id, pokemon=pokemon)
+        saved_answer = yield from stream_reply(
+            store, conversation_id, question_id, pokemon=pokemon,
+            on_analysis=analyses.append, on_progress=status.caption,
+        )
 
     reply = st.empty()
     try:
         with reply.container(), st.chat_message("assistant"):
+            status = st.empty()
             text = st.empty()
             with text.container(), st.spinner("回答を考えています…"), closing(chunks()) as stream:
                 displayed = st.write_stream(stream)
-            text.html(answer_html(saved_answer or displayed))
+            status.empty()
+            text.html(analysis_html(analyses[0] if analyses else None, saved_answer or displayed))
     except (ChatError, ConversationError):
         reply.empty()
         raise
@@ -355,7 +364,7 @@ def render() -> None:
             for message in messages:
                 with st.chat_message(message["role"]):
                     if message["role"] == "assistant":
-                        st.html(answer_html(message["content"]))
+                        st.html(analysis_html(message.get("analysis_data"), message["content"]))
                     else:
                         st.write(message["content"])
         else:
