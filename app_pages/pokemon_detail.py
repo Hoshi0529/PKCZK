@@ -358,6 +358,34 @@ def _clamp_stat_point_slider(
     st.session_state[key] = min(current, max_value)
 
 
+def _restore_detail_selection_from_url() -> None:
+    """Restore the selected roster and active Pokémon after a browser reload."""
+    first = st.query_params.get("first_pokemon", "")
+    second = st.query_params.get("second_pokemon", "")
+    selection = [first if first in POKEMON else "", second if second in POKEMON else ""]
+    if any(selection):
+        st.session_state["new_advice_pokemon_list"] = selection
+        for slot, name in zip(("first", "second"), selection):
+            if name:
+                st.session_state[f"new_advice_{slot}_pokemon"] = name
+                st.session_state[f"{slot}_pokemon_select"] = name
+
+    pokemon_name = st.query_params.get("detail_pokemon", "")
+    if pokemon_name not in POKEMON:
+        pokemon_name = first if first in POKEMON else second
+    if pokemon_name in POKEMON:
+        profile = POKEMON[pokemon_name]
+        st.session_state.pokemon_detail_target = pokemon_name
+        st.session_state.pokemon_detail_profile = {
+            **profile,
+            "image": pokemon_image_url(pokemon_name, profile["image"]),
+        }
+        slot = st.query_params.get("detail_slot", "")
+        if slot not in {"first", "second"}:
+            slot = "second" if pokemon_name == second and second else "first"
+        st.session_state.pokemon_detail_slot = slot
+
+
 @st.fragment
 def _render_stat_points_editor(
     pokemon_name: str,
@@ -482,6 +510,7 @@ def render() -> None:
         "推しポケラボ | 個体の詳細設定",
         "pokemon.css",
     )
+    _restore_detail_selection_from_url()
     store = require_conversation_store()
     mount_tooltips()
     render_sidebar(store)

@@ -20,6 +20,9 @@ SELECTION_INDEX = {"first": 0, "second": 1}
 
 
 def _saved_selection(slot: str) -> str:
+    query_name = st.query_params.get(f"{slot}_pokemon")
+    if query_name in POKEMON:
+        return query_name
     saved_list = st.session_state.get(SELECTION_LIST_KEY)
     name = None
     index = SELECTION_INDEX[slot]
@@ -43,6 +46,18 @@ def _store_selection(slot: str, name: str) -> None:
     saved_list[index] = name
     st.session_state[SELECTION_LIST_KEY] = saved_list
     st.session_state[f"new_advice_{slot}_pokemon"] = name
+    if name in POKEMON:
+        st.query_params[f"{slot}_pokemon"] = name
+    elif f"{slot}_pokemon" in st.query_params:
+        del st.query_params[f"{slot}_pokemon"]
+
+
+def _store_selection_query_params(first: str, second: str) -> None:
+    for slot, name in (("first", first), ("second", second)):
+        if name in POKEMON:
+            st.query_params[f"{slot}_pokemon"] = name
+        elif f"{slot}_pokemon" in st.query_params:
+            del st.query_params[f"{slot}_pokemon"]
 
 
 def _render_slot(slot: str, saved: str, other: str) -> str:
@@ -97,6 +112,7 @@ def _render_selection_workspace(store: ConversationStore) -> None:
             first = _render_slot("first", first, second)
         with right:
             second = _render_slot("second", second, first)
+        _store_selection_query_params(first, second)
         first_profile = POKEMON.get(first)
         with st.container(key="selection_actions"):
             configure_col, chat_col = st.columns(2, gap="small")
@@ -114,7 +130,17 @@ def _render_selection_workspace(store: ConversationStore) -> None:
                         "image": image_url,
                     }
                     st.session_state.pokemon_detail_slot = "first"
-                    st.switch_page("app_pages/pokemon_detail.py")
+                    detail_params = {
+                        "first_pokemon": first,
+                        "detail_pokemon": first,
+                        "detail_slot": "first",
+                    }
+                    if second in POKEMON:
+                        detail_params["second_pokemon"] = second
+                    st.switch_page(
+                        "app_pages/pokemon_detail.py",
+                        query_params=detail_params,
+                    )
             with chat_col:
                 chat_clicked = st.button(
                     "相談",

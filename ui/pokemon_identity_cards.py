@@ -253,6 +253,8 @@ def pokemon_identity_cards(
         st.session_state.pokemon_detail_slot = selected
         st.session_state.pokemon_detail_target = name
         st.session_state.pokemon_detail_profile = profile
+        st.query_params["detail_pokemon"] = name
+        st.query_params["detail_slot"] = selected
 
     _get_component()(
         data={
