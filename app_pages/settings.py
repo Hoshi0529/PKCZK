@@ -10,11 +10,13 @@ from back.auth import (
     update_account_user,
 )
 from ui.chat_session import require_conversation_store
+from ui.auth_persistence import clear_persisted_auth_session, cookie_controller
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 
 
 def _logout() -> None:
+    clear_persisted_auth_session(cookie_controller())
     client = st.session_state.get("auth_client")
     server_logout_succeeded = sign_out_account(client) if client is not None else True
 

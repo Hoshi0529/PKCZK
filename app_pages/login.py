@@ -6,10 +6,10 @@ import streamlit as st
 from back.auth import (
     AuthenticationError,
     authenticate_account,
-    create_auth_client,
     get_account_session,
     validate_account_input,
 )
+from ui.auth_persistence import cookie_controller, persist_auth_session, restore_auth_client
 from ui.layout import configure_page
 
 
@@ -75,20 +75,24 @@ def render() -> None:
             st.session_state.pop("account_confirm_password", None)
 
         try:
-            if "auth_client" not in st.session_state:
-                st.session_state.auth_client = create_auth_client()
-            client = st.session_state.auth_client
+            controller = cookie_controller()
+            client = restore_auth_client(controller)
         except AuthenticationError as error:
             st.error(str(error))
             return
 
         try:
             session = get_account_session(client)
+            if session and session.user:
+                persist_auth_session(controller, client)
         except AuthenticationError as error:
             st.error(str(error))
             session = None
 
         if session and session.user:
+            # A fresh login yields once before this rerun, giving the browser time
+            # to apply the cookie component update before the page switch.
+            st.session_state.pop("auth_cookie_write_pending", None)
             _open_after_authentication()
 
         notice = st.session_state.pop("account_notice", None)
@@ -159,7 +163,9 @@ def render() -> None:
                 else:
                     st.session_state.clear_account_passwords = True
                     if result.user and result.session:
-                        _open_after_authentication()
+                        persist_auth_session(controller, client)
+                        st.session_state.auth_cookie_write_pending = True
+                        st.rerun()
                     else:
                         st.session_state.account_notice = result.notice
                     st.rerun()
