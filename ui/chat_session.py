@@ -6,16 +6,26 @@ import streamlit as st
 
 from back.auth import AuthenticationError, get_verified_account
 from back.conversations import ConversationStore
-from ui.auth_persistence import cookie_controller, persist_auth_session, restore_auth_client
+from ui.auth_persistence import (
+    auth_session_bridge,
+    auth_session_pending,
+    persist_auth_session,
+    restore_auth_client,
+)
 from ui.pokemon_types import PokemonBuildMap
 
 
 def require_conversation_store() -> ConversationStore:
     try:
-        controller = cookie_controller()
-        client = restore_auth_client(controller)
+        bridge = auth_session_bridge()
+        client = restore_auth_client(bridge)
     except AuthenticationError as error:
         st.error(str(error))
+        st.stop()
+    if bridge.storage_error:
+        st.error(bridge.storage_error)
+        st.stop()
+    if not bridge.ready or auth_session_pending():
         st.stop()
     try:
         user = get_verified_account(client) if client is not None else None
@@ -23,9 +33,8 @@ def require_conversation_store() -> ConversationStore:
         st.error(str(error))
         st.stop()
     if user is None:
-        # The browser cookie component can finish loading just after the first
-        # script run on a hard refresh. Give that result one rerun before routing
-        # the visitor to the login page.
+        # Give the browser-side tab storage bridge one rerun to finish loading
+        # before routing an unauthenticated visitor to the login page.
         if not st.session_state.get("auth_restore_retry_used", False):
             st.session_state.auth_restore_retry_used = True
             st.rerun()
@@ -38,7 +47,8 @@ def require_conversation_store() -> ConversationStore:
         st.switch_page("app_pages/login.py")
     st.session_state.pop("auth_restore_retry_used", None)
     try:
-        persist_auth_session(controller, client)
+        if persist_auth_session(client):
+            st.stop()
     except AuthenticationError as error:
         st.error(str(error))
         st.stop()

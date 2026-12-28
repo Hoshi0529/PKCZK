@@ -10,13 +10,12 @@ from back.auth import (
     update_account_user,
 )
 from ui.chat_session import require_conversation_store
-from ui.auth_persistence import clear_persisted_auth_session, cookie_controller
+from ui.auth_persistence import clear_persisted_auth_session
 from ui.layout import configure_page
 from ui.sidebar import render_sidebar
 
 
 def _logout() -> None:
-    clear_persisted_auth_session(cookie_controller())
     client = st.session_state.get("auth_client")
     server_logout_succeeded = sign_out_account(client) if client is not None else True
 
@@ -36,6 +35,7 @@ def _logout() -> None:
         if key not in active_widget_keys:
             st.session_state.pop(key, None)
 
+    clear_persisted_auth_session()
     st.query_params.clear()
     st.session_state["clear_account_passwords"] = True
     st.session_state["clear_setting_fields_on_login"] = True

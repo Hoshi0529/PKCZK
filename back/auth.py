@@ -81,13 +81,18 @@ def authenticate_account(
     client: Client, email: str, password: str, is_registering: bool,
     *, username: str = "",
 ) -> AccountResult:
+    validation_error = validate_account_input(
+        email,
+        password,
+        is_registering,
+        password,
+        username=username,
+    )
+    if validation_error:
+        raise AuthenticationError(validation_error)
+
     credentials = {"email": email.strip(), "password": password}
     if is_registering:
-        error = validate_account_input(
-            email, password, True, password, username=username
-        )
-        if error:
-            raise AuthenticationError(error)
         credentials["options"] = {"data": {"username": username.strip()}}
     try:
         response = (

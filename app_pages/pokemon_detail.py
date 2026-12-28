@@ -8,6 +8,15 @@ from typing import cast
 import streamlit as st
 
 from back.champions_battle_data import BattleDataResponse, BattleRow, rows_for_category
+from back.build_presets import (
+    BuildPresetError,
+    delete_build_preset,
+    list_build_presets,
+    make_team_preset_build,
+    preset_build_for_pokemon,
+    preset_pokemon_names,
+    save_build_preset,
+)
 from back.conversations import ConversationError, ConversationStore
 from back.pokemon_metadata import fetch_species_metadata
 from ui.chat_session import (
@@ -317,6 +326,336 @@ def _key(pokemon_name: str, field: str) -> str:
     return f"pokemon_build_{slug}_{field}"
 
 
+def _preset_snapshot(
+    pokemon_name: str,
+    saved: PokemonBuild,
+    abilities: list[str],
+    nature_names: list[str],
+    item_names: list[str],
+    move_options: list[str],
+) -> dict:
+    saved_stats = _load_stat_points(saved)
+    nature_default = saved.get("nature", "指定なし")
+    ability_default = saved.get("ability", abilities[0])
+    item_default = saved.get("item", UNSPECIFIED_ITEM)
+    if nature_default not in nature_names:
+        nature_default = nature_names[0]
+    if ability_default not in abilities:
+        ability_default = abilities[0]
+    if item_default not in item_names:
+        item_default = item_names[0]
+    saved_moves = ((saved.get("moves") or []) + [move_options[0]] * 4)[:4]
+    nature = st.session_state.get(_key(pokemon_name, "nature"), nature_default)
+    ability = st.session_state.get(_key(pokemon_name, "ability"), ability_default)
+    item = st.session_state.get(_key(pokemon_name, "item"), item_default)
+    return {
+        "nature": nature if nature in nature_names else nature_default,
+        "ability": ability if ability in abilities else ability_default,
+        "item": item if item in item_names else item_default,
+        "stat_points": {
+            stat: min(32, max(0, int(st.session_state.get(
+                _key(pokemon_name, f"stat_points_{stat}"), saved_stats[stat]
+            ))))
+            for stat in STAT_NAMES
+        },
+        "moves": [
+            selected if selected in move_options else move_options[0]
+            for index in range(4)
+            for selected in [st.session_state.get(
+                _key(pokemon_name, f"move_{index}"), saved_moves[index]
+            )]
+        ],
+    }
+
+
+def _apply_preset_build(
+    pokemon_name: str,
+    preset_build: dict,
+    builds: PokemonBuildMap,
+    abilities: list[str],
+    nature_names: list[str],
+    item_names: list[str],
+    move_options: list[str],
+) -> None:
+    nature = preset_build.get("nature")
+    if nature not in nature_names:
+        nature = nature_names[0]
+    ability = preset_build.get("ability")
+    if ability not in abilities:
+        ability = abilities[0]
+    item = preset_build.get("item")
+    if item not in item_names:
+        item = item_names[0]
+
+    raw_points = preset_build.get("stat_points", {})
+    if not isinstance(raw_points, dict):
+        raw_points = {}
+    stat_points: StatPointValues = {}
+    remaining = MAX_TOTAL_STAT_POINTS
+    for stat in STAT_NAMES:
+        try:
+            points = int(raw_points.get(stat, 0))
+        except (TypeError, ValueError):
+            points = 0
+        points = min(32, max(0, points), remaining)
+        stat_points[stat] = points
+        remaining -= points
+
+    raw_moves = preset_build.get("moves", [])
+    if not isinstance(raw_moves, list):
+        raw_moves = []
+    moves: list[str] = []
+    for index in range(4):
+        move = raw_moves[index] if index < len(raw_moves) else move_options[0]
+        if not isinstance(move, str) or move not in move_options or move in moves:
+            move = move_options[0]
+        moves.append(move)
+
+    applied: PokemonBuild = {
+        "nature": nature,
+        "ability": ability,
+        "item": item,
+        "stat_points": stat_points,
+        "moves": moves,
+    }
+    builds[pokemon_name] = applied
+    st.session_state["pokemon_builds"] = builds
+    st.session_state[_key(pokemon_name, "nature")] = nature
+    st.session_state[_key(pokemon_name, "ability")] = ability
+    st.session_state[_key(pokemon_name, "item")] = item
+    for stat, points in stat_points.items():
+        st.session_state[_key(pokemon_name, f"stat_points_{stat}")] = points
+    for index, move in enumerate(moves):
+        st.session_state[_key(pokemon_name, f"move_{index}")] = move
+
+
+@st.dialog("型プリセットを呼び出しますか？")
+def _confirm_apply_build_preset(
+    pokemon_name: str,
+    preset: dict,
+    builds: PokemonBuildMap,
+    abilities: list[str],
+    nature_names: list[str],
+    item_names: list[str],
+    move_options: list[str],
+) -> None:
+    st.write(f"編集中の{pokemon_name}の型を「{preset['name']}」に置き換えます。")
+    confirm_col, cancel_col = st.columns(2)
+    with confirm_col:
+        if st.button("呼び出す", type="primary", use_container_width=True):
+            _apply_preset_build(
+                pokemon_name,
+                preset_build_for_pokemon(preset, pokemon_name) or {},
+                builds,
+                abilities,
+                nature_names,
+                item_names,
+                move_options,
+            )
+            st.session_state["build_preset_notice"] = f"「{preset['name']}」を呼び出しました。"
+            st.rerun(scope="app")
+    with cancel_col:
+        if st.button("キャンセル", use_container_width=True):
+            st.rerun(scope="app")
+
+
+@st.dialog("型プリセットを保存")
+def _save_build_preset_dialog(
+    client,
+    user_id: str,
+    pokemon_name: str,
+    current_build: dict,
+    presets: list[dict],
+    selected_key: str,
+) -> None:
+    name_key = _key(pokemon_name, "preset_name")
+    pending_key = _key(pokemon_name, "preset_overwrite_pending")
+    pending = st.session_state.get(pending_key)
+    if isinstance(pending, dict):
+        st.warning(f"「{pending['name']}」はすでにあります。上書きしますか？")
+        overwrite_col, cancel_col = st.columns(2)
+        with overwrite_col:
+            if st.button("上書きする", type="primary", use_container_width=True):
+                try:
+                    saved = save_build_preset(
+                        client,
+                        user_id,
+                        pokemon_name,
+                        pending["name"],
+                        pending["build"],
+                        preset_id=pending["id"],
+                    )
+                except BuildPresetError as error:
+                    st.error(str(error))
+                else:
+                    st.session_state[selected_key] = saved["id"]
+                    st.session_state["build_preset_notice"] = f"「{saved['name']}」を上書き保存しました。"
+                    st.session_state.pop(pending_key, None)
+                    st.session_state.pop(name_key, None)
+                    st.rerun(scope="app")
+        with cancel_col:
+            if st.button("キャンセル", use_container_width=True):
+                st.session_state.pop(pending_key, None)
+                st.rerun(scope="app")
+        return
+
+    with st.form(_key(pokemon_name, "preset_save_form")):
+        name = st.text_input("プリセット名", max_chars=50, key=name_key)
+        submitted = st.form_submit_button("保存", type="primary", use_container_width=True)
+    if not submitted:
+        return
+    name = name.strip()
+    if not name:
+        st.error("プリセット名を入力してください。")
+        return
+    existing = next((row for row in presets if row.get("name") == name), None)
+    if existing:
+        st.session_state[pending_key] = {
+            "id": existing["id"],
+            "name": name,
+            "build": current_build,
+        }
+        st.rerun(scope="fragment")
+        return
+    try:
+        saved = save_build_preset(client, user_id, pokemon_name, name, current_build)
+    except BuildPresetError as error:
+        st.error(str(error))
+    else:
+        st.session_state[selected_key] = saved["id"]
+        st.session_state["build_preset_notice"] = f"「{saved['name']}」を保存しました。"
+        st.session_state.pop(name_key, None)
+        st.rerun(scope="app")
+
+
+@st.dialog("型プリセットを削除しますか？")
+def _confirm_delete_build_preset(
+    client, user_id: str, pokemon_name: str, preset: dict, selected_key: str
+) -> None:
+    st.write(f"「{preset['name']}」を削除します。")
+    delete_col, cancel_col = st.columns(2)
+    with delete_col:
+        if st.button("削除する", type="primary", use_container_width=True):
+            try:
+                delete_build_preset(client, user_id, preset["id"])
+            except BuildPresetError as error:
+                st.error(str(error))
+            else:
+                st.session_state[selected_key] = ""
+                st.session_state["build_preset_notice"] = f"「{preset['name']}」を削除しました。"
+                st.rerun(scope="app")
+    with cancel_col:
+        if st.button("キャンセル", use_container_width=True):
+            st.rerun(scope="app")
+
+
+def _render_build_preset_controls(
+    client,
+    user_id: str,
+    pokemon_name: str,
+    builds: PokemonBuildMap,
+    saved: PokemonBuild,
+    abilities: list[str],
+    nature_names: list[str],
+    item_names: list[str],
+    move_options: list[str],
+    roster: list[tuple[str, str, PokemonProfile]],
+) -> None:
+    try:
+        presets = [
+            preset
+            for preset in list_build_presets(client, user_id, pokemon_name)
+            if pokemon_name in preset_pokemon_names(preset)
+        ]
+    except BuildPresetError as error:
+        st.error(str(error))
+        return
+
+    selected_key = _key(pokemon_name, "preset_selection")
+    preset_ids = [row["id"] for row in presets]
+    if st.session_state.get(selected_key, "") not in ["", *preset_ids]:
+        st.session_state[selected_key] = ""
+
+    with st.container(key="build_preset_controls", border=True):
+        selector_col, apply_col, save_col, delete_col = st.columns(
+            [2.2, 0.8, 1.1, 0.7], vertical_alignment="bottom", gap="small"
+        )
+        with selector_col:
+            selected_id = st.selectbox(
+                "保存済みプリセット",
+                ["", *preset_ids],
+                key=selected_key,
+                format_func=lambda preset_id: (
+                    "プリセットを選択"
+                    if not preset_id
+                    else next(row["name"] for row in presets if row["id"] == preset_id)
+                ),
+            )
+        selected_preset = next(
+            (row for row in presets if row["id"] == selected_id), None
+        )
+        with apply_col:
+            apply_clicked = st.button(
+                "呼び出す",
+                key=_key(pokemon_name, "preset_apply"),
+                disabled=selected_preset is None,
+                use_container_width=True,
+            )
+        with save_col:
+            save_clicked = st.button(
+                "名前を付けて保存",
+                key=_key(pokemon_name, "preset_save"),
+                use_container_width=True,
+            )
+        with delete_col:
+            delete_clicked = st.button(
+                "削除",
+                key=_key(pokemon_name, "preset_delete"),
+                disabled=selected_preset is None,
+                use_container_width=True,
+            )
+        if not presets:
+            st.caption("このポケモンのプリセットはまだありません。")
+
+    notice = st.session_state.pop("build_preset_notice", None)
+    if notice:
+        st.success(notice)
+
+    if apply_clicked and selected_preset:
+        _confirm_apply_build_preset(
+            pokemon_name,
+            selected_preset,
+            builds,
+            abilities,
+            nature_names,
+            item_names,
+            move_options,
+        )
+    if save_clicked:
+        roster_names = [name for _, name, _ in roster]
+        roster_builds = {name: builds.get(name, {}) for name in roster_names}
+        roster_builds[pokemon_name] = _preset_snapshot(
+            pokemon_name,
+            saved,
+            abilities,
+            nature_names,
+            item_names,
+            move_options,
+        )
+        _save_build_preset_dialog(
+            client,
+            user_id,
+            pokemon_name,
+            make_team_preset_build(roster_names, roster_builds),
+            presets,
+            selected_key,
+        )
+    if delete_clicked and selected_preset:
+        _confirm_delete_build_preset(
+            client, user_id, pokemon_name, selected_preset, selected_key
+        )
+
+
 def _selected_detail_roster(
     current_name: str, current_profile: PokemonProfile
 ) -> list[tuple[str, str, PokemonProfile]]:
@@ -560,6 +899,7 @@ def render() -> None:
     other_item = _other_roster_item(pokemon_name, detail_roster, builds)
     if other_item in item_names and other_item != UNSPECIFIED_ITEM:
         item_names = [item for item in item_names if item != other_item]
+    move_options = ["指定しない", *move_names]
 
     title_back, title_text = st.columns(
         [0.14, 0.86], gap="small", vertical_alignment="center"
@@ -590,6 +930,18 @@ def render() -> None:
             )
             if st.session_state.pop("pokemon_detail_add_partner_requested", False):
                 st.switch_page("app_pages/pokemon_selection.py")
+        _render_build_preset_controls(
+            store.client,
+            store.user_id,
+            pokemon_name,
+            builds,
+            saved,
+            abilities,
+            nature_names,
+            item_names,
+            move_options,
+            detail_roster,
+        )
         nature_col, ability_col, item_col = st.columns(3, gap="medium")
         with nature_col:
             saved_nature = saved.get("nature", "指定なし")
@@ -672,7 +1024,6 @@ def render() -> None:
                     move_categories,
                     move_tags,
                 ) = _move_picker_metadata(move_names)
-                move_options = ["指定しない", *move_names]
                 move_keys = [
                     _key(pokemon_name, f"move_{index}") for index in range(4)
                 ]

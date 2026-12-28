@@ -24,6 +24,16 @@ def _reset_new_advice_state() -> None:
             ("pokemon_build_", "pokemon_detail_identity")
         ):
             st.session_state.pop(key, None)
+    for key in (
+        "first_pokemon",
+        "second_pokemon",
+        "first_preset",
+        "second_preset",
+        "detail_pokemon",
+        "detail_slot",
+    ):
+        if key in st.query_params:
+            del st.query_params[key]
 
 
 def account_display_name(user) -> str:
