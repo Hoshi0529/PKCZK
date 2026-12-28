@@ -14,8 +14,10 @@ from ui.layout import configure_page
 
 
 LOGIN_ARTWORK_FILES = {
-    "pikachu": "pikachu.png",
+    "tatsugiri": "tatsugiri.png",
     "chandelure": "chandelure.png",
+    "eevee": "eevee.png",
+    "pikachu": "pikachu.png",
 }
 
 
@@ -48,22 +50,38 @@ def render() -> None:
         ):
             st.session_state.pop(key, None)
 
-    left, right = st.columns([0.88, 1.12], gap=None)
+    mode = st.session_state.get("account_mode", "ログイン")
+    is_registering = mode == "新規登録"
+    visual_mode_class = "register-mode" if is_registering else "login-mode"
+    left, right = st.columns([1, 1], gap=None)
 
     with left:
         pokemon_artwork = get_pokemon_artwork()
-        artwork_html = "".join(
-            f'<img src="{pokemon_artwork[name]}" alt="{label}">'
-            for name, label in (("pikachu", "ピカチュウ"), ("chandelure", "シャンデラ"))
-            if name in pokemon_artwork
-        )
+        if is_registering:
+            artwork_html = (
+                f'<img class="eevee-art" src="{pokemon_artwork["eevee"]}" alt="イーブイ">'
+                f'<img class="pikachu-art" src="{pokemon_artwork["pikachu"]}" alt="ピカチュウ">'
+            )
+        else:
+            artwork_html = (
+                f'<img class="tatsugiri-art" src="{pokemon_artwork["tatsugiri"]}" alt="シャリタツ">'
+                f'<img class="chandelure-art" src="{pokemon_artwork["chandelure"]}" alt="シャンデラ">'
+            )
 
         st.markdown(
             f"""
-            <div class="brand"><span class="brand-mark">✦</span><span>推しポケラボ</span></div>
-            <h1 class="hero-title">好きなポケモンと、<br>勝つ方法を見つけよう。</h1>
-            <div class="team-art">
-                {artwork_html}
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span class="brand-name">推しポケラボ</span>
+                <span class="brand-version">v1.2.0</span>
+            </div>
+            <h1 class="hero-title">好きなポケモンと、<br><span class="hero-title-final-line">勝つ方法を見つけよう。</span></h1>
+            <div class="visual-stage {visual_mode_class}">
+                <span class="orbit orbit-one"></span>
+                <span class="orbit orbit-two"></span>
+                <span class="spark spark-one">✦</span>
+                <span class="spark spark-two">✧</span>
+                <div class="team-art">{artwork_html}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -99,8 +117,6 @@ def render() -> None:
         if notice:
             st.info(notice)
 
-        mode = st.session_state.get("account_mode", "ログイン")
-        is_registering = mode == "新規登録"
         st.markdown(
             (
                 '<h2 class="form-heading">はじめまして</h2>'
@@ -145,6 +161,11 @@ def render() -> None:
                 "新規登録" if is_registering else "ログイン",
                 use_container_width=True,
             )
+
+        st.markdown(
+            '<div class="auth-footer">ご利用規約 <span>·</span> プライバシーポリシー</div>',
+            unsafe_allow_html=True,
+        )
 
         if submitted:
             error = validate_account_input(
